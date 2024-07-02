@@ -1,0 +1,84 @@
+// section 1 container
+.home-first-container{
+    background-color:white ;
+    width: 100%;
+    min-height: 100dvh;
+    
+    .c2{
+        .c21{
+            height: 80%;
+            .c211{
+                font-weight: 500;
+                font-size: 3rem;
+            }
+            .c212{
+                font-weight: 500;
+                font-size: 16px;
+                padding: 1vmax 2vmax 1vmax 0;
+            }
+            .c213{
+                margin: 1vmax 0;
+            }
+        }
+        .c22{
+            height: 80%;
+            padding: 15px;
+            img{
+                width: 25rem;
+            }
+        }
+    }
+}
+
+// section 2 container
+.home-second-container{
+    min-height: 100dvh;
+    padding: 1rem 9rem 1rem 9rem;
+    .c1{
+        font-weight: 500;
+        font-size: 18px;
+        margin: 1rem;
+    }
+    .c3 button{
+        margin: 1.5rem 0 2rem;
+    }
+}
+// section 3 container
+.home-third-container{
+    min-height: 100dvh;
+    .c1{
+        .c11{
+            margin: 1.5rem 0 0 0;
+            color: $blue-001;
+            font-family: "Lora";
+            font-weight: 500;
+            font-size: 1.5rem;
+        }
+        .c12{
+            margin: 1.5rem 0;
+        }
+    }
+    .c2{
+        .c21{
+            height: 20rem;
+            width: 70%;
+            margin: 0 auto;
+            position: relative;
+            .c211 img{
+                width: 100%;
+                top: -6rem;
+                position: absolute;
+            }
+            .c212{
+                width: 100%;
+                bottom: -4px;
+                position: absolute;
+                align-items: flex-end;
+                justify-content: space-between;
+               div{ img{
+                    width: 28px;
+                }}
+            }
+        }
+    }
+}

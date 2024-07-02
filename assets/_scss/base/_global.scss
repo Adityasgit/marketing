@@ -15,7 +15,7 @@ body {
     }
 
     @media (min-width: $mobile-min) and (max-width: $mobile-max) {
-        background-color: $pale-grey;
+        background-color: $grey;
         // padding-top: 28px;
     }
 }
@@ -27,51 +27,12 @@ body {
 }
 
 a {
-    color: $blue;
+    color: $black;
 }
 
 .white {
     color: $white !important;
 }
-
-.dark-grey {
-    color: $dark-grey;
-}
-
-.input-elements {
-    .form-label {
-        display: flex;
-        align-items: center;
-        column-gap: 12px;
-        margin-bottom: 14px;
-        color: #1C1F30;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: normal;
-    }
-
-    .form-control,
-    .form-select {
-        color: $black;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: normal;
-        padding: 14px 20px;
-        border: 1px solid #D5DDEA;
-        border-radius: 12px;
-        -webkit-border-radius: 12px;
-        -moz-border-radius: 12px;
-        -ms-border-radius: 12px;
-        -o-border-radius: 12px;
-}
-
-    .react-datepicker-wrapper {
-        width: 100%;
-    }
-}
-
 .copy-right {
     color: $white;
     font-size: 18px;
@@ -81,10 +42,67 @@ a {
     margin-top: 84px;
 }
 
-.password-input {
-    .eye-icon {
-        cursor: pointer;
-        top: 14px;
-        right: 18px;
-    }
+.flex{
+    display: flex;
+}
+.flex-col{
+    display: flex;
+    flex-direction: column;
+}
+.container{
+    padding: 2.5rem 4.5rem;
+    min-height: 100dvh;
+}
+.justify-center{
+    justify-content: center;
+}
+.justify-around{
+    justify-content: space-around;
+}
+.justify-between{
+    justify-content: space-between;
+}
+.align-center{
+align-items: center;
+}
+
+//fonts
+.lora{
+    font-family: "Lora";
+}
+.mon{
+    font-family: "Montserrat";
+}
+
+
+// colors
+.bg-transparent{
+    background-color: transparent;
+}
+.blue{
+    color: $blue-001;
+}
+.bg-blue{
+    background-color: $blue-001;
+}
+.border-blue{
+    border-color: $blue-001;
+}
+.light-blue{
+    color: $light-blue-CCE;  
+}
+.border-light-blue{
+    border-color:$light-blue-CCE ;
+}
+.bg-light-blue{
+    background-color: $light-blue-CCE;
+}
+.yellow{
+    color: $yellow-C09;
+}
+.bg-yellow{
+    color: $yellow-C09;
+}
+.border-yellow{
+    border-color: $yellow-C09;
 }
