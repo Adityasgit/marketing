@@ -23,21 +23,41 @@ const HomeSection3 = () => {
           <div className="c211">
             <Image src={graph} alt="graph" />
           </div>
-          <div className="c212 flex">
-            <div>
+          <div className="c212 mon flex">
+            <div className="co1">
               <Image src={stick1} alt="stick" />
+              <div className="co11">
+                <div>01</div>
+                <div>STRATEGY</div>
+              </div>
             </div>
-            <div>
+            <div className="co2">
               <Image src={stick2} alt="stick" />
+              <div className="co21">
+                <div>02</div>
+                <div>CULTURE</div>
+              </div>
             </div>
-            <div>
+            <div className="co3">
               <Image src={stick3} alt="stick" />
+              <div className="co31">
+                <div>03</div>
+                <div>OPERATIONS</div>
+              </div>
             </div>
-            <div>
+            <div className="co4">
               <Image src={stick4} alt="stick" />
+              <div className="co41">
+                <div>04</div>
+                <div>REVENUE</div>
+              </div>
             </div>
-            <div>
+            <div className="co5">
               <Image src={stick5} alt="stick" />
+              <div className="co51">
+                <div>05</div>
+                <div>EXECUTION</div>
+              </div>
             </div>
           </div>
         </div>

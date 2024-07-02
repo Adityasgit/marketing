@@ -69,11 +69,19 @@ align-items: center;
 //fonts
 .lora{
     font-family: "Lora";
+    font-weight: 500;
 }
 .mon{
     font-family: "Montserrat";
+    font-weight: 500;
 }
-
+//widths
+.w-55{
+    width: 55%;
+}
+.w-45{
+    width: 45%;
+}
 
 // colors
 .bg-transparent{
