@@ -41,7 +41,11 @@ a {
     line-height: normal;
     margin-top: 84px;
 }
-
+.hidden{
+    width: 0;
+    height: 0;
+    display: none;
+}
 .flex{
     display: flex;
 }
@@ -75,12 +79,37 @@ align-items: center;
     font-family: "Montserrat";
     font-weight: 500;
 }
-//widths
-.w-55{
-    width: 55%;
+.rounded-sm{
+    border-radius: 8px;
 }
-.w-45{
-    width: 45%;
+//widths
+// _widths.scss
+
+$widths: (
+    45: 45%,
+    55: 55%,
+    50: 50%,
+    40: 40%,
+    60: 60%,
+    70: 70%,
+    30: 30%,
+    35: 35%,
+    20: 20%,
+    80: 80%,
+    25: 25%,
+    75: 75%,
+    65: 65%,
+    full: 100%,
+);
+
+@each $key, $value in $widths {
+    .w-#{$key} {
+        width: $value;
+    }
+}
+
+.h-full{
+    height: 100%;
 }
 
 // colors
@@ -113,4 +142,23 @@ align-items: center;
 }
 .border-yellow{
     border-color: $yellow-C09;
+}
+.light-yellow{
+    color: $yellow-F7D;
+}
+.bg-light-yellow{
+    background-color: $yellow-F7D;
+}
+.border-light-yellow{
+    border-color: $yellow-F7D;
+}
+
+.light-grey{
+    color: $grey-F1F;
+}
+.bg-light-grey{
+    background-color: $grey-F1F;
+}
+.border-light-grey{
+    border-color: $grey-F1F;
 }

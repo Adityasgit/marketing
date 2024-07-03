@@ -9,7 +9,7 @@ const HomeSection4 = () => {
     <div className="home-fourth-container container flex-col align-center ">
       <div className="c1 blue lora">How the Report Works</div>
       <div className="c2 flex-col align-center">
-        <div className="c21">
+        <div className="c21 flex">
           <div className="w-55">
             <Image src={img1} alt="img1" />
           </div>
