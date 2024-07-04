@@ -33,7 +33,7 @@
 .hero-section-container{
     background-color:white ;
     width: 100%;
-    min-height: 100dvh;
+    min-height: fit-content;
     
     .hero-main-wrapper{
         .hero-main-content{
@@ -74,7 +74,7 @@
     }
 }
 .assessment-works-container{
-    min-height: 100dvh;
+    min-height: fit-content;
     padding: 1rem 9rem 1rem 9rem;
     .assessment-heading{
         font-weight: 500;
@@ -109,7 +109,7 @@
 }
 
 .score-concept-container{
-    min-height: 100dvh;
+    min-height: fit-content;
     padding-bottom: 10rem;
     .score-head{
         .score-head-heading{
@@ -194,7 +194,7 @@
     }
 }
 .report-works-container{
-    min-height: 100dvh;
+    min-height: fit-content;
     background-color: $light-blue-CCE;
     padding: 1rem 9rem 5rem 9rem;
 
@@ -267,7 +267,7 @@
 }
 
 .testimonials-container{
-    min-height: 100dvh;
+    min-height: fit-content;
     padding-bottom: 0;
     .testimonials-head{
         font-size: 1.8rem;
