@@ -1,7 +1,9 @@
-/** @type {import('next').NextConfig} */
-import path from 'path'
-
+/** @type { import('next').NextConfig } */
 const nextConfig = {
+    output: "export",
+    images: {
+        unoptimized: true
+    },
     webpack: (config, { isServer }) => {
         // Modify the default file loader to include video files
         config.module.rules.push({
@@ -20,4 +22,4 @@ const nextConfig = {
     },
 };
 
-export default nextConfig;
+module.exports = nextConfig

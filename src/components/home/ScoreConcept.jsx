@@ -20,7 +20,7 @@ const ScoreConcept = () => {
       const svg = document.getElementById("interactive-svg");
       const svgRect = svg.getBoundingClientRect();
       const mouseX = event.clientX - svgRect.left;
-      if (mouseX >= 0 && mouseX <= svgRect.width) {
+      if (mouseX >= 0) {
         setLinePosition(mouseX);
       }
     };
@@ -81,12 +81,11 @@ const ScoreConcept = () => {
                   {/* Orange line animation */}
                   <line
                     x1={linePosition}
-                    y1="0"
+                    y1="-700"
                     x2={linePosition}
-                    y2="203"
+                    y2="300"
                     stroke="#001A32"
-                    className="lineofsvg"
-                    strokeWidth={"calc(100%/5)"} // Adjust the line width based on 1/5th of the SVG width
+                    strokeWidth={`14rem`} // Adjust the line width based on 1/5th of the SVG width
                     clipPath="url(#clip-path)"
                   />
                 </svg>
