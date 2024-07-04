@@ -101,7 +101,7 @@
         }
         .score-main{
             width: 100% !important;
-            .score-main-graph img{
+            .score-main-graph svg{
                 top: -3rem !important;
             }
         }
@@ -129,7 +129,7 @@
             width: 75%;
             margin: 0 auto;
             position: relative;
-            .score-main-graph img{
+            .score-main-graph svg{
                 width: 100%;
                 top: -6rem;
                 position: absolute;
@@ -140,6 +140,16 @@
                 position: absolute;
                 align-items: flex-end;
                 justify-content: space-between;
+                .co11,.co21,.co31,.co41,.co51{
+                    cursor: pointer;
+                    .absolute{
+                        margin: 1rem 0;
+                        font-family: "Montserrat-medium";
+                        font-size: 0.9rem !important;
+                        font-weight: 500;
+                        width: 25%;
+                    }
+                }
                 >div{
                     width: 28px;
                     font-weight: 600;
@@ -178,6 +188,7 @@
         }
         >div{
             height: fit-content !important;
+            
         }
         
     }
@@ -185,7 +196,7 @@
 .report-works-container{
     min-height: 100dvh;
     background-color: $light-blue-CCE;
-    padding: 1rem 9rem 1rem 9rem;
+    padding: 1rem 9rem 5rem 9rem;
 
     .report-head{
         font-weight: 500;

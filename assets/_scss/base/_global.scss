@@ -29,7 +29,12 @@ body {
 a {
     color: $black;
 }
-
+.absolute{
+    position: absolute
+}
+.relative{
+    position: relative;
+}
 .white {
     color: $white !important;
 }
@@ -98,7 +103,36 @@ $widths: (
         width: $value;
     }
 }
-
+.enter-ani{
+    animation: enter 0.5s  both;
+    transition: all 0.5s linear;
+}
+.exit-ani{
+    animation: exit 0.5s  both;
+    transition: all 0.5s linear;
+}
+@keyframes enter {
+    0%{
+        transform: translateY(1rem);
+        opacity: 0;
+    }
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+}
+@keyframes exit {
+    0%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(1rem);
+        opacity: 0;
+    }
+    
+}
 .h-full{
     height: 100%;
 }
@@ -129,7 +163,7 @@ $widths: (
     color: $yellow-C09;
 }
 .bg-yellow-C09{
-    color: $yellow-C09;
+    background-color: $yellow-C09;
 }
 .border-yellow-C09{
     border-color: $yellow-C09;

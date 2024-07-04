@@ -4,16 +4,20 @@ import img2 from "../../../assets/images/sec4img2.png";
 import img3 from "../../../assets/images/sec4img3.png";
 import Image from "next/image";
 import CustomButton from "@/shared/customButton";
+import Reveal from "@/shared/Reveal";
 const ReportWorks = () => {
   return (
     <div className="report-works-container container flex-col align-center ">
-      <h2 className="report-head blue-001 lora">How the Report Works</h2>
+      <Reveal>
+        <h2 className="report-head blue-001 lora">How the Report Works</h2>
+      </Reveal>
       <div className="report-main flex-col align-center">
         <div className="c21 flex">
-          <div className="w-55">
+          <Reveal delay={"0.6"} className="w-55">
             <Image src={img1} alt="img1" />
-          </div>
-          <div className="w-45 grad flex-col justify-center">
+          </Reveal>
+
+          <Reveal delay={"0.8"} className="w-45 grad flex-col justify-center">
             <h3 className="lora" style={{ fontSize: "large" }}>
               1. Complete the short assessment
             </h3>
@@ -28,10 +32,10 @@ const ReportWorks = () => {
                 Take assessment now
               </CustomButton>
             </div>
-          </div>
+          </Reveal>
         </div>
         <div className="c22 flex">
-          <div className="w-55 grad flex-col justify-center">
+          <Reveal delay={0.8} className="w-55 grad flex-col justify-center">
             <h3 className="lora" style={{ fontSize: "large" }}>
               2. Get your report
             </h3>
@@ -47,16 +51,16 @@ const ReportWorks = () => {
                 Take assessment now
               </CustomButton>
             </div>
-          </div>
-          <div className="w-45">
+          </Reveal>
+          <Reveal delay={0.6} className="w-45">
             <Image src={img2} alt="img1" />
-          </div>
+          </Reveal>
         </div>
         <div className="c23 flex">
-          <div className="w-55">
+          <Reveal delay={0.6} className="w-55">
             <Image src={img3} alt="img1" />
-          </div>
-          <div className="w-45 grad flex-col justify-center">
+          </Reveal>
+          <Reveal delay={0.8} className="w-45 grad flex-col justify-center">
             <h3 className="lora" style={{ fontSize: "large" }}>
               3. Optimize your business
             </h3>
@@ -72,7 +76,7 @@ const ReportWorks = () => {
                 Take assessment now
               </CustomButton>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>

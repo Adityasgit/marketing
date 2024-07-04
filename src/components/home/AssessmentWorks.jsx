@@ -1,10 +1,13 @@
 import React from "react";
 import vid from "../../../assets/videos/video.mp4";
 import CustomButton from "@/shared/customButton";
+import Reveal from "@/shared/Reveal";
 const AssessmentWorks = () => {
   return (
     <div className="bg-blue-001 white flex-col align-center assessment-works-container">
-      <h2 className="assessment-heading">How the Assessment Works</h2>
+      <Reveal>
+        <h2 className="assessment-heading">How the Assessment Works</h2>
+      </Reveal>
       <div className="assessment-video">
         <video
           style={{ width: "100%", borderRadius: "8px" }}

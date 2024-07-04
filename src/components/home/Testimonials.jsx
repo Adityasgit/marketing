@@ -5,13 +5,18 @@ import Image from "next/image";
 import harshit from "../../../assets/images/harshit.png";
 import prateek from "../../../assets/images/prateek.png";
 import zomato from "../../../assets/svg/zomato.svg";
+import Reveal from "@/shared/Reveal";
 const Testimonials = () => {
   return (
     <div className="testimonials-container container">
-      <h2 className="testimonials-head lora-medium">
-        Our clients are ambitious, forward thinking, and want to create change for good.
-      </h2>
-      <div className="testimonials-main-wrapper">
+      <Reveal delay={0.3}>
+        {" "}
+        <h2 className="testimonials-head lora-medium">
+          Our clients are ambitious, forward thinking, and want to create change for good.
+        </h2>
+      </Reveal>
+
+      <Reveal delay={0.6} className="testimonials-main-wrapper">
         <div className="c21 flex ">
           <div className="c211 w-40 h-full">
             <video
@@ -110,7 +115,7 @@ const Testimonials = () => {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 };

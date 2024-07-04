@@ -3,6 +3,7 @@ import logo from "../../../assets/svg/logo.svg";
 import graph from "../../../assets/svg/sec1Graph.svg";
 import Image from "next/image";
 import CustomButton from "../../shared/customButton";
+import Reveal from "../../shared/Reveal.jsx";
 const HeorSection = () => {
   return (
     <section className="hero-section-container container">
@@ -18,13 +19,18 @@ const HeorSection = () => {
       </div>
       <div className="hero-main-wrapper flex justify-between align-center">
         <div className="hero-main-content">
-          <h1 className="lora-medium hero-main-content-heading">
-            Transform Your Business with Actionable Insights
-          </h1>
-          <p className="montserrat-medium hero-main-content-paragraph">
-            Take our comprehensive assessment and receive a detailed business
-            report that will guide your growth and success. Get started today!
-          </p>
+          <Reveal>
+            <h1 className="lora-medium hero-main-content-heading">
+              Transform Your Business with Actionable Insights
+            </h1>
+          </Reveal>
+          <Reveal delay={0.3}>
+            <p className="montserrat-medium hero-main-content-paragraph">
+              Take our comprehensive assessment and receive a detailed business
+              report that will guide your growth and success. Get started today!
+            </p>
+          </Reveal>
+
           <div className="hero-main-content-button">
             <CustomButton className={"bg-blue-001 white"}>
               TAKE ASSESSMENT NOW

@@ -1,3 +1,5 @@
+"use client"
+
 import CustomFooter from '@/components/CustomFooter'
 import HeroSection from '@/components/home/HeroSection'
 import AssessmentWorks from '@/components/home/AssessmentWorks'
