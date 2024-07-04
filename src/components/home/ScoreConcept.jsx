@@ -7,23 +7,25 @@ import stick2 from "../../../assets/svg/stick2.svg";
 import stick3 from "../../../assets/svg/stick3.svg";
 import stick4 from "../../../assets/svg/stick4.svg";
 import stick5 from "../../../assets/svg/stick5.svg";
-const HomeSection3 = () => {
+const ScoreConcept = () => {
   return (
-    <div className="home-third-container container">
-      <div className="c1">
-        <div className="c11">Mastering Success: The SCORE Concept</div>
-        <div className="c12">
-          <CustomButton className={"bg-transparent border-blue blue"}>
+    <div className="score-concept-container container">
+      <div className="score-head">
+        <h2 className="score-head-heading">
+          Mastering Success: The SCORE Concept
+        </h2>
+        <div className="score-head-button">
+          <CustomButton className={"bg-transparent border-blue-001 blue-001"}>
             TAKE ASSESSMENT NOW
           </CustomButton>
         </div>
       </div>
-      <div className="c2">
-        <div className="c21">
-          <div className="c211">
+      <div className="score-main-wrapper">
+        <div className="score-main">
+          <div className="score-main-graph">
             <Image src={graph} alt="graph" />
           </div>
-          <div className="c212 mon flex">
+          <div className="score-main-sticks montserrat-medium flex">
             <div className="co1">
               <Image src={stick1} alt="stick" />
               <div className="co11">
@@ -66,4 +68,4 @@ const HomeSection3 = () => {
   );
 };
 
-export default HomeSection3;
+export default ScoreConcept;

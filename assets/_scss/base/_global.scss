@@ -15,7 +15,7 @@ body {
     }
 
     @media (min-width: $mobile-min) and (max-width: $mobile-max) {
-        background-color: $grey;
+        background-color: $white;
         // padding-top: 28px;
     }
 }
@@ -70,15 +70,7 @@ a {
 align-items: center;
 }
 
-//fonts
-.lora{
-    font-family: "Lora";
-    font-weight: 500;
-}
-.mon{
-    font-family: "Montserrat";
-    font-weight: 500;
-}
+
 .rounded-sm{
     border-radius: 8px;
 }
@@ -101,7 +93,6 @@ $widths: (
     65: 65%,
     full: 100%,
 );
-
 @each $key, $value in $widths {
     .w-#{$key} {
         width: $value;
@@ -116,49 +107,49 @@ $widths: (
 .bg-transparent{
     background-color: transparent;
 }
-.blue{
+.blue-001{
     color: $blue-001;
 }
-.bg-blue{
+.bg-blue-001{
     background-color: $blue-001;
 }
-.border-blue{
+.border-blue-001{
     border-color: $blue-001;
 }
-.light-blue{
+.light-blue-CCE{
     color: $light-blue-CCE;  
 }
-.border-light-blue{
+.border-light-blue-CCE{
     border-color:$light-blue-CCE ;
 }
-.bg-light-blue{
+.bg-light-blue-CCE{
     background-color: $light-blue-CCE;
 }
-.yellow{
+.yellow-C09{
     color: $yellow-C09;
 }
-.bg-yellow{
+.bg-yellow-C09{
     color: $yellow-C09;
 }
-.border-yellow{
+.border-yellow-C09{
     border-color: $yellow-C09;
 }
-.light-yellow{
+.light-yellow-F7D{
     color: $yellow-F7D;
 }
-.bg-light-yellow{
+.bg-light-yellow-F7D{
     background-color: $yellow-F7D;
 }
-.border-light-yellow{
+.border-light-yellow-F7D{
     border-color: $yellow-F7D;
 }
 
-.light-grey{
+.light-grey-F1F{
     color: $grey-F1F;
 }
-.bg-light-grey{
+.bg-light-grey-F1F{
     background-color: $grey-F1F;
 }
-.border-light-grey{
+.border-light-grey-F1F{
     border-color: $grey-F1F;
 }

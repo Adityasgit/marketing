@@ -5,7 +5,7 @@ import CustomButton from "@/shared/customButton";
 const Footer = () => {
   return (
     <div className="footer">
-      <div className="c1 flex justify-between align-center">
+      <div className="footer-main flex justify-between align-center">
         <div>
           <Image
             style={{ width: "10rem", height: "8rem" }}
@@ -15,23 +15,27 @@ const Footer = () => {
         </div>
         <div className="c12 flex">
           <CustomButton
-            className={"blue border-light-blue bg-light-blue rounded-sm mon"}
+            className={
+              "blue-001 border-light-blue-CCE bg-light-blue-CCE rounded-sm montserrat-medium"
+            }
           >
             CONTACT US
           </CustomButton>
           <CustomButton
-            className={"blue bg-transparent border-blue rounded-sm mon"}
+            className={
+              "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
+            }
           >
             TAKE ASSESSMENT NOW
           </CustomButton>
         </div>
       </div>
-      <div className="c2 bg-light-grey flex justify-between align-center">
-        <div className="mon">
+      <div className="footer-copyright bg-light-grey-F1F flex justify-between align-center">
+        <div className="montserrat-medium">
           Copyright © 2024 Your business score. All right reserved. Terms and
           Conditions / Privacy Policy.
         </div>
-        <div className="mon">Crafted by @techsphere</div>
+        <div className="montserrat-medium">Crafted by @techsphere</div>
       </div>
     </div>
   );

@@ -1,11 +1,26 @@
+@include font-face(Lora-Regular, "../../fonts/Lora/Lora-Regular", 400, normal, ttf);
+@include font-face(Lora-Bold, "../../fonts/Lora/Lora-Bold", 700, normal, ttf);
+@include font-face(Lora-Medium, "../../fonts/Lora/Lora-Medium", 500, normal, ttf);
+@include font-face(Lora-SemiBold, "../../fonts/Lora/Lora-SemiBold", 600, normal, ttf);
+@include font-face(Lora-SemiBoldItalic,"../../fonts/Lora/Lora-SemiBoldItalic",400,normal,ttf);
+
+@include font-face(Montserrat-Regular, "../../fonts/Montserrat/Montserrat-Regular", 400, normal, ttf);
+@include font-face(Montserrat-Medium, "../../fonts/Montserrat/Montserrat-Medium", 500, normal, ttf);
+@include font-face(Montserrat-SemiBold, "../../fonts/Montserrat/Montserrat-SemiBold", 600, normal, ttf);
+@include font-face(Montserrat-Bold, "../../fonts/Montserrat/Montserrat-Bold", 700, normal, ttf);
+
+
+
 html, body {
   font-family: $font-family;
 }
 
+
 // Header Styles
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4, h5, h6,p {
   font-weight: 500;
-  margin-bottom: 0;
+  margin: 0;
+  padding: 0;
 
   a {
     font-weight: inherit;
@@ -16,4 +31,59 @@ h1, h2, h3, h4, h5, h6 {
 em { font-style: italic; }
 strong { font-weight: bold; }
 .uppercase { text-transform: uppercase; }  
+
+// -------------fonts------------- //
+// lora
+.lora-light {
+  @include fontWeight("Lora-light", 300, normal);
+}
+
+.lora-regular {
+  @include fontWeight( "Lora-Regular", 400, normal);
+}
+
+.lora-medium {
+  @include fontWeight("Lora-Medium", 500, normal);
+}
+
+.lora-semibold {
+  @include fontWeight("Lora-SemiBold", 600, normal);
+}
+
+.lora-bold {
+  @include fontWeight("Lora-Bold", 700, normal);
+}
+
+.lora-semibold-italic{
+  @include fontWeight("Lora-SemiBoldItalic", 400, normal);
+
+}
+// montserrat
+.montserrat-light {
+  @include fontWeight("Montserrat-light", 300, normal);
+}
+
+.montserrat-regular {
+  @include fontWeight( "Montserrat-Regular", 400, normal);
+}
+
+.montserrat-medium {
+  @include fontWeight("Montserrat-Medium", 500, normal);
+}
+
+.montserrat-semibold {
+  @include fontWeight("Montserrat-SemiBold", 600, normal);
+}
+
+.montserrat-bold {
+  @include fontWeight("Montserrat-Bold", 700, normal);
+}
+.montserrat-extrabold {
+  @include fontWeight("Montserrat-ExtraBold", 800, normal);
+}
+.montserrat-semibold-italic{
+  @include fontWeight("Montserrat-SemiBoldItalic", 400, normal);
+
+}
+
 
