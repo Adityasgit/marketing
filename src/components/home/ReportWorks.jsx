@@ -29,7 +29,7 @@ const ReportWorks = () => {
               <CustomButton
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
-                Take assessment now
+                TAKE ASSESSMENT NOW
               </CustomButton>
             </div>
           </Reveal>
@@ -48,7 +48,7 @@ const ReportWorks = () => {
               <CustomButton
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
-                Take assessment now
+                TAKE ASSESSMENT NOW
               </CustomButton>
             </div>
           </Reveal>
@@ -73,7 +73,7 @@ const ReportWorks = () => {
               <CustomButton
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
-                Take assessment now
+                TAKE ASSESSMENT NOW
               </CustomButton>
             </div>
           </Reveal>
