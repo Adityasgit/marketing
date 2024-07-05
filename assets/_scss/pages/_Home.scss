@@ -88,26 +88,20 @@
 
 
 // section 3 container
-@media screen and (max-width: 768px) {
-    .score-concept-container{
-        padding: 1rem !important;
-        background-color: white;
-        min-height: fit-content !important;
-        padding-bottom: 7rem !important;
-        .co2,.co3,.co4,.co5{
-            display: none;
-            width: 0;
-            height: 0;
-        }
-        .score-main{
-            width: 100% !important;
-            .score-main-graph svg{
-                top: -3rem !important;
+
+@media screen and (min-width:1400px ) and ( max-width:4000px) {
+    .score-main-wrapper{
+        width: 50%;
+        margin: 0 auto
+    }
+    .score-main-sticks{
+        .co11,.co21,.co31,.co41,.co51{
+            .absolute{
+                width: 35% !important;
             }
         }
-    }
 }
-
+}
 .score-concept-container{
     min-height: fit-content;
     padding-bottom: 10rem;
@@ -162,7 +156,49 @@
         }
     }
 }
+// for carousel
+.score-carousel-container{
+    padding: 4rem 2rem 6rem 2rem;
+    overflow: hidden;
+    min-height: fit-content !important;
+    .score-head-button{
+        margin: 1rem 0;
+    }
+    .score-main-graph svg{
+        top: -2rem !important;
+    }
+    .co11{
+        .absolute{
+            width: 60%;
+        }
+    }
+    .carousel-buttons{
+        bottom: 0;
+        right: 0;
+        margin: 1rem;
+    }
+   
+}
 // 4th section --- REPORT WORKS
+@media screen and (min-width:1400px ) and ( max-width:4000px) {
+    .report-works-container{
+        .report-main{
+            .c21,.c22,.c23{
+            .grad{
+                gap: 2rem;  
+                padding: 7rem 5rem !important;
+                h3{
+                    font-size: 3rem !important;
+                }
+                p{
+                    font-size: 1.6rem !important;
+                }
+                button{
+font-size: 1.8rem;                }
+            }
+        }}
+    }
+}
 @media screen and (max-width: 768px) {
     .report-works-container{
         padding: 2rem !important;
@@ -173,6 +209,9 @@
         text-align: center;
         .grad{
             padding: 3rem 1.5rem !important;
+            h3{
+                font-size: 3rem !important;
+            }
         }
         .c21,.c22,.c23{
             display: flex !important;
@@ -227,6 +266,22 @@
    }
 }
 // fifth section --- TESTIMONIALS
+@media screen and (min-width:1400px ) and ( max-width:4000px) {
+    .testimonials-container{
+        .testimonials-head{
+            font-size: 2.8rem !important;
+        }
+        .testimonials-main-wrapper{
+            >div div{
+               gap: 2rem;
+               justify-content: center;
+               p{
+                font-size: 1.5rem !important;
+               }
+            }
+        }
+    }
+}
 @media screen and (max-width: 768px) {
  .testimonials-container{
     padding: 2rem !important;
@@ -237,7 +292,6 @@
     .testimonials-main-wrapper{
         .c21,.c22,.c23{
             flex-direction: column !important;
-
             height: fit-content !important;
             .zomato{
                 margin: 1rem 0;
