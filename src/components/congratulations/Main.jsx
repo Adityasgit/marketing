@@ -35,14 +35,17 @@ const Index = () => {
           </h3>
           <p className="generalSans-regular">
             You&#39;ve finished the Your Business Score Assessment powered by
-            XYZ. Click below to save your assessment and get your results.
+            XYZ.Click below to save your assessment and get your results.
           </p>
           <div
             style={{ gap: "1rem", margin: "2rem 0" }}
             className="flex-col w-full"
           >
             <div>
-              <CustomButton className="bg-yellow-C09 w-40 rounded-lg white">
+              <CustomButton
+                onClick={() => router.push("/congratulations/finish")}
+                className="bg-yellow-C09 w-40 rounded-lg white"
+              >
                 FINISH
               </CustomButton>
             </div>
