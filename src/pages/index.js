@@ -1,5 +1,5 @@
 "use client";
-// client sice componet for the animations of framermotion
+// client side componet for the animations of framermotion
 
 // imports section of home page
 import CustomFooter from '@/components/CustomFooter'

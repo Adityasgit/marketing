@@ -1,0 +1,31 @@
+import CustomButton from "@/shared/customButton";
+import React from "react";
+
+const Controls = ({ onNext, onPrevious }) => {
+  return (
+    <div
+      style={{ top: "35%", width: "100%" }}
+      className="absolute flex justify-between "
+    >
+      <div style={{ margin: "0 6rem" }}>
+        <CustomButton
+          className={"bg-transparent border-light-blue-CCE light-blue-CCE"}
+          onClick={onPrevious}
+        >
+          Previous
+        </CustomButton>
+      </div>
+      <div style={{ margin: "0 6rem" }}>
+        {" "}
+        <CustomButton
+          className={" bg-light-blue-CCE border-light-blue-CCE"}
+          onClick={onNext}
+        >
+          Next
+        </CustomButton>
+      </div>
+    </div>
+  );
+};
+
+export default Controls;

@@ -5,7 +5,9 @@ import img3 from "../../../assets/images/sec4img3.png";
 import Image from "next/image";
 import CustomButton from "@/shared/customButton";
 import Reveal from "@/shared/Reveal";
+import { useRouter } from "next/router";
 const ReportWorks = () => {
+  const router = useRouter();
   return (
     <div className="report-works-container container flex-col align-center ">
       <Reveal>
@@ -27,6 +29,7 @@ const ReportWorks = () => {
             </p>
             <div>
               <CustomButton
+                onClick={() => router.push("/getstarted")}
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
                 TAKE ASSESSMENT NOW
@@ -46,6 +49,7 @@ const ReportWorks = () => {
             <div>
               {" "}
               <CustomButton
+                onClick={() => router.push("/getstarted")}
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
                 TAKE ASSESSMENT NOW
@@ -71,6 +75,7 @@ const ReportWorks = () => {
             </p>
             <div>
               <CustomButton
+                onClick={() => router.push("/getstarted")}
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
                 TAKE ASSESSMENT NOW

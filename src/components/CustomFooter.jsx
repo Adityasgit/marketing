@@ -2,7 +2,9 @@ import Image from "next/image";
 import React from "react";
 import logo from "../../assets/svg/logo.svg";
 import CustomButton from "@/shared/customButton";
+import { useRouter } from "next/router";
 const Footer = () => {
+  const router = useRouter();
   return (
     <div className="footer">
       <div className="footer-main flex justify-between align-center">
@@ -22,6 +24,7 @@ const Footer = () => {
             CONTACT US
           </CustomButton>
           <CustomButton
+            onClick={() => router.push("/getstarted")}
             className={
               "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
             }

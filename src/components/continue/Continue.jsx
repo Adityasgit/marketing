@@ -1,7 +1,30 @@
-import CustomButton from "@/shared/customButton";
-import React from "react";
+import CustomButton from "@/shared/customButton"; // Adjust the import path as per your project structure
+import { QuestionContext } from "@/utils/QustionContext";
+import { useRouter } from "next/router"; // Import the useRouter hook from Next.js
+import React, { useContext } from "react";
 
 const Index = () => {
+  const router = useRouter(); // Initialize the router hook
+  const { getAssessment, setAssessment, removeAssessment } =
+    useContext(QuestionContext);
+
+  // Function to handle continuing the assessment
+  const handleContinue = () => {
+    setAssessment({ ...getAssessment(), onGoing: false });
+    router.push("/assessment"); // Redirect to assessment page
+  };
+
+  // Function to handle starting over the assessment
+  const handleStartOver = () => {
+    setAssessment({
+      ...getAssessment(),
+      onGoing: false,
+      progress: 0,
+    });
+    removeAssessment();
+    router.push("/assessment"); // Redirect to assessment page
+  };
+
   return (
     <div className="continue-container flex bg-blue-001">
       <div className="continue-wrapper flex-col w-40 rounded-md">
@@ -12,12 +35,18 @@ const Index = () => {
         </p>
         <div className="flex-col buttons">
           <div>
-            <CustomButton className={"bg-blue-001 w-60 rounded-lg white"}>
+            <CustomButton
+              onClick={handleContinue} // Call the handleContinue function
+              className="bg-blue-001 w-60 rounded-lg white"
+            >
               ABSOLUTELY
             </CustomButton>
           </div>
           <div>
-            <CustomButton className={"bg-transparent border-transparent"}>
+            <CustomButton
+              onClick={handleStartOver} // Call the handleStartOver function
+              className="bg-transparent border-transparent"
+            >
               I’ll start over
             </CustomButton>
           </div>

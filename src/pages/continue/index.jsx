@@ -1,3 +1,4 @@
+"use client";
 import Continue from "../../components/continue/Continue";
 
 const Index = () => {

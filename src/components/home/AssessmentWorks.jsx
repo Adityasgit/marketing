@@ -2,7 +2,9 @@ import React from "react";
 import vid from "../../../assets/videos/video.mp4";
 import CustomButton from "@/shared/customButton";
 import Reveal from "@/shared/Reveal";
+import { useRouter } from "next/router";
 const AssessmentWorks = () => {
+  const router = useRouter();
   return (
     <div className="bg-blue-001 white flex-col align-center assessment-works-container">
       <Reveal>
@@ -19,7 +21,10 @@ const AssessmentWorks = () => {
         </video>
       </div>
       <div className="assessment-button">
-        <CustomButton className={"bg-transparent border-yellow-C09 yellow-C09"}>
+        <CustomButton
+          onClick={() => router.push("/getstarted")}
+          className={"bg-transparent border-yellow-C09 yellow-C09"}
+        >
           TAKE ASSESSMENT NOW
         </CustomButton>
       </div>

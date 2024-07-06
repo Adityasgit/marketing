@@ -1,0 +1,19 @@
+.assessment-container{
+    height: 100dvh;
+    min-height: 100dvh;
+    color: white;
+    max-height: fit-content;
+    .assessment-main-wrapper{
+        .assessment-main-container{
+            text-align: center;
+            margin: 6rem;
+            h5{
+                padding: 1rem;
+            }
+            >div{
+                margin: 1rem 0;
+            }
+           
+        }
+    }
+}

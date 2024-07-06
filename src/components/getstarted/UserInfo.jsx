@@ -3,7 +3,9 @@ import React from "react";
 import logo from "../../../assets/svg/logo-white.svg";
 import CustomButton from "@/shared/customButton";
 import UserInfoForm from "./UserInfoForm";
+import { useRouter } from "next/router";
 const GetStarted = () => {
+  const router = useRouter();
   return (
     <div className="getstarted-container bg-blue-001 flex justify-center align-center">
       <div className="getstarted-main white flex-col align-center w-40">
@@ -22,6 +24,7 @@ const GetStarted = () => {
         <div className="getstarted-foot flex w-50">
           <div>
             <CustomButton
+              onClick={() => router.push("/")}
               className={"bg-transparent border-light-blue-CCE light-blue-CCE"}
             >
               Previous
@@ -29,6 +32,7 @@ const GetStarted = () => {
           </div>
           <div>
             <CustomButton
+              onClick={() => router.push("/assessment")}
               className={" bg-light-blue-CCE border-light-blue-CCE"}
             >
               Next

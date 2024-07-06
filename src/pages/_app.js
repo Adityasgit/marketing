@@ -1,9 +1,12 @@
 import React from 'react'
+import QuestionContextProvider from '@/utils/QustionContext'
 import "../../assets/css/styles.scss"
-const App = ({Component, pageprops}) => {
+const App = ({ Component, pageprops }) => {
   return (
     <>
-    <Component {...pageprops} />
+      <QuestionContextProvider>
+        <Component {...pageprops} />
+      </QuestionContextProvider>
     </>
   )
 }

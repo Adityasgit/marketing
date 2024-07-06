@@ -4,7 +4,9 @@ import graph from "../../../assets/svg/sec1Graph.svg";
 import Image from "next/image";
 import CustomButton from "../../shared/customButton";
 import Reveal from "../../shared/Reveal.jsx";
+import { useRouter } from "next/router";
 const HeorSection = () => {
+  const router = useRouter();
   return (
     <section className="hero-section-container container">
       <div className="hero-head-wrapper flex justify-between align-center">
@@ -32,7 +34,10 @@ const HeorSection = () => {
           </Reveal>
 
           <div className="hero-main-content-button">
-            <CustomButton className={"bg-blue-001 white"}>
+            <CustomButton
+              onClick={() => router.push("/getstarted")}
+              className={"bg-blue-001 white"}
+            >
               TAKE ASSESSMENT NOW
             </CustomButton>
           </div>
