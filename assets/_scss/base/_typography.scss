@@ -9,6 +9,11 @@
 @include font-face(Montserrat-SemiBold, "../../fonts/Montserrat/Montserrat-SemiBold", 600, normal, ttf);
 @include font-face(Montserrat-Bold, "../../fonts/Montserrat/Montserrat-Bold", 700, normal, ttf);
 
+@include font-face(GeneralSans-Regular, "../../fonts/GeneralSans/GeneralSans-Regular", 400, normal, otf);
+@include font-face(GeneralSans-Medium, "../../fonts/GeneralSans/GeneralSans-Medium", 500, normal, otf);
+@include font-face(GeneralSans-SemiBold, "../../fonts/GeneralSans/GeneralSans-Semibold", 600, normal, otf);
+@include font-face(GeneralSans-Bold, "../../fonts/GeneralSans/GeneralSans-Bold", 700, normal, otf);
+
 
 
 html, body {
@@ -85,5 +90,9 @@ strong { font-weight: bold; }
   @include fontWeight("Montserrat-SemiBoldItalic", 400, normal);
 
 }
+// general sans
 
+.generalSans-regular{
+  @include fontWeight("GeneralSans-Regular",400,normal)
+}
 

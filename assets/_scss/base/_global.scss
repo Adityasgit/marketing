@@ -71,18 +71,58 @@ a {
 .justify-between{
     justify-content: space-between;
 }
+.justify-evenly{
+    justify-content: space-evenly;
+}
+.content-center{
+    align-content: center;
+}
+.content-between{
+align-content: space-between;
+}
+.content-around{
+align-content: space-around;
+}
+.content-evenly{
+align-content: space-evenly;
+}
+.content-start{
+    align-content: flex-start;
+}
+.content-end{
+    align-content: flex-end;
+}
+.items-center{
+    align-items: center;
+}
 .align-center{
 align-items: center;
 }
 
 
-.rounded-sm{
-    border-radius: 8px;
+.rounded-sm {
+    border-radius: 8px !important;
 }
-//widths
-// _widths.scss
 
-$widths: (
+.rounded-md {
+    border-radius: 20px !important; 
+}
+.rounded-lg {
+    border-radius: 34px !important; 
+}
+
+.rounded-xl {
+    border-radius: 50px !important; 
+}
+
+.border-transparent{
+    border: none;
+    outline: none;
+}
+
+//widths
+
+$dimensions: (
     45: 45%,
     55: 55%,
     50: 50%,
@@ -96,11 +136,18 @@ $widths: (
     25: 25%,
     75: 75%,
     65: 65%,
+    90: 90%,
+    10: 10%,
     full: 100%,
 );
-@each $key, $value in $widths {
+@each $key, $value in $dimensions {
     .w-#{$key} {
-        width: $value;
+        width: $value !important;
+    }
+}
+@each $key, $value in $dimensions {
+    .h-#{$key} {
+        height: $value !important;
     }
 }
 .enter-ani{
@@ -138,6 +185,9 @@ $widths: (
 }
 
 // colors
+.bg-white{
+    background-color: white;
+}
 .bg-transparent{
     background-color: transparent;
 }

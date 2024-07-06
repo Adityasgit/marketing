@@ -1,0 +1,40 @@
+.getstarted-container{
+    min-height: 100dvh;
+    color: $grey-F1F;
+    height: 100dvh;
+    .getstarted-main{
+        .getstarted-head{
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .getstarted-main{
+            .main-form{
+                h5{
+                    font-family: "Montserrat-Medium";
+                   
+                }
+                >div span{
+                    display: block;
+                    padding: 0.5rem 0;
+                    font-family: "Montserrat-Regular";
+                    font-size: small;
+                }
+                >div div{
+                    font-family: "Montserrat-Medium";
+                }
+            }
+
+        }
+        .getstarted-foot{
+            gap: 1rem;
+            div{
+                width: 100%;
+                button{
+                    width: 100%;
+                }
+            }
+           
+        }
+    }
+
+}
