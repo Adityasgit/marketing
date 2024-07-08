@@ -12,7 +12,8 @@ const Testimonials = () => {
       <Reveal delay={0.3}>
         {" "}
         <h2 className="testimonials-head lora-medium">
-          Our clients are ambitious, forward thinking, and want to create change for good.
+          Our clients are ambitious, forward thinking,  and want to create
+          change for good.
         </h2>
       </Reveal>
 

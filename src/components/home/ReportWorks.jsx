@@ -9,7 +9,7 @@ import { useRouter } from "next/router";
 const ReportWorks = () => {
   const router = useRouter();
   return (
-    <div className="report-works-container container flex-col align-center ">
+    <div className="report-works-container container-fluid flex-col align-center ">
       <Reveal>
         <h2 className="report-head blue-001 lora">How the Report Works</h2>
       </Reveal>

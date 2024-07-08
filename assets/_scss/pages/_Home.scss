@@ -1,28 +1,31 @@
 // section 1 container -- HERO
 @media screen and (max-width: 768px) {
     .hero-section-container{
-        padding: 2rem 1.5rem;
+        padding: 2rem 1.5rem !important;
         min-height: fit-content !important;
         .hero-main-wrapper{
             flex-direction: column-reverse;
             width: 100% !important;
             .hero-main-content{
+                width: 20rem !important;
                 text-align: center;
+                padding: 0 !important;
                 .hero-main-content-heading{
-                    font-size: 2rem !important;
+                    padding: 0 !important;
+                    font-size: 1.5rem !important;
                 }
                 .hero-main-content-paragrah{
-                    font-size: 0.9rem !important;
+                    font-size: 0.75rem !important;
                 }
-                
             }
             .hero-main-graph{
-                width: 100%;
+                width:100% !important;
                 padding: 3rem !important;
+                overflow: hidden !important;
             }
             .hero-main-graph img{
-                object-fit: contain;
-                width: 100% !important;
+                object-fit: contain !important;
+                max-width: 100% !important;
                 height: 100% !important;
             }
         }
@@ -31,20 +34,21 @@
     
 }
 .hero-section-container{
+    padding: 3rem 0;
     background-color:white ;
     width: 100%;
     min-height: fit-content;
     
     .hero-main-wrapper{
         .hero-main-content{
-            height: 80%;
+            width: 44.5rem;
+            padding-bottom: 9rem;
             .hero-main-content-heading{
-                font-weight: 500;
-                font-size: 3rem;
+                padding-top: 13rem;
+                font-size: 3.75rem;
             }
             .hero-main-content-paragraph{
-                font-weight: 500;
-                font-size: 16px;
+                font-size: 1rem;
                 padding: 1vmax 2vmax 1vmax 0;
             }
             .hero-main-content-button{
@@ -52,10 +56,9 @@
             }
         }
         .hero-main-graph{
-            height: 80%;
-            padding: 15px;
+            width: 30rem;
             img{
-                width: 25rem;
+                width: 30rem !important;
             }
         }
     }
@@ -91,7 +94,7 @@
 
 @media screen and (min-width:1400px ) and ( max-width:4000px) {
     .score-main-wrapper{
-        width: 50%;
+        width: 55rem !important;
         margin: 0 auto
     }
     .score-main-sticks{
@@ -105,32 +108,36 @@
 .score-concept-container{
     min-height: fit-content;
     padding-bottom: 10rem;
+    padding-top: 4rem;
     .score-head{
         .score-head-heading{
             margin: 1.5rem 0 0 0;
             color: $blue-001;
             font-family: "Lora";
             font-weight: 500;
-            font-size: 1.5rem;
+            font-size: 2rem;
         }
         .score-head-button{
             margin: 1.5rem 0;
+            font-size: 1rem;
         }
     }
     .score-main-wrapper{
+        width: 40rem;
+        margin: 0 auto;
         .score-main{
-            height: 20rem;
-            width: 75%;
+            height: 26rem;
+
             margin: 0 auto;
             position: relative;
             .score-main-graph svg{
                 width: 100%;
-                top: -6rem;
+                top: -3rem;
                 position: absolute;
             }
             .score-main-sticks{
                 width: 100%;
-                bottom: -2.2rem;
+                bottom: -1rem;
                 position: absolute;
                 align-items: flex-end;
                 justify-content: space-between;
@@ -141,7 +148,7 @@
                         font-family: "Montserrat-medium";
                         font-size: 0.9rem !important;
                         font-weight: 500;
-                        width: 25%;
+                        width: 25% !important;
                     }
                 }
                 >div{
@@ -188,15 +195,14 @@
             .c21,.c22,.c23{
             .grad{
                 gap: 2rem;  
-                padding: 7rem 5rem !important;
                 h3{
-                    font-size: 3rem !important;
+                    font-size: 1.25rem !important;
                 }
                 p{
-                    font-size: 1.6rem !important;
+                    font-size: 1rem !important;
                 }
                 button{
-font-size: 1.8rem;                }
+font-size: 1rem;                }
             }
         }}
     }
@@ -235,13 +241,12 @@ font-size: 1.8rem;                }
     }
 }
 .report-works-container{
-    min-height: fit-content;
     background-color: $light-blue-CCE;
     padding: 1rem 9rem 5rem 9rem;
-
+   
     .report-head{
         font-weight: 500;
-        font-size: 1.7rem;
+        font-size: 1.9rem;
         margin: 1rem;
     }
    .report-main{ 
@@ -274,14 +279,14 @@ font-size: 1.8rem;                }
 @media screen and (min-width:1400px ) and ( max-width:4000px) {
     .testimonials-container{
         .testimonials-head{
-            font-size: 2.8rem !important;
+            font-size: 2.5rem !important;
         }
         .testimonials-main-wrapper{
             >div div{
                gap: 2rem;
                justify-content: center;
                p{
-                font-size: 1.5rem !important;
+                font-size: 1.2rem !important;
                }
             }
         }
@@ -329,11 +334,9 @@ font-size: 1.8rem;                }
     min-height: fit-content;
     padding-bottom: 0;
     .testimonials-head{
-        font-size: 1.8rem;
-        width: 57%;
-        text-wrap:wrap;
-        overflow-wrap: break-word;
-        margin: 2rem 0 1rem 0;
+        font-size: 2rem;
+        width: 42rem;
+        margin: 5rem 0 2.4rem 0;
     }
     .testimonials-main-wrapper{
         margin: 2.5rem 0;
