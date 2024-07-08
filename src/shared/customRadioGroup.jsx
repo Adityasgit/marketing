@@ -38,6 +38,7 @@ const Line = ({ width, height }) => {
         borderLeft: "0",
         borderRight: "0",
       }}
+      className="radio-line"
     ></div>
   );
 };
