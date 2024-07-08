@@ -49,14 +49,6 @@ const Index = () => {
                 FINISH
               </CustomButton>
             </div>
-            <div>
-              <CustomButton
-                onClick={handleStartOver}
-                className="bg-transparent white border-transparent"
-              >
-                I’ll start over
-              </CustomButton>
-            </div>
           </div>
         </div>
         <Score width={`${100}%`} bgColor="#C09B30" />

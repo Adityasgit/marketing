@@ -5,7 +5,7 @@ const Controls = ({ onNext, onPrevious }) => {
   return (
     <div
       style={{ top: "35%", width: "100%" }}
-      className="absolute flex justify-between "
+      className="absolute flex justify-between controls-main"
     >
       <div style={{ margin: "0 6rem" }}>
         <CustomButton

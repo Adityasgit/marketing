@@ -17,3 +17,27 @@
         }
     }
 }
+@media screen and (max-width:768px) {
+    .assessment-container{
+        .assessment-main-wrapper{
+            .assessment-main-container{
+                width: 80% !important;
+                margin: 3rem 1rem;
+            }
+        }
+        .score-main{
+            left: 10% !important;
+            width: 80% !important;
+        }
+        .controls-main {
+            bottom: 4rem !important;
+            top: unset !important;
+            justify-content: center;
+            gap: 1rem;
+            >div {
+                margin: 0  !important;
+            }
+
+        }
+    }
+}

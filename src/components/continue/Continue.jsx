@@ -1,8 +1,9 @@
 import CustomButton from "@/shared/customButton"; // Adjust the import path as per your project structure
 import { QuestionContext } from "@/utils/QustionContext";
+import Image from "next/image";
 import { useRouter } from "next/router"; // Import the useRouter hook from Next.js
 import React, { useContext } from "react";
-
+import logo from "../../../assets/svg/logo-white.svg";
 const Index = () => {
   const router = useRouter(); // Initialize the router hook
   const { getAssessment, setAssessment, removeAssessment } =
@@ -26,7 +27,10 @@ const Index = () => {
   };
 
   return (
-    <div className="continue-container flex bg-blue-001">
+    <div className="continue-container relative flex-col bg-blue-001">
+      <div className="absolute" style={{ top: "2rem" }}>
+        <Image src={logo} alt="logo"></Image>
+      </div>
       <div className="continue-wrapper flex-col w-40 rounded-md">
         <h3 className="lora-medium">Hey there!</h3>
         <p className="generalSans-regular">

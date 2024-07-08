@@ -5,6 +5,7 @@ import logo from "../../../assets/svg/logo-white.svg";
 import CustomButton from "@/shared/customButton";
 import { useRouter } from "next/router";
 import { QuestionContext } from "@/utils/QustionContext";
+import IOSSwitch from "@/shared/iosSwitch";
 const Index = () => {
   const router = useRouter();
   const { getAssessment, setAssessment, removeAssessment } =
@@ -12,7 +13,7 @@ const Index = () => {
   const handleStartOver = () => {
     setAssessment({ ...getAssessment(), onGoing: false, progress: 0 });
     removeAssessment();
-    router.push("/assessment");
+    router.push("/");
   };
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
@@ -42,14 +43,20 @@ const Index = () => {
             style={{ gap: "1rem", margin: "2rem 0" }}
             className="flex-col w-full"
           >
-            {" "}
+            <div style={{ gap: "1rem" }} className="flex justify-center">
+              <div>Download</div>
+              <div>
+                <IOSSwitch></IOSSwitch>
+              </div>
+              <div>Print</div>
+            </div>{" "}
             <div>
               {" "}
               <CustomButton
                 onClick={() => {
-                  router.push("/congratulations/finish");
+                  handleStartOver();
                 }}
-                className="bg-yellow-C09 w-40 rounded-lg white"
+                className="bg-yellow-C09 rounded-lg white"
               >
                 {" "}
                 DOWNLOAD THE REPORT{" "}
