@@ -29,7 +29,7 @@ const ReportWorks = () => {
             </p>
             <div>
               <CustomButton
-                onClick={() => router.push("/getstarted")}
+                onClick={() => router.push("/continue")}
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
                 TAKE ASSESSMENT NOW
@@ -49,7 +49,7 @@ const ReportWorks = () => {
             <div>
               {" "}
               <CustomButton
-                onClick={() => router.push("/getstarted")}
+                onClick={() => router.push("/continue")}
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
                 TAKE ASSESSMENT NOW
@@ -75,7 +75,7 @@ const ReportWorks = () => {
             </p>
             <div>
               <CustomButton
-                onClick={() => router.push("/getstarted")}
+                onClick={() => router.push("/continue")}
                 className={"bg-transparent yellow-C09 border-yellow-C09"}
               >
                 TAKE ASSESSMENT NOW

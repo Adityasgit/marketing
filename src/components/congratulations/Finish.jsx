@@ -8,10 +8,9 @@ import { QuestionContext } from "@/utils/QustionContext";
 import IOSSwitch from "@/shared/iosSwitch";
 const Index = () => {
   const router = useRouter();
-  const { getAssessment, setAssessment, removeAssessment } =
-    useContext(QuestionContext);
+  const { setAssessment, removeAssessment } = useContext(QuestionContext);
   const handleStartOver = () => {
-    setAssessment({ ...getAssessment(), onGoing: false, progress: 0 });
+    setAssessment({ onGoing: false, progress: 0, answers: {} });
     removeAssessment();
     router.push("/");
   };
@@ -43,20 +42,27 @@ const Index = () => {
             style={{ gap: "1rem", margin: "2rem 0" }}
             className="flex-col w-full"
           >
-            <div style={{ gap: "1rem" }} className="flex justify-center">
-              <div>Download</div>
+            <div
+              style={{ gap: "1rem" }}
+              className="flex generalSans-medium justify-center"
+            >
+              <div className="w-25" style={{ textAlign: "right" }}>
+                Download
+              </div>
               <div>
                 <IOSSwitch></IOSSwitch>
               </div>
-              <div>Print</div>
+              <div className="w-25" style={{ textAlign: "left" }}>
+                Print
+              </div>
             </div>{" "}
-            <div>
+            <div className="w-full">
               {" "}
               <CustomButton
                 onClick={() => {
                   handleStartOver();
                 }}
-                className="bg-yellow-C09 rounded-lg white"
+                className="bg-yellow-C09 w-60 rounded-lg white"
               >
                 {" "}
                 DOWNLOAD THE REPORT{" "}

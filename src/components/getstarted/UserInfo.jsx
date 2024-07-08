@@ -24,7 +24,7 @@ const GetStarted = () => {
         <div className="getstarted-foot flex w-50">
           <div>
             <CustomButton
-              onClick={() => router.push("/")}
+              onClick={() => router.push("/continue")}
               className={"bg-transparent border-light-blue-CCE light-blue-CCE"}
             >
               Previous

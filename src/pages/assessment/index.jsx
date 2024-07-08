@@ -144,9 +144,6 @@ const Index = () => {
   useEffect(() => {
     setTotalQuestions(question.count);
     const ass = getAssessment();
-    if (ass && ass.onGoing) {
-      router.push("/continue");
-    }
     if (ass && ass.progress) {
       setCurrentQuestionId(ass.progress);
     } else {

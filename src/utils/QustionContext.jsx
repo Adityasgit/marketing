@@ -22,7 +22,7 @@ const QuestionContextProvider = ({ children }) => {
   };
 
   const [assessment, setAssessmentState] = useState(initialState);
-  const [totalQuestions, setTotalQuestions] = useState(0);
+  const [totalQuestions, setTotalQuestions] = useState(false);
 
   const getAssessment = () => {
     return assessment;

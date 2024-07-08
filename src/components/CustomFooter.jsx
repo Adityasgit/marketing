@@ -18,13 +18,13 @@ const Footer = () => {
         <div className="c12 flex">
           <CustomButton
             className={
-              "blue-001 border-light-blue-CCE bg-light-blue-CCE rounded-sm montserrat-medium"
+              "blue-001 border-light-blue-CCE bg-light-blue-CCE rounded-sm montserrat-medium change"
             }
           >
             CONTACT US
           </CustomButton>
           <CustomButton
-            onClick={() => router.push("/getstarted")}
+            onClick={() => router.push("/continue")}
             className={
               "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
             }

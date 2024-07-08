@@ -12,7 +12,12 @@ const Index = () => {
   // Function to handle continuing the assessment
   const handleContinue = () => {
     setAssessment({ ...getAssessment(), onGoing: false });
-    router.push("/assessment"); // Redirect to assessment page
+    const answers = getAssessment().answers;
+    if (Object.keys(answers).length === 0) {
+      handleStartOver();
+      return;
+    }
+    router.push("/assessment");
   };
 
   // Function to handle starting over the assessment
@@ -23,7 +28,7 @@ const Index = () => {
       progress: 0,
     });
     removeAssessment();
-    router.push("/assessment"); // Redirect to assessment page
+    router.push("/getstarted"); // Redirect to assessment page
   };
 
   return (

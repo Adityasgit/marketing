@@ -159,6 +159,7 @@
 // for carousel
 .score-carousel-container{
     padding: 4rem 2rem 6rem 2rem;
+    padding-bottom: 10rem;
     overflow: hidden;
     min-height: fit-content !important;
     .score-head-button{
@@ -170,6 +171,7 @@
     .co11{
         .absolute{
             width: 60%;
+            margin: 0.8rem 0;
         }
     }
     .carousel-buttons{
