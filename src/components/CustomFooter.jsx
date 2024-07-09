@@ -38,7 +38,12 @@ const Footer = () => {
           Copyright © 2024 Your business score. All right reserved. Terms and
           Conditions / Privacy Policy.
         </div>
-        <div className="montserrat-medium">Crafted by @techsphere</div>
+        <div
+          className="montserrat-medium"
+          onClick={() => router.push("https://techsphere.co.in/")}
+        >
+          Crafted by @techsphere
+        </div>
       </div>
     </div>
   );
