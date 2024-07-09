@@ -1,12 +1,14 @@
 .assessment-container{
-    height: 100dvh;
     min-height: 100dvh;
+    height: 100%;
     color: white;
     max-height: fit-content;
     .assessment-main-wrapper{
+        height: 90% !important;
         .assessment-main-container{
             text-align: center;
-            margin: 6rem;
+            margin: 12rem 0 !important;
+            padding-bottom: 8rem !important;
             h5{
                 padding: 1rem;
             }
@@ -22,7 +24,7 @@
         .assessment-main-wrapper{
             .assessment-main-container{
                 width: 80% !important;
-                margin: 3rem 1rem;
+                margin: 3rem 1rem !important;
             }
         }
         .score-main{
@@ -30,7 +32,7 @@
             width: 80% !important;
         }
         .controls-main {
-            bottom: 4rem !important;
+            bottom: -4rem !important;
             top: unset !important;
             justify-content: center;
             gap: 1rem;

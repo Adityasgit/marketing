@@ -10,7 +10,7 @@ const GetStarted = () => {
     <div className="getstarted-container bg-blue-001 flex justify-center align-center">
       <div className="getstarted-main white flex-col align-center w-40">
         <div>
-          <Image src={logo} alt="logo" />
+          <Image src={logo} alt="logo" style={{ marginTop: "1rem" }} />
         </div>
         <div className="getstarted-head">
           <p>

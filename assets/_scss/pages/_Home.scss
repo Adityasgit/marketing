@@ -68,7 +68,11 @@
 @media screen and (max-width: 768px) {
     .assessment-works-container{
        min-height: fit-content !important;
-       padding: 2rem !important;
+       padding: 2.6rem !important;
+       .assessment-heading{
+        margin-top: 0 !important;
+        font-size: 1.25rem !important;
+       }
     }
     .assessment-button{
         width: 0;
@@ -132,7 +136,7 @@
             position: relative;
             .score-main-graph svg{
                 width: 100%;
-                top: -3rem;
+                top: -3rem !important;
                 position: absolute;
             }
             .score-main-sticks{
@@ -165,19 +169,35 @@
 }
 // for carousel
 .score-carousel-container{
-    padding: 4rem 2rem 6rem 2rem;
-    padding-bottom: 10rem;
+    padding: 2.6rem 2rem 4rem 2rem !important;
     overflow: hidden;
     min-height: fit-content !important;
-    .score-head-button{
-        margin: 1rem 0;
+    .score-head{
+        .score-head-heading{
+            color: $blue-001;
+            font-family: "Lora";
+            font-weight: 500;
+            font-size: 1.25rem !important;
+        }
+        .score-head-button{
+            margin: 1rem 0 !important;
+            font-size: 0.75rem !important;
+        }
     }
     .score-main-graph svg{
+        width: 100% !important;
+        position: relative;
         top: -2rem !important;
     }
+    .score-main-sticks{
+        width: 100%;
+        bottom: 4rem;
+        position: relative;
+    }
     .co11{
+       
         .absolute{
-            width: 60%;
+            width: 70%;
             margin: 0.8rem 0;
         }
     }
@@ -209,36 +229,43 @@ font-size: 1rem;                }
 }
 @media screen and (max-width: 768px) {
     .report-works-container{
-        padding: 2rem !important;
+        padding: 2.6rem !important;
         min-height: fit-content !important;
-        
-    }
-    .report-main{
-        text-align: center;
-        .grad{
-            padding: 3rem 1.5rem !important;
-            h3{
-                font-size: 3rem !important;
+        .report-head{
+            font-size: 1.25rem !important;
+            margin: 0 !important;
+        }
+        .report-main{
+            text-align: center;
+            .grad{
+                padding: 3rem 1.5rem !important;
+                h3{
+                    font-size: 1rem !important;
+                }
+                p,button{
+                    font-size: 0.75rem !important;
+                }
             }
-        }
-        .c21,.c22,.c23{
-            display: flex !important;
-            flex-direction: column-reverse !important;
-            div{
-                width: 100% !important;
-                height: 30vmax;
+            .c21,.c22,.c23{
+                display: flex !important;
+                flex-direction: column-reverse !important;
+                div{
+                    width: 100% !important;
+                    height: 30vmax;
+                }
+               
             }
-           
-        }
-        .c22{
-            flex-direction: column !important;
-        }
-        >div{
-            height: fit-content !important;
+            .c22{
+                flex-direction: column !important;
+            }
+            >div{
+                height: fit-content !important;
+                
+            }
             
         }
-        
     }
+    
 }
 .report-works-container{
     background-color: $light-blue-CCE;
@@ -257,9 +284,7 @@ font-size: 1rem;                }
         gap: 1rem;
         color: white;
         background: linear-gradient(90deg, rgba(0, 26, 50, 0.74) 0%, #001A32 100%);
-        h3{
-            font-size: 1.5rem !important;
-        }
+        
     }
     img{
         width: 100%;
@@ -278,12 +303,12 @@ font-size: 1rem;                }
 // fifth section --- TESTIMONIALS
 @media screen and (min-width:1400px ) and ( max-width:4000px) {
     .testimonials-container{
+
         .testimonials-head{
             font-size: 2.5rem !important;
         }
         .testimonials-main-wrapper{
             >div div{
-               gap: 2rem;
                justify-content: center;
                p{
                 font-size: 1.2rem !important;
@@ -294,10 +319,12 @@ font-size: 1rem;                }
 }
 @media screen and (max-width: 768px) {
  .testimonials-container{
-    padding: 2rem !important;
+    padding: 2.6rem !important;
+    padding-bottom: 0 !important;
     .testimonials-head{
         width: 100% !important;
-        font-size: 1.4rem !important;
+        font-size: 1.25rem !important;
+        margin: 0 !important;
     }
     .testimonials-main-wrapper{
         .c21,.c22,.c23{
@@ -308,6 +335,9 @@ font-size: 1rem;                }
             }
             >div{
                 width: 100% !important;
+            }
+            .c212{
+                padding: 2rem 1rem !important;
             }
             .c2323{
                 padding: 2rem 0 1rem 0;

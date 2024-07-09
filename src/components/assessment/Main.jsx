@@ -4,7 +4,7 @@ import Binary from "./OptionTypes/Binary";
 
 const Main = ({ question, totalQuestions, index }) => {
   return (
-    <div className="assessment-main-container flex-col align-center w-40">
+    <div className="assessment-main-container flex-col justify-center align-center w-40">
       <h5 style={{ fontStyle: "italic" }}>
         Question {index} of {totalQuestions}
       </h5>

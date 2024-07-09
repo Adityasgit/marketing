@@ -32,11 +32,11 @@ const Index = () => {
   };
 
   return (
-    <div className="continue-container relative flex-col bg-blue-001">
+    <div className="continue-container container relative flex-col bg-blue-001">
       <div className="absolute" style={{ top: "2rem" }}>
         <Image src={logo} alt="logo"></Image>
       </div>
-      <div className="continue-wrapper flex-col w-40 rounded-md">
+      <div className="continue-wrapper flex-col  rounded-md">
         <h3 className="lora-medium">Hey there!</h3>
         <p className="generalSans-regular">
           Looks like you have an unfinished assessment saved.{" "}

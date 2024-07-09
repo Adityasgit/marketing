@@ -5,7 +5,7 @@ const UserInfoForm = () => {
     <div className="main-form flex-col">
       <div className="form-name w-full">
         <h5>1. What&#39;s your name? *</h5>
-        <div className="flex w-full" style={{ gap: "1rem" }}>
+        <div className="flex w-full justify-between" style={{ gap: "1rem" }}>
           <div>
             <span>First Name</span>
             <Input />

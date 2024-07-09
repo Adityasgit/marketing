@@ -11,7 +11,7 @@ const ReportWorks = () => {
   return (
     <div className="report-works-container container-fluid flex-col align-center ">
       <Reveal>
-        <h2 className="report-head blue-001 lora">How the Report Works</h2>
+        <div className="report-head blue-001 lora">How the Report Works</div>
       </Reveal>
       <div className="report-main flex-col align-center">
         <div className="c21 flex">
@@ -20,10 +20,10 @@ const ReportWorks = () => {
           </Reveal>
 
           <Reveal delay={"0.8"} className="w-45 grad flex-col justify-center">
-            <h3 className="lora" style={{ fontSize: "large" }}>
+            <h3 className="lora" style={{ fontSize: "1.25rem" }}>
               1. Complete the short assessment
             </h3>
-            <p className="montserrat-medium" style={{ fontSize: "small" }}>
+            <p className="montserrat-medium" style={{ fontSize: "1rem" }}>
               The assessment will take you 10 minutes to complete and is
               designed to give you a detailed diagnosis of your business.
             </p>
