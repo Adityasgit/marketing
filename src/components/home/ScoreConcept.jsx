@@ -64,7 +64,7 @@ const ScoreConcept = () => {
           </CustomButton>
         </div>
       </div>
-      <Reveal delay={0.6}>
+      <Reveal delay={0.3}>
         <div className="score-main-wrapper" id="score-main-id">
           <div className="score-main">
             <div className="score-main-graph">
@@ -272,7 +272,7 @@ const ScoreConceptCarousel = () => {
           </CustomButton>
         </div>
       </div>
-      <Reveal delay={0.6}>
+      <Reveal delay={0.3}>
         <div className="score-main-wrapper" id="score-main-id">
           <div className="score-main relative">
             <div className="score-main-graph">

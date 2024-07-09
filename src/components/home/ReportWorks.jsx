@@ -9,79 +9,81 @@ import { useRouter } from "next/router";
 const ReportWorks = () => {
   const router = useRouter();
   return (
-    <div className="report-works-container container-fluid flex-col align-center ">
-      <Reveal>
-        <div className="report-head blue-001 lora">How the Report Works</div>
-      </Reveal>
-      <div className="report-main flex-col align-center">
-        <div className="c21 flex">
-          <Reveal delay={"0.6"} className="w-55">
-            <Image src={img1} alt="img1" />
-          </Reveal>
+    <div className="report-works-container">
+      <div className="container  flex-col align-center ">
+        <Reveal>
+          <div className="report-head blue-001 lora">How the Report Works</div>
+        </Reveal>
+        <div className="report-main flex-col align-center">
+          <div className="c21 flex">
+            <Reveal delay={"0.3"} className="w-55">
+              <Image src={img1} alt="img1" />
+            </Reveal>
 
-          <Reveal delay={"0.8"} className="w-45 grad flex-col justify-center">
-            <h3 className="lora" style={{ fontSize: "1.25rem" }}>
-              1. Complete the short assessment
-            </h3>
-            <p className="montserrat-medium" style={{ fontSize: "1rem" }}>
-              The assessment will take you 10 minutes to complete and is
-              designed to give you a detailed diagnosis of your business.
-            </p>
-            <div>
-              <CustomButton
-                onClick={() => router.push("/continue")}
-                className={"bg-transparent yellow-C09 border-yellow-C09"}
-              >
-                TAKE ASSESSMENT NOW
-              </CustomButton>
-            </div>
-          </Reveal>
-        </div>
-        <div className="c22 flex">
-          <Reveal delay={0.8} className="w-55 grad flex-col justify-center">
-            <h3 className="lora" style={{ fontSize: "large" }}>
-              2. Get your report
-            </h3>
-            <p className="montserrat-medium" style={{ fontSize: "small" }}>
-              You will receive a grade for each of the six parts of your
-              business.
-            </p>
-            <div>
-              {" "}
-              <CustomButton
-                onClick={() => router.push("/continue")}
-                className={"bg-transparent yellow-C09 border-yellow-C09"}
-              >
-                TAKE ASSESSMENT NOW
-              </CustomButton>
-            </div>
-          </Reveal>
-          <Reveal delay={0.6} className="w-45">
-            <Image src={img2} alt="img1" />
-          </Reveal>
-        </div>
-        <div className="c23 flex">
-          <Reveal delay={0.6} className="w-55">
-            <Image src={img3} alt="img1" />
-          </Reveal>
-          <Reveal delay={0.8} className="w-45 grad flex-col justify-center">
-            <h3 className="lora" style={{ fontSize: "large" }}>
-              3. Optimize your business
-            </h3>
-            <p className="montserrat-medium" style={{ fontSize: "small" }}>
-              In addition to your customized report, you will receive a plan
-              with next steps you can immediately take to optimize your business
-              for revenue.
-            </p>
-            <div>
-              <CustomButton
-                onClick={() => router.push("/continue")}
-                className={"bg-transparent yellow-C09 border-yellow-C09"}
-              >
-                TAKE ASSESSMENT NOW
-              </CustomButton>
-            </div>
-          </Reveal>
+            <Reveal delay={"0.4"} className="w-45 grad flex-col justify-center">
+              <h3 className="lora" style={{ fontSize: "1.25rem" }}>
+                1. Complete the short assessment
+              </h3>
+              <p className="montserrat-medium" style={{ fontSize: "1rem" }}>
+                The assessment will take you 10 minutes to complete and is
+                designed to give you a detailed diagnosis of your business.
+              </p>
+              <div>
+                <CustomButton
+                  onClick={() => router.push("/continue")}
+                  className={"bg-transparent yellow-C09 border-yellow-C09"}
+                >
+                  TAKE ASSESSMENT NOW
+                </CustomButton>
+              </div>
+            </Reveal>
+          </div>
+          <div className="c22 flex">
+            <Reveal delay={0.4} className="w-55 grad flex-col justify-center">
+              <h3 className="lora" style={{ fontSize: "large" }}>
+                2. Get your report
+              </h3>
+              <p className="montserrat-medium" style={{ fontSize: "small" }}>
+                You will receive a grade for each of the six parts of your
+                business.
+              </p>
+              <div>
+                {" "}
+                <CustomButton
+                  onClick={() => router.push("/continue")}
+                  className={"bg-transparent yellow-C09 border-yellow-C09"}
+                >
+                  TAKE ASSESSMENT NOW
+                </CustomButton>
+              </div>
+            </Reveal>
+            <Reveal delay={0.3} className="w-45">
+              <Image src={img2} alt="img1" />
+            </Reveal>
+          </div>
+          <div className="c23 flex">
+            <Reveal delay={0.3} className="w-55">
+              <Image src={img3} alt="img1" />
+            </Reveal>
+            <Reveal delay={0.4} className="w-45 grad flex-col justify-center">
+              <h3 className="lora" style={{ fontSize: "large" }}>
+                3. Optimize your business
+              </h3>
+              <p className="montserrat-medium" style={{ fontSize: "small" }}>
+                In addition to your customized report, you will receive a plan
+                with next steps you can immediately take to optimize your
+                business for revenue.
+              </p>
+              <div>
+                <CustomButton
+                  onClick={() => router.push("/continue")}
+                  className={"bg-transparent yellow-C09 border-yellow-C09"}
+                >
+                  TAKE ASSESSMENT NOW
+                </CustomButton>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
     </div>

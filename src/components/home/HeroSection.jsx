@@ -26,7 +26,7 @@ const HeorSection = () => {
               Transform Your Business with Actionable Insights
             </h1>
           </Reveal>
-          <Reveal delay={0.3}>
+          <Reveal delay={0.1}>
             <p className="montserrat-medium hero-main-content-paragraph">
               Take our comprehensive assessment and receive a detailed business
               report that will guide your growth and success. Get started today!

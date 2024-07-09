@@ -11,13 +11,13 @@ const Testimonials = () => {
     <div className="testimonials-container container">
       <Reveal delay={0.3}>
         {" "}
-        <h2 className="testimonials-head lora-medium">
-          Our clients are ambitious, forward thinking,  and want to create
-          change for good.
+        <h2 className="testimonials-head w-62 lora-medium">
+          Our clients are ambitious, forward thinking, 
+          <span>and want to createchange for good.</span>
         </h2>
       </Reveal>
 
-      <Reveal delay={0.6} className="testimonials-main-wrapper">
+      <Reveal delay={0.3} className="testimonials-main-wrapper">
         <div className="c21 flex ">
           <div className="c211 w-40 h-full">
             <video
@@ -34,7 +34,7 @@ const Testimonials = () => {
               <source src={vid} type="video/mp4" />
             </video>
           </div>
-          <div className="c212 w-60 h-full align-center flex-col rounded-sm bg-light-yellow-F7D">
+          <div className="c212 w-60 align-center justify-center flex-col rounded-sm bg-light-yellow-F7D">
             <div className="w-75">
               <Image
                 style={{ objectFit: "contain", width: "100%" }}
@@ -71,12 +71,12 @@ const Testimonials = () => {
                 the end of this month.
               </p>
               <div className="c22223 blue-001">
-                <div className="lora" style={{ fontSize: "1.5rem" }}>
+                <div className="lora" style={{ fontSize: "1.875rem" }}>
                   Harshit Gala
                 </div>
                 <div
                   className="montserrat-medium"
-                  style={{ fontSize: "0.8rem", letterSpacing: "0.2px" }}
+                  style={{ fontSize: "1rem", letterSpacing: "0.2px" }}
                 >
                   BRAND DESIGN
                 </div>
@@ -97,19 +97,24 @@ const Testimonials = () => {
             <div className="c2321 zomato">
               <Image src={zomato} alt="zomanto" />
             </div>
-            <p className="c2322 montserrat-medium blue-001">
-              I&apos;ve been moving my business to the next level ever since
-              I&apos;ve been attending the Business Growth Mastermind sessions
-              and I am almost at the verge of completing my business model by
-              the end of this month.
+            <p
+              className="c2322 montserrat-medium blue-001"
+              style={{ fontSize: "1rem" }}
+            >
+              Phenom has been instrumental in getting us to the next level from
+              our initial phase to the growth phase. Employee satisfaction got
+              high. Sales kicked off and we almost doubled our revenues.Phenom
+              has been instrumental in getting us to the next level from our
+              initial phase to the growth phase. Employee satisfaction got high.
+              Sales kicked off and we almost doubled our revenues.
             </p>
             <div className="c2323 blue-001">
-              <div className="lora-medium" style={{ fontSize: "1.5rem" }}>
+              <div className="lora-medium" style={{ fontSize: "1.875rem" }}>
                 Prateek Kumar
               </div>
               <div
                 className="montserrat-medium"
-                style={{ fontSize: "0.8rem", letterSpacing: "0.2px" }}
+                style={{ fontSize: "1rem", letterSpacing: "0.2px" }}
               >
                 EVENT MANAGER
               </div>
