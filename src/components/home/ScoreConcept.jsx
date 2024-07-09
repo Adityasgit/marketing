@@ -18,7 +18,7 @@ const p =
 const ScoreConcept = () => {
   const router = useRouter();
   const [linePosition, setLinePosition] = useState(0);
-  const [hoveredStick, setHoveredStick] = useState(null);
+  const [hoveredStick, setHoveredStick] = useState(1);
 
   useEffect(() => {
     const handleMouseMove = (event) => {
@@ -32,6 +32,10 @@ const ScoreConcept = () => {
 
     const cont = document.getElementById("score-main-id");
     cont.addEventListener("mousemove", handleMouseMove);
+    cont.addEventListener("mouseleave", () => {
+      setHoveredStick(1);
+      setLinePosition(0);
+    });
 
     return () => {
       cont.removeEventListener("mousemove", handleMouseMove);
