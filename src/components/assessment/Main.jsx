@@ -10,18 +10,22 @@ const Main = ({ question, totalQuestions, index }) => {
       </h5>
       <h4>{question.question}</h4>
       <div>
-        {question.type === "binary" && (
-          <Binary questionId={question.id} options={question.questionOptions} />
+        {question.type === "BINARY" && (
+          <Binary
+            questionId={question.uuid}
+            options={question.questionOptions}
+          />
         )}
       </div>
       <div>
-        {question.type === "number" && (
-          <Number questionId={question.id} options={question.questionOptions} />
-        )}
+        {question.type === "NUMBER" && <Number questionId={question.uuid} />}
       </div>
       <div>
-        {question.type === "range" && (
-          <Range questionId={question.id} options={question.questionOptions} />
+        {question.type === "RANGE" && (
+          <Range
+            questionId={question.uuid}
+            options={question.questionOptions}
+          />
         )}
       </div>
     </div>

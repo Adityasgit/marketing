@@ -35,7 +35,22 @@
                     font-family: "Montserrat-Medium";
                 }
             }
+         
 
+        }
+        .business-form-container{
+            >div{
+                margin-top: 1rem !important;
+            }
+            .flex{
+                text-align: center;
+                margin: 1rem;
+                >div{
+                    width: 45%;
+                    padding: 1rem 2rem;
+                    border-radius: 8px;
+                }
+            }
         }
         .getstarted-foot{
             gap: 1rem;

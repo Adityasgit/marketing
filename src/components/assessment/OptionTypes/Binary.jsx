@@ -1,23 +1,44 @@
 import CustomButton from "@/shared/customButton";
-import React from "react";
+import { QuestionContext } from "@/utils/QustionContext";
+import { UserContext } from "@/utils/UserContext";
+import React, { useContext, useEffect, useState } from "react";
 
-const Binary = ({ options }) => {
+const Binary = ({ options, questionId }) => {
+  const { saveCurrentAnswer } = useContext(QuestionContext);
+  const { getUser } = useContext(UserContext);
+  const [selected, setSelected] = useState(null);
+  useEffect(() => {
+    setSelected(null);
+  }, []);
   return (
     <div className="flex-col" style={{ gap: "1rem", minWidth: "8rem" }}>
-      {options ? (
+      {options &&
         options.map((i, idx) => (
           <>
             {" "}
-            <CustomButton>{options?.[idx].label}</CustomButton>
+            <CustomButton
+              key={idx}
+              className={`${i.uuid === selected ? "bg-blue-001" : ""}`}
+              onClick={() => {
+                if (getUser.uuid) {
+                  saveCurrentAnswer({
+                    optionUuid: i.uuid,
+                    questionUuid: questionId,
+                    userUuid: getUser.uuid,
+                  });
+                }
+                setSelected(i.uuid);
+              }}
+              style={
+                i.uuid === selected
+                  ? { backgroundColor: "#023768", color: "white" }
+                  : ""
+              }
+            >
+              {options?.[idx].label}
+            </CustomButton>
           </>
-        ))
-      ) : (
-        <>
-          {" "}
-          <CustomButton>Yes</CustomButton>
-          <CustomButton>No</CustomButton>
-        </>
-      )}
+        ))}
     </div>
   );
 };

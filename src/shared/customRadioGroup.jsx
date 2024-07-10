@@ -1,7 +1,14 @@
-import React, { useState } from "react";
+import { QuestionContext } from "@/utils/QustionContext";
+import { UserContext } from "@/utils/UserContext";
+import React, { useContext, useEffect, useState } from "react";
 
-const RadioGroup = ({ range }) => {
-  const [selected, setSelected] = useState(0);
+const RadioGroup = ({ range, questionId }) => {
+  const { saveCurrentAnswer } = useContext(QuestionContext);
+  const { getUser } = useContext(UserContext);
+  const [selected, setSelected] = useState(null);
+  useEffect(() => {
+    setSelected(null);
+  }, []);
   return (
     <div className="flex justify-center align-center">
       {range.map((i, idx) =>
@@ -9,18 +16,42 @@ const RadioGroup = ({ range }) => {
           <div
             key={idx}
             className="flex align-center"
-            onClick={() => setSelected(idx)}
+            onClick={() => {
+              if (getUser.uuid) {
+                saveCurrentAnswer({
+                  optionUuid: i.uuid,
+                  questionUuid: questionId,
+                  userUuid: getUser.uuid,
+                });
+                console.log(i.uuid, questionId, getUser.uuid);
+              }
+              setSelected(i.uuid);
+            }}
           >
-            <Circle width={"15px"} toggle={selected === idx} />
+            <Circle width={"15px"} toggle={selected === i.uuid} />
             <Line width={"3rem"} height={"1px"} />
           </div>
         ) : (
-          <></>
+          <div key={idx}></div>
         )
       )}
-      <div onClick={() => setSelected(range.length - 1)}>
+      <div
+        onClick={() => {
+          if (getUser.uuid) {
+            saveCurrentAnswer({
+              optionUuid: range[range.length - 1].uuid,
+              questionUuid: questionId,
+              userUuid: getUser.uuid,
+            });
+          }
+          setSelected(range[range.length - 1].uuid);
+        }}
+      >
         {" "}
-        <Circle width={"15px"} toggle={selected === range.length - 1} />
+        <Circle
+          width={"15px"}
+          toggle={selected === range[range.length - 1].uuid}
+        />
       </div>
     </div>
   );

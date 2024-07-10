@@ -1,11 +1,11 @@
 "use client";
+import axios from "axios";
 import React, { useState, createContext, useContext } from "react";
 import { useCookies } from "react-cookie";
 
 export const QuestionContext = createContext();
-
 const QuestionContextProvider = ({ children }) => {
-  const [cookies, setCookie, removeCookie] = useCookies(["assessment"]);
+  const [cookies, setCookie, removeCookie] = useCookies(["assessment", "user"]);
 
   const handleSetCookie = (value) => {
     setCookie("assessment", value);
@@ -22,8 +22,8 @@ const QuestionContextProvider = ({ children }) => {
   };
 
   const [assessment, setAssessmentState] = useState(initialState);
-  const [totalQuestions, setTotalQuestions] = useState(false);
-
+  const [getTotalQuestions, setTotalQuestions] = useState(false);
+  const [getQuestions, setquestions] = useState([]);
   const getAssessment = () => {
     return assessment;
   };
@@ -45,14 +45,52 @@ const QuestionContextProvider = ({ children }) => {
     });
   };
 
+  const saveCurrentAnswer = async (
+    { questionUuid, optionUuid, userUuid },
+    value = false
+  ) => {
+    if (value) {
+      await axios.post(process.env.NEXT_PUBLIC_API_BASE_URL + "/user/answer", {
+        questionUuid,
+        optionUuid,
+        userUuid,
+        value,
+      });
+    } else {
+      await axios.post(process.env.NEXT_PUBLIC_API_BASE_URL + "/user/answer", {
+        questionUuid,
+        optionUuid,
+        userUuid,
+      });
+    }
+    const answers = assessment.answers;
+    const updatedAnswers = { ...answers, [questionUuid]: optionUuid };
+    setAssessment({ ...assessment, answers: updatedAnswers });
+  };
+
+  // api calls
+
+  const fetchQuestions = async () => {
+    const { data } = await axios.get(
+      process.env.NEXT_PUBLIC_API_BASE_URL + "/question"
+    );
+    console.log(data);
+    setTotalQuestions(data.count);
+    setquestions(data.list);
+    return;
+  };
   return (
     <QuestionContext.Provider
       value={{
         getAssessment,
         setAssessment,
         removeAssessment,
-        totalQuestions,
+        getTotalQuestions,
         setTotalQuestions,
+        getQuestions,
+        fetchQuestions,
+        setquestions,
+        saveCurrentAnswer,
       }}
     >
       {children}

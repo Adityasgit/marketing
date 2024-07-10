@@ -1,6 +1,7 @@
 import React from "react";
 import RadioGroup from "@/shared/customRadioGroup";
-const Range = () => {
+
+const Range = ({ options, questionId }) => {
   return (
     <div
       style={{ gap: "1rem" }}
@@ -9,7 +10,7 @@ const Range = () => {
       <div>Not Really</div>
       <div style={{ cursor: "pointer" }}>
         {" "}
-        <RadioGroup range={[1, 2, 3, 4, 5]} />
+        <RadioGroup questionId={questionId} range={options} />
       </div>
       <div>Absolutely</div>
     </div>

@@ -4,10 +4,12 @@ import Image from "next/image";
 import { useRouter } from "next/router"; // Import the useRouter hook from Next.js
 import React, { useContext } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
+import { UserContext } from "@/utils/UserContext";
 const Index = () => {
   const router = useRouter(); // Initialize the router hook
   const { getAssessment, setAssessment, removeAssessment } =
     useContext(QuestionContext);
+  const { deleteUser } = useContext(UserContext);
 
   // Function to handle continuing the assessment
   const handleContinue = () => {
@@ -22,12 +24,8 @@ const Index = () => {
 
   // Function to handle starting over the assessment
   const handleStartOver = () => {
-    setAssessment({
-      ...getAssessment(),
-      onGoing: false,
-      progress: 0,
-    });
     removeAssessment();
+    deleteUser();
     router.push("/getstarted"); // Redirect to assessment page
   };
 

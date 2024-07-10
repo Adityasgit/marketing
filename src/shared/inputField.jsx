@@ -8,11 +8,15 @@ const Input = ({
   margin = "0 0 1rem 0",
   bgColor = "white",
   color = "black",
+  onChange,
+  value,
 }) => {
   return (
     <input
       type={type}
       placeholder={children}
+      onChange={onChange}
+      value={value}
       className="rounded-sm"
       style={{
         padding: padding,

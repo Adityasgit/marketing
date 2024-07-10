@@ -1,6 +1,23 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Input from "../../shared/inputField";
+import { UserContext } from "@/utils/UserContext";
 const UserInfoForm = () => {
+  const { setUserInfo, getUser } = useContext(UserContext);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [mobileNumber, setmobileNumber] = useState("");
+  const [emailAddress, setEmailAddress] = useState("");
+
+  useEffect(() => {
+    setUserInfo({
+      ...getUser,
+      firstName,
+      lastName,
+      mobileNumber,
+      emailAddress,
+    });
+  }, [firstName, lastName, mobileNumber, emailAddress]);
+
   return (
     <div className="main-form flex-col">
       <div className="form-name w-full">
@@ -8,11 +25,17 @@ const UserInfoForm = () => {
         <div className="flex w-full justify-between" style={{ gap: "1rem" }}>
           <div>
             <span>First Name</span>
-            <Input />
+            <Input
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+            />
           </div>
           <div>
             <span>Last Name</span>
-            <Input />
+            <Input
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+            />
           </div>
         </div>
       </div>
@@ -21,7 +44,11 @@ const UserInfoForm = () => {
         <div>
           <div>
             <span>Email ID</span>
-            <Input />
+            <Input
+              type="email"
+              value={emailAddress}
+              onChange={(e) => setEmailAddress(e.target.value)}
+            />
           </div>
         </div>
       </div>
@@ -30,7 +57,10 @@ const UserInfoForm = () => {
         <div>
           <span>Phone Number</span>
 
-          <Input />
+          <Input
+            value={mobileNumber}
+            onChange={(e) => setmobileNumber(e.target.value)}
+          />
         </div>
       </div>
     </div>
