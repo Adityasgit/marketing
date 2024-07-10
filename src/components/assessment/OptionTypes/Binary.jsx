@@ -2,14 +2,18 @@ import CustomButton from "@/shared/customButton";
 import { QuestionContext } from "@/utils/QustionContext";
 import { UserContext } from "@/utils/UserContext";
 import React, { useContext, useEffect, useState } from "react";
+import { useCookies } from "react-cookie";
 
 const Binary = ({ options, questionId }) => {
   const { saveCurrentAnswer } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
-  const [selected, setSelected] = useState(null);
+  const [cookies] = useCookies("assessment");
+  const [selected, setSelected] = useState(
+    cookies["assessment"].answers[questionId]
+  );
   useEffect(() => {
-    setSelected(null);
-  }, []);
+    setSelected(cookies["assessment"].answers[questionId]);
+  }, [questionId]);
   return (
     <div className="flex-col" style={{ gap: "1rem", minWidth: "8rem" }}>
       {options &&

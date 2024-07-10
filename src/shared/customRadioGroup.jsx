@@ -1,14 +1,18 @@
 import { QuestionContext } from "@/utils/QustionContext";
 import { UserContext } from "@/utils/UserContext";
 import React, { useContext, useEffect, useState } from "react";
+import { useCookies } from "react-cookie";
 
 const RadioGroup = ({ range, questionId }) => {
   const { saveCurrentAnswer } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
-  const [selected, setSelected] = useState(null);
+  const [cookies] = useCookies("assessment");
+  const [selected, setSelected] = useState(
+    cookies["assessment"].answers[questionId]
+  );
   useEffect(() => {
-    setSelected(null);
-  }, []);
+    setSelected(cookies["assessment"].answers[questionId]);
+  }, [questionId]);
   return (
     <div className="flex justify-center align-center">
       {range.map((i, idx) =>

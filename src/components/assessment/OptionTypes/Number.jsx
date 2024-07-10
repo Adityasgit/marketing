@@ -3,7 +3,7 @@ import { QuestionContext } from "@/utils/QustionContext";
 import { UserContext } from "@/utils/UserContext";
 import React, { useContext, useRef, useState } from "react";
 
-const Number = ({ questionId }) => {
+const Number = ({ questionId, options }) => {
   const { saveCurrentAnswer } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
   const [value, setValue] = useState(null);
@@ -26,7 +26,7 @@ const Number = ({ questionId }) => {
               {
                 questionUuid: questionId,
                 userUuid: getUser.uuid,
-                optionUuid: "",
+                optionUuid: options[0].uuid,
               },
               value
             );

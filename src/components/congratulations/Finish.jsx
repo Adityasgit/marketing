@@ -6,14 +6,38 @@ import CustomButton from "@/shared/customButton";
 import { useRouter } from "next/router";
 import { QuestionContext } from "@/utils/QustionContext";
 import IOSSwitch from "@/shared/iosSwitch";
+import axios from "axios";
+import { useCookies } from "react-cookie";
 const Index = () => {
   const router = useRouter();
-  const { setAssessment, removeAssessment } = useContext(QuestionContext);
-  const handleStartOver = () => {
-    setAssessment({ onGoing: false, progress: 0, answers: {} });
+  const { fetchReport, removeAssessment } = useContext(QuestionContext);
+  const [cookies] = useCookies("user");
+  const handleStartOver = async () => {
+    const link = await fetchReport();
+    downloadPDF(link);
     removeAssessment();
     router.push("/");
   };
+
+  function downloadPDF(pdfLink) {
+    const link = document.createElement("a");
+    link.href = pdfLink;
+    link.download = `${cookies["user"].firstName || "CustomReport"}.pdf`; // Set the desired file name
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function printPDF(pdfLink) {
+    const iframe = document.createElement("iframe");
+    iframe.src = pdfLink;
+    iframe.style.display = "none";
+    document.body.appendChild(iframe);
+    iframe.onload = () => {
+      iframe.contentWindow.print();
+      document.body.removeChild(iframe);
+    };
+  }
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
       {" "}

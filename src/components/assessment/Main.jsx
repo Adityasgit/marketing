@@ -18,7 +18,12 @@ const Main = ({ question, totalQuestions, index }) => {
         )}
       </div>
       <div>
-        {question.type === "NUMBER" && <Number questionId={question.uuid} />}
+        {question.type === "NUMBER" && (
+          <Number
+            options={question.questionOptions}
+            questionId={question.uuid}
+          />
+        )}
       </div>
       <div>
         {question.type === "RANGE" && (

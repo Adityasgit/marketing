@@ -45,6 +45,13 @@ const QuestionContextProvider = ({ children }) => {
     });
   };
 
+  const fetchReport = async () => {
+    const { data } = await axios.post(
+      process.env.NEXT_PUBLIC_API_BASE_URL + "/custom-report",
+      { userUuid: cookies["user"].uuid }
+    );
+    return data.customReportPdfPath;
+  };
   const saveCurrentAnswer = async (
     { questionUuid, optionUuid, userUuid },
     value = false
@@ -91,6 +98,7 @@ const QuestionContextProvider = ({ children }) => {
         fetchQuestions,
         setquestions,
         saveCurrentAnswer,
+        fetchReport,
       }}
     >
       {children}
