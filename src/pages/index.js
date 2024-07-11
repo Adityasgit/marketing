@@ -18,7 +18,6 @@ const Index = () => {
     const handleResize = () => {
       setIsDesktop(window.innerWidth > 1024);
     };
-    console.log(window)
 
     // Initial check
     handleResize();

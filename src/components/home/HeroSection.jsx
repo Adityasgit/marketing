@@ -35,7 +35,7 @@ const HeorSection = () => {
 
           <div className="hero-main-content-button">
             <CustomButton
-              onClick={() => router.push("/continue")}
+              onClick={() => router.push("/getstarted")}
               className={"bg-blue-001 white"}
             >
               TAKE ASSESSMENT NOW

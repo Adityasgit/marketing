@@ -115,7 +115,9 @@ const BusinessInfoForm = () => {
         <div className="flex" style={{ gap: "1rem", flexWrap: "wrap" }}>
           {industryOptions.map((opt, idx) => (
             <div
-              className={`${opt === industry ? "bg-light-grey-F1F black" : ""}`}
+              className={`${
+                opt === industry ? "bg-blue-023 white" : "bg-white black"
+              }`}
               key={idx}
               onClick={() => setIndustry(opt)}
             >
@@ -131,7 +133,7 @@ const BusinessInfoForm = () => {
           {annualRevenueOptions.map((opt, idx) => (
             <div
               className={`${
-                opt === annualRevenue ? "bg-light-grey-F1F black" : ""
+                opt === annualRevenue ? "bg-blue-023 white" : "bg-white black"
               }`}
               key={idx}
               onClick={() => setAnnualRevenue(opt)}
@@ -148,7 +150,7 @@ const BusinessInfoForm = () => {
           {empolyeeCountOptions.map((opt, idx) => (
             <div
               className={`${
-                opt === employeeCount ? "bg-light-grey-F1F black" : ""
+                opt === employeeCount ? "bg-blue-023 white" : "bg-white black"
               }`}
               key={idx}
               onClick={() => setEmployeeCount(opt)}

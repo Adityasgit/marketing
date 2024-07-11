@@ -2,20 +2,24 @@ import CustomButton from "@/shared/customButton"; // Adjust the import path as p
 import { QuestionContext } from "@/utils/QustionContext";
 import Image from "next/image";
 import { useRouter } from "next/router"; // Import the useRouter hook from Next.js
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
 import { UserContext } from "@/utils/UserContext";
 const Index = () => {
   const router = useRouter(); // Initialize the router hook
   const { getAssessment, setAssessment, removeAssessment } =
     useContext(QuestionContext);
-  const { deleteUser } = useContext(UserContext);
-
+  const { deleteUser, getUser } = useContext(UserContext);
+  useEffect(() => {
+    if (!getUser.uuid) {
+      router.push("/getstarted");
+    }
+  }, []);
   // Function to handle continuing the assessment
   const handleContinue = () => {
     setAssessment({ ...getAssessment(), onGoing: false });
-    const answers = getAssessment().answers;
-    if (Object.keys(answers).length === 0) {
+
+    if (!getUser.uuid) {
       handleStartOver();
       return;
     }

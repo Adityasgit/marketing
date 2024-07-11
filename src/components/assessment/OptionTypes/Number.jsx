@@ -13,28 +13,21 @@ const Number = ({ questionId, options }) => {
       <input
         type="number"
         ref={input}
+        value={value}
         style={{ padding: "10px 24px", borderRadius: "8px" }}
         placeholder="Enter a Number"
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => {
+          setValue(e.target.value);
+          saveCurrentAnswer(
+            {
+              questionUuid: questionId,
+              userUuid: getUser.uuid,
+              optionUuid: options[0].uuid,
+            },
+            e.target.value
+          );
+        }}
       />
-      <div style={{ margin: "2rem" }}>
-        {" "}
-        <CustomButton
-          onClick={() => {
-            input.current.disabled = true;
-            saveCurrentAnswer(
-              {
-                questionUuid: questionId,
-                userUuid: getUser.uuid,
-                optionUuid: options[0].uuid,
-              },
-              value
-            );
-          }}
-        >
-          OK
-        </CustomButton>
-      </div>
     </div>
   );
 };

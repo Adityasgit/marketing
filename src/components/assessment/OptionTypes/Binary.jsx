@@ -9,10 +9,10 @@ const Binary = ({ options, questionId }) => {
   const { getUser } = useContext(UserContext);
   const [cookies] = useCookies("assessment");
   const [selected, setSelected] = useState(
-    cookies["assessment"].answers[questionId]
+    cookies["assessment"]?.answers[questionId] || null
   );
   useEffect(() => {
-    setSelected(cookies["assessment"].answers[questionId]);
+    setSelected(cookies["assessment"]?.answers[questionId] || null);
   }, [questionId]);
   return (
     <div className="flex-col" style={{ gap: "1rem", minWidth: "8rem" }}>

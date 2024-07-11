@@ -43,7 +43,7 @@ const IOSSwitch = styled((props) => (
   },
   "& .MuiSwitch-track": {
     borderRadius: 26 / 2,
-    backgroundColor: "#C09B30",
+    backgroundColor: "#f1f3f5",
     opacity: 1,
   },
 }));

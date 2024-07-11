@@ -42,6 +42,7 @@ const QuestionContextProvider = ({ children }) => {
       onGoing: false,
       progress: null,
       answers: {},
+      values: {},
     });
   };
 
@@ -53,6 +54,36 @@ const QuestionContextProvider = ({ children }) => {
     return data.customReportPdfPath;
   };
   const saveCurrentAnswer = async (
+    { questionUuid, optionUuid, userUuid },
+    value = false
+  ) => {
+    const answers = assessment.answers || {};
+    const values = assessment.values || {};
+    let updatedAnswers;
+    let updatedValues;
+    if (value) {
+      updatedAnswers = {
+        ...answers,
+        [questionUuid]: optionUuid,
+      };
+      updatedValues = {
+        ...values,
+        [questionUuid]: value,
+      };
+    } else {
+      updatedAnswers = {
+        ...answers,
+        [questionUuid]: optionUuid,
+      };
+    }
+
+    setAssessment({
+      ...assessment,
+      answers: updatedAnswers,
+      values: updatedValues,
+    });
+  };
+  const saveAnswerOnNext = async (
     { questionUuid, optionUuid, userUuid },
     value = false
   ) => {
@@ -70,18 +101,13 @@ const QuestionContextProvider = ({ children }) => {
         userUuid,
       });
     }
-    const answers = assessment.answers;
-    const updatedAnswers = { ...answers, [questionUuid]: optionUuid };
-    setAssessment({ ...assessment, answers: updatedAnswers });
   };
-
   // api calls
 
   const fetchQuestions = async () => {
     const { data } = await axios.get(
       process.env.NEXT_PUBLIC_API_BASE_URL + "/question"
     );
-    console.log(data);
     setTotalQuestions(data.count);
     setquestions(data.list);
     return;
@@ -99,6 +125,7 @@ const QuestionContextProvider = ({ children }) => {
         setquestions,
         saveCurrentAnswer,
         fetchReport,
+        saveAnswerOnNext,
       }}
     >
       {children}

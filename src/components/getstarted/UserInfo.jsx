@@ -1,23 +1,44 @@
 import Image from "next/image";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
 import CustomButton from "@/shared/customButton";
 import UserInfoForm from "./UserInfoForm";
 import BusinessInfoForm from "./BusinessInfoForm";
 import { useRouter } from "next/router";
 import { UserContext } from "@/utils/UserContext";
+import { QuestionContext } from "@/utils/QustionContext";
+
+function validateEmail(email) {
+  const pattern =
+    /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)*[a-zA-Z]{2,}))$/;
+  return pattern.test(email);
+}
+function validatePhoneNumber(phoneNumber) {
+  const pattern = /^\d{10}$/;
+  return pattern.test(phoneNumber);
+}
+
 const GetStarted = () => {
   const router = useRouter();
   const { getUser, saveUser } = useContext(UserContext);
+  const { getAssessment } = useContext(QuestionContext);
+
+  useEffect(() => {
+    if (getAssessment().onGoing) {
+      router.push("/continue");
+    }
+    if (getUser.uuid) {
+      router.push("/continue");
+    }
+  }, []);
+
   const [showBusiness, setShowBusiness] = useState(true);
   const handleNext = () => {
-    // todo - validation
-    console.log(getUser);
     if (
-      getUser.lastName &&
-      getUser.firstName &&
-      getUser.emailAddress &&
-      getUser.mobileNumber
+      getUser?.lastName?.length > 2 &&
+      getUser?.firstName?.length > 2 &&
+      validateEmail(getUser?.emailAddress) &&
+      validatePhoneNumber(getUser.mobileNumber)
     ) {
       setShowBusiness(false);
     } else {
@@ -61,7 +82,7 @@ const GetStarted = () => {
         <div className="getstarted-foot flex w-50" style={{ margin: "1rem" }}>
           <div>
             <CustomButton
-              onClick={() => router.push("/continue")}
+              onClick={() => router.push("/getstarted")}
               className={"bg-transparent border-light-blue-CCE light-blue-CCE"}
             >
               Previous

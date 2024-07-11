@@ -1,25 +1,21 @@
 import Score from "@/components/assessment/Score";
 import Image from "next/image";
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
 import CustomButton from "@/shared/customButton";
 import { useRouter } from "next/router";
-import { QuestionContext } from "@/utils/QustionContext";
+import { UserContext } from "@/utils/UserContext";
 
 const Index = () => {
   const router = useRouter(); // Initialize the router hook
-  const { getAssessment, setAssessment, removeAssessment } =
-    useContext(QuestionContext);
-  // Function to handle starting over the assessment
-  const handleStartOver = () => {
-    setAssessment({
-      ...getAssessment(),
-      onGoing: false,
-      progress: 0,
-    });
-    removeAssessment();
-    router.push("/assessment"); // Redirect to assessment page
-  };
+  const { getUser } = useContext(UserContext);
+
+  useEffect(() => {
+    if (!getUser.uuid) {
+      router.push("/getstarted");
+    }
+  }, []);
+
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
       <div style={{ padding: "2rem" }}>

@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import React, { useContext, useEffect, useState } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
@@ -16,10 +17,16 @@ const Index = () => {
     getTotalQuestions,
     getQuestions: question,
     fetchQuestions,
+    saveAnswerOnNext,
   } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
   const [currentQuestionId, setCurrentQuestionId] = useState(null);
-  const [answers, setAnswers] = useState(getAssessment().answers);
+
+  useEffect(() => {
+    if (!getUser.uuid) {
+      router.push("/getstarted");
+    }
+  }, []);
 
   useEffect(() => {
     const ass = getAssessment();
@@ -39,17 +46,33 @@ const Index = () => {
 
   useEffect(() => {
     const answers = getAssessment().answers;
-    console.log(answers);
     if (Object.keys(answers).length === getTotalQuestions) {
       router.push("/congratulations");
     }
   }, [getAssessment, router, getTotalQuestions]);
 
-  const handleNextQuestion = () => {
+  const handleNextQuestion = async () => {
     if (getAssessment().answers[currentQuestionId]) {
       const currentIndex = question.findIndex(
         (q) => q.uuid === currentQuestionId
       );
+      if (question[currentIndex].type === "NUMBER") {
+        await saveAnswerOnNext(
+          {
+            questionUuid: currentQuestionId,
+            optionUuid: getAssessment().answers[currentQuestionId],
+            userUuid: getUser.uuid,
+          },
+          getAssessment().value[currentQuestionId]
+        );
+      } else {
+        await saveAnswerOnNext({
+          questionUuid: currentQuestionId,
+          optionUuid: getAssessment().answers[currentQuestionId],
+          userUuid: getUser.uuid,
+        });
+      }
+
       const nextIndex =
         currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex;
       const nextQuestion = question[nextIndex];

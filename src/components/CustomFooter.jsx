@@ -24,7 +24,7 @@ const Footer = () => {
             CONTACT US
           </CustomButton>
           <CustomButton
-            onClick={() => router.push("/continue")}
+            onClick={() => router.push("/getstarted")}
             className={
               "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
             }

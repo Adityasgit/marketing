@@ -27,7 +27,6 @@ const RadioGroup = ({ range, questionId }) => {
                   questionUuid: questionId,
                   userUuid: getUser.uuid,
                 });
-                console.log(i.uuid, questionId, getUser.uuid);
               }
               setSelected(i.uuid);
             }}

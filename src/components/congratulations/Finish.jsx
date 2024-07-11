@@ -1,16 +1,17 @@
 import Score from "@/components/assessment/Score";
 import Image from "next/image";
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
 import CustomButton from "@/shared/customButton";
 import { useRouter } from "next/router";
 import { QuestionContext } from "@/utils/QustionContext";
 import IOSSwitch from "@/shared/iosSwitch";
-import axios from "axios";
 import { useCookies } from "react-cookie";
+import { UserContext } from "@/utils/UserContext";
 const Index = () => {
   const router = useRouter();
   const { fetchReport, removeAssessment } = useContext(QuestionContext);
+  const { getUser } = useContext(UserContext);
   const [cookies] = useCookies("user");
   const handleStartOver = async () => {
     const link = await fetchReport();
@@ -19,9 +20,16 @@ const Index = () => {
     router.push("/");
   };
 
+  useEffect(() => {
+    if (!getUser.uuid) {
+      router.push("/getstarted");
+    }
+  }, []);
+
   function downloadPDF(pdfLink) {
     const link = document.createElement("a");
     link.href = pdfLink;
+    link.target = "_blank";
     link.download = `${cookies["user"].firstName || "CustomReport"}.pdf`; // Set the desired file name
     document.body.appendChild(link);
     link.click();

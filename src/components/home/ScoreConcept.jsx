@@ -61,7 +61,7 @@ const ScoreConcept = () => {
 
         <div className="score-head-button">
           <CustomButton
-            onClick={() => router.push("/continue")}
+            onClick={() => router.push("/getstarted")}
             className={"bg-transparent border-blue-001 blue-001"}
           >
             TAKE ASSESSMENT NOW
@@ -269,7 +269,7 @@ const ScoreConceptCarousel = () => {
         </Reveal>
         <div className="score-head-button">
           <CustomButton
-            onClick={() => router.push("/continue")}
+            onClick={() => router.push("/getstarted")}
             className={"bg-transparent border-blue-001 blue-001"}
           >
             TAKE ASSESSMENT NOW
