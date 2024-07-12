@@ -70,10 +70,13 @@
             }
             .flex{
                 text-align: center;
-                margin: 1rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+                margin: 1rem 0;
                 >div{
-                    width: 47%;
+                    width: calc(50% - 0.5rem);
                     padding: 1rem 2rem;
+                   
                     border-radius: 8px;
                     cursor: pointer;
                 }

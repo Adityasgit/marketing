@@ -9,8 +9,7 @@ import { UserContext } from "@/utils/UserContext";
 import { QuestionContext } from "@/utils/QustionContext";
 
 function validateEmail(email) {
-  const pattern =
-    /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)*[a-zA-Z]{2,}))$/;
+  const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   return pattern.test(email);
 }
 function validatePhoneNumber(phoneNumber) {
@@ -22,8 +21,7 @@ const GetStarted = () => {
   const router = useRouter();
   const { getUser, saveUser } = useContext(UserContext);
   const { getAssessment } = useContext(QuestionContext);
-  const [error, showError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("Enter Valid Details");
+  const [error, setError] = useState([]);
 
   useEffect(() => {
     if (getAssessment().onGoing) {
@@ -36,7 +34,7 @@ const GetStarted = () => {
 
   const [showBusiness, setShowBusiness] = useState(true);
   const handleNext = () => {
-    showError(false);
+    setError([]);
     if (
       getUser?.lastName?.length > 2 &&
       getUser?.firstName?.length > 2 &&
@@ -45,17 +43,22 @@ const GetStarted = () => {
     ) {
       setShowBusiness(false);
     } else {
-      showError(true);
       if (!validateEmail(getUser?.emailAddress)) {
-        setErrorMessage("Email should be valid!");
+        setError((p) => ({
+          ...p,
+          emailAddress: "Email should be valid!",
+        }));
       } else if (!validatePhoneNumber(getUser.mobileNumber)) {
-        setErrorMessage("Phone Number should be 10-digit!");
+        setError((p) => ({
+          ...p,
+          mobileNumber: "Mobile Number should be 10-digit!",
+        }));
       } else {
-        setErrorMessage("Enter your First and Last name correctly!");
+        setError((p) => ({
+          ...p,
+          name: "Enter First and Last name correctly!",
+        }));
       }
-      setTimeout(() => {
-        showError(false);
-      }, 2000);
       return;
     }
   };
@@ -69,6 +72,16 @@ const GetStarted = () => {
     ) {
       await saveUser(getUser);
       router.push("/assessment");
+    } else {
+      if (!getUser.annualRevenue) {
+        setError((p) => ({ ...p, annualRevenue: "Select to continue" }));
+      }
+      if (!getUser.employeeCount) {
+        setError((p) => ({ ...p, employeeCount: "Select to continue" }));
+      }
+      if (!getUser.industry) {
+        setError((p) => ({ ...p, industry: "Select to continue" }));
+      }
     }
   };
   return (
@@ -100,9 +113,9 @@ const GetStarted = () => {
           style={{ overflow: "auto", width: "100%" }}
         >
           {showBusiness ? (
-            <UserInfoForm errorMessage={errorMessage} error={error} />
+            <UserInfoForm error={error} />
           ) : (
-            <BusinessInfoForm />
+            <BusinessInfoForm error={error} />
           )}
         </div>
         <div className="getstarted-foot flex w-50" style={{ margin: "1rem" }}>
