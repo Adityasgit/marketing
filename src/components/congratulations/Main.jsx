@@ -18,8 +18,16 @@ const Index = () => {
 
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
-      <div style={{ padding: "2rem" }}>
-        <Image src={logo} alt="logo" />
+      <div
+        style={{ width: "10rem", height: "6rem" }}
+        onClick={() => router.push("/")}
+      >
+        <Image
+          style={{ width: "100%", height: "100%" }}
+          src={logo}
+          alt="logo"
+          className="pointer"
+        />
       </div>
       <div className="assessment-main-wrapper flex justify-center relative w-full h-full">
         <div className="assessment-main-container flex-col align-center w-40">

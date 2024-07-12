@@ -9,18 +9,18 @@
             width: 90% !important;
             .main-form{
                 h5{
-                    font-family: "Montserrat-Medium";
-                    font-size: 1rem !important;
+                    font-family: "Montserrat-Medium" !important;
+                    font-size: 0.8rem !important;
                    
                 }
                 >div span{
                     display: block;
                     padding: 0.5rem 0 !important;
-                    font-family: "Montserrat-Regular";
-                    font-size: 0.75rem !important;
+                    font-family: "Montserrat-Regular" !important;
+                    font-size: 0.8rem !important;
                 }
                 >div div{
-                    font-family: "Montserrat-Medium";
+                    font-family: "Montserrat-Medium" !important;
                 }
             }
             
@@ -38,32 +38,32 @@
     min-height: 100dvh;
     color: $grey-F1F;
     height: fit-content;
-    .getstarted-main{
-        .getstarted-head{
-            text-align: center;
-            padding: 2rem 0;
-            font-size: 1.25rem;
-        }
+    .getstarted-head{
+        text-align: center;
+        padding: 2rem 0;
+        font-size: 1.25rem;
+    }
         .getstarted-main{
             .main-form{
                 h5{
-                    font-family: "Montserrat-Medium";
-                    font-size: 1rem;
+                    font-family: "Montserrat-Medium" ;
+                    font-size: 1rem ;
                    
                 }
                 >div span{
                     display: block;
-                    padding: 0.5rem 0;
-                    font-family: "Montserrat-Regular";
-                    font-size: 0.75rem;
+                    padding: 0.5rem 0 ;
+                    font-family: "Montserrat-Regular" ;
+                    font-size: 1rem ;
                 }
                 >div div{
                     font-family: "Montserrat-Medium";
+                    width: 100%;
                 }
             }
             
 
-        }
+        
         .business-form-container{
             >div{
                 margin-top: 1rem !important;
@@ -72,9 +72,10 @@
                 text-align: center;
                 margin: 1rem;
                 >div{
-                    width: 45%;
+                    width: 47%;
                     padding: 1rem 2rem;
                     border-radius: 8px;
+                    cursor: pointer;
                 }
             }
         }
@@ -87,6 +88,17 @@
                 }
             }
            
+        }
+        .getstarted-footer{
+            text-align: center;
+            padding: 1rem 0rem 4rem 0rem;
+            font-size: 0.75rem;
+            h6{
+                font-size: 0.75rem;
+            }
+            p{
+                padding: 1rem;
+            }
         }
     }
 

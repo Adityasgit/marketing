@@ -60,8 +60,17 @@ const GetStarted = () => {
   return (
     <div className="getstarted-container bg-blue-001 flex justify-center align-center">
       <div className="getstarted-main white flex-col align-center w-40">
-        <div>
-          <Image src={logo} alt="logo" style={{ marginTop: "1rem" }} />
+        {/* //todo */}
+        <div
+          className="pointer"
+          style={{ width: "10rem", height: "6rem" }}
+          onClick={() => router.push("/")}
+        >
+          <Image
+            src={logo}
+            alt="logo"
+            style={{ marginTop: "1rem", width: "100%", height: "100%" }}
+          />
         </div>
         <div className="getstarted-head">
           {showBusiness ? (
@@ -80,15 +89,21 @@ const GetStarted = () => {
           {showBusiness ? <UserInfoForm /> : <BusinessInfoForm />}
         </div>
         <div className="getstarted-foot flex w-50" style={{ margin: "1rem" }}>
-          <div>
-            <CustomButton
-              onClick={() => router.push("/getstarted")}
-              className={"bg-transparent border-light-blue-CCE light-blue-CCE"}
-            >
-              Previous
-            </CustomButton>
-          </div>
-          <div>
+          {!showBusiness ? (
+            <div>
+              <CustomButton
+                onClick={() => setShowBusiness(true)}
+                className={
+                  "bg-transparent border-light-blue-CCE light-blue-CCE"
+                }
+              >
+                Previous
+              </CustomButton>
+            </div>
+          ) : (
+            <></>
+          )}
+          <div style={{ textAlign: "center" }}>
             <CustomButton
               onClick={() => {
                 if (showBusiness) {
@@ -98,11 +113,25 @@ const GetStarted = () => {
                 }
               }}
               className={" bg-light-blue-CCE border-light-blue-CCE"}
+              style={{ maxWidth: "6.5rem" }}
             >
               Next
             </CustomButton>
           </div>
         </div>
+        {!showBusiness && (
+          <div className="getstarted-footer">
+            {" "}
+            <h6>
+              By clicking &#34;Next&#34; above,I agree to Business Made
+              Simple&#39;s Terms of Service and Privacy Policy.{" "}
+            </h6>
+            <p></p>We are committed to your privacy. We will occasionally send
+            you free content and let you know about our offerings and you can
+            unsubscribe at any time. We have never sold data and we never will.
+            Your information is safe with us.
+          </div>
+        )}
       </div>
     </div>
   );

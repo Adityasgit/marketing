@@ -21,9 +21,9 @@ const Index = () => {
   const handleStartOver = async () => {
     const link = await fetchReport();
     if (mode) {
-      printPDF(link);
+      await printPDF(link);
     } else {
-      downloadPDF(link);
+      await downloadPDF(link);
     }
     removeAssessment();
     router.push("/");
@@ -35,32 +35,29 @@ const Index = () => {
     }
   }, []);
 
-  function downloadPDF(pdfLink) {
-    // axios
-    //   .get(pdfLink)
-    //   .then((res) => res.blob())
-    //   .then((blob) => {
-    //     const bolbUrl = window.URL.createObjectURL(new Blob([blob]));
-    //     const link = document.createElement("a");
-    //     link.href = bolbUrl;
-    //     link.setAttribute(
-    //       "download",
-    //       `${cookies["user"].firstName || "CustomReport"}.pdf`
-    //     );
-    //     document.body.appendChild(link);
-    //     link.click();
-    //     link.remove();
-    //   });
+  async function downloadPDF(pdfLink) {
+    const blob = await axios.get(pdfLink);
+
+    const bolbUrl = window.URL.createObjectURL(new Blob([blob]));
     const link = document.createElement("a");
-    link.href = pdfLink;
+    link.href = bolbUrl;
     link.setAttribute(
       "download",
       `${cookies["user"].firstName || "CustomReport"}.pdf`
     );
-    link.target = "_blank";
     document.body.appendChild(link);
     link.click();
     link.remove();
+    // const link = document.createElement("a");
+    // link.href = pdfLink;
+    // link.setAttribute(
+    //   "download",
+    //   `${cookies["user"].firstName || "CustomReport"}.pdf`
+    // );
+    // link.target = "_blank";
+    // document.body.appendChild(link);
+    // link.click();
+    // link.remove();
   }
 
   function printPDF(pdfLink) {
@@ -76,9 +73,17 @@ const Index = () => {
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
       {" "}
-      <div style={{ padding: "2rem" }}>
+      <div
+        style={{ width: "10rem", height: "6rem" }}
+        onClick={() => router.push("/")}
+      >
         {" "}
-        <Image src={logo} alt="logo" />{" "}
+        <Image
+          src={logo}
+          style={{ width: "100%", height: "100%" }}
+          alt="logo"
+          className="pointer"
+        />{" "}
       </div>{" "}
       <div className="assessment-main-wrapper flex justify-center relative w-full h-full">
         {" "}

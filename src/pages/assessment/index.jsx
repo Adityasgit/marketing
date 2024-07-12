@@ -63,7 +63,7 @@ const Index = () => {
             optionUuid: getAssessment().answers[currentQuestionId],
             userUuid: getUser.uuid,
           },
-          getAssessment().value[currentQuestionId]
+          getAssessment().value?.[currentQuestionId]
         );
       } else {
         await saveAnswerOnNext({
@@ -115,8 +115,16 @@ const Index = () => {
 
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
-      <div style={{ padding: "2rem" }}>
-        <Image src={logo} alt="logo" />
+      <div
+        style={{ height: "6rem", width: "10rem" }}
+        className="pointer"
+        onClick={() => router.push("/")}
+      >
+        <Image
+          src={logo}
+          style={{ width: "100%", height: "100%" }}
+          alt="logo"
+        />
       </div>
       <div className="assessment-main-wrapper flex justify-center relative w-full h-full">
         {currentQuestion ? (
@@ -134,10 +142,12 @@ const Index = () => {
             <Controls
               onNext={handleNextQuestion}
               onPrevious={handlePreviousQuestion}
+              index={question?.findIndex((q) => q?.uuid === currentQuestionId)}
+              lastIndex={question?.length}
             />{" "}
           </>
         ) : (
-          "Loading"
+          <></>
         )}
       </div>
     </div>

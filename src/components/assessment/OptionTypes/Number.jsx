@@ -1,12 +1,19 @@
 import CustomButton from "@/shared/customButton";
 import { QuestionContext } from "@/utils/QustionContext";
 import { UserContext } from "@/utils/UserContext";
-import React, { useContext, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
+import { useCookies } from "react-cookie";
 
 const Number = ({ questionId, options }) => {
+  const [cookies] = useCookies(["assessment"]);
   const { saveCurrentAnswer } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
-  const [value, setValue] = useState(null);
+  const [value, setValue] = useState(
+    cookies["assessment"].value?.[questionId] || null
+  );
+  useEffect(() => {
+    setValue(cookies["assessment"].value?.[questionId] || null);
+  }, []);
   const input = useRef(null);
   return (
     <div className="flex-col">

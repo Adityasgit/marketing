@@ -24,6 +24,8 @@ const Input = ({
         margin: margin,
         backgroundColor: bgColor,
         color: color,
+        borderStyle: "solid",
+        border: "none",
       }}
     />
   );

@@ -113,9 +113,18 @@ align-items: center;
 }
 
 .border-transparent{
-    border: none;
-    outline: none;
+    border: none !important;
+    outline: none !important;
 }
+.pointer{
+    cursor: pointer;
+}
+
+input:focus{
+    outline: none;
+    border: none;
+}
+
 
 //widths
 

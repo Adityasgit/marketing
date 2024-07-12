@@ -13,6 +13,7 @@ const Footer = () => {
             style={{ width: "10rem", height: "8rem" }}
             src={logo}
             alt="logo"
+            className="pointer"
           />
         </div>
         <div className="c12 flex">
@@ -39,7 +40,7 @@ const Footer = () => {
           Conditions / Privacy Policy.
         </div>
         <div
-          className="montserrat-medium"
+          className="montserrat-medium pointer"
           onClick={() => router.push("https://techsphere.co.in/")}
         >
           Crafted by @techsphere

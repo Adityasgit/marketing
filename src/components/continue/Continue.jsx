@@ -35,8 +35,16 @@ const Index = () => {
 
   return (
     <div className="continue-container container relative flex-col bg-blue-001">
-      <div className="absolute" style={{ top: "2rem" }}>
-        <Image src={logo} alt="logo"></Image>
+      <div
+        className="absolute pointer"
+        style={{ top: "2rem", height: "6rem", width: "10rem" }}
+        onClick={() => router.push("/")}
+      >
+        <Image
+          src={logo}
+          style={{ width: "100%", height: "100%" }}
+          alt="logo"
+        ></Image>
       </div>
       <div className="continue-wrapper flex-col  rounded-md">
         <h3 className="lora-medium">Hey there!</h3>
