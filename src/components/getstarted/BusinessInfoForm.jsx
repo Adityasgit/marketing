@@ -1,4 +1,6 @@
 import { UserContext } from "@/utils/UserContext";
+import Image from "next/image";
+import selectarr from "../../../assets/svg/selectArrow.svg";
 import React, { useContext, useEffect, useState } from "react";
 
 const industryOptions = [
@@ -61,10 +63,10 @@ const BusinessInfoForm = () => {
     <div className="business-form-container montserrat-medium w-full flex-col justify-start align-center">
       <div className="w-full">
         <div>1. Job Title</div>
-        <div>
+        <div className="relative">
           <select
             className="rounded-sm"
-            style={{ width: "100%", padding: "10px 24px", marginTop: "1rem" }}
+            style={{ width: "100%", padding: "10px 40px", marginTop: "1rem" }}
             value={jobTitle}
             onChange={(e) => setJobTitle(e.target.value)}
           >
@@ -76,14 +78,20 @@ const BusinessInfoForm = () => {
             <option value="Employee">Employee</option>
             <option value="Other">Other</option>
           </select>
+          <div
+            className="absolute"
+            style={{ top: "1.25rem", right: "0.75rem" }}
+          >
+            <Image src={selectarr} alt=">"></Image>
+          </div>
         </div>
       </div>
       <div className="w-full">
         <div>2. Which best describes you?</div>
-        <div>
+        <div className="relative">
           <select
             className="rounded-sm"
-            style={{ width: "100%", padding: "10px 24px", marginTop: "1rem" }}
+            style={{ width: "100%", padding: "10px 40px", marginTop: "1rem" }}
             value={selfDescription}
             onChange={(e) => setSelfDescription(e.target.value)}
           >
@@ -106,6 +114,12 @@ const BusinessInfoForm = () => {
             </option>
             <option value="Other">Other</option>
           </select>
+          <div
+            className="absolute"
+            style={{ top: "1.25rem", right: "0.75rem" }}
+          >
+            <Image src={selectarr} alt=">"></Image>
+          </div>
         </div>
       </div>
       <div>
