@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import Input from "../../shared/inputField";
 import { UserContext } from "@/utils/UserContext";
-const UserInfoForm = () => {
+const UserInfoForm = ({ error, errorMessage }) => {
   const { setUserInfo, getUser } = useContext(UserContext);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -63,6 +63,7 @@ const UserInfoForm = () => {
           />
         </div>
       </div>
+      <div style={{ color: "red" }}>{error ? errorMessage : ""}</div>
     </div>
   );
 };

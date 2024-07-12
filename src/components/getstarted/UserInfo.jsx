@@ -22,6 +22,8 @@ const GetStarted = () => {
   const router = useRouter();
   const { getUser, saveUser } = useContext(UserContext);
   const { getAssessment } = useContext(QuestionContext);
+  const [error, showError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("Enter Valid Details");
 
   useEffect(() => {
     if (getAssessment().onGoing) {
@@ -34,6 +36,7 @@ const GetStarted = () => {
 
   const [showBusiness, setShowBusiness] = useState(true);
   const handleNext = () => {
+    showError(false);
     if (
       getUser?.lastName?.length > 2 &&
       getUser?.firstName?.length > 2 &&
@@ -42,6 +45,17 @@ const GetStarted = () => {
     ) {
       setShowBusiness(false);
     } else {
+      showError(true);
+      if (!validateEmail(getUser?.emailAddress)) {
+        setErrorMessage("Email should be valid!");
+      } else if (!validatePhoneNumber(getUser.mobileNumber)) {
+        setErrorMessage("Phone Number should be 10-digit!");
+      } else {
+        setErrorMessage("Enter your First and Last name correctly!");
+      }
+      setTimeout(() => {
+        showError(false);
+      }, 2000);
       return;
     }
   };
@@ -60,7 +74,6 @@ const GetStarted = () => {
   return (
     <div className="getstarted-container bg-blue-001 flex justify-center align-center">
       <div className="getstarted-main white flex-col align-center w-40">
-        {/* //todo */}
         <div
           className="pointer"
           style={{ width: "10rem", height: "6rem" }}
@@ -86,7 +99,11 @@ const GetStarted = () => {
           className="getstarted-main-form"
           style={{ overflow: "auto", width: "100%" }}
         >
-          {showBusiness ? <UserInfoForm /> : <BusinessInfoForm />}
+          {showBusiness ? (
+            <UserInfoForm errorMessage={errorMessage} error={error} />
+          ) : (
+            <BusinessInfoForm />
+          )}
         </div>
         <div className="getstarted-foot flex w-50" style={{ margin: "1rem" }}>
           {!showBusiness ? (
