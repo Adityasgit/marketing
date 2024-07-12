@@ -21,7 +21,7 @@ const Index = () => {
   const handleStartOver = async () => {
     const link = await fetchReport();
     if (mode) {
-      await printPDF(link);
+      printPDF(link);
     } else {
       await downloadPDF(link);
     }
@@ -36,39 +36,44 @@ const Index = () => {
   }, []);
 
   async function downloadPDF(pdfLink) {
-    const blob = await axios.get(pdfLink);
+    // const blob = await axios.get(pdfLink);
 
-    const bolbUrl = window.URL.createObjectURL(new Blob([blob]));
-    const link = document.createElement("a");
-    link.href = bolbUrl;
-    link.setAttribute(
-      "download",
-      `${cookies["user"].firstName || "CustomReport"}.pdf`
-    );
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    // const bolbUrl = window.URL.createObjectURL(new Blob([blob]));
     // const link = document.createElement("a");
-    // link.href = pdfLink;
+    // link.href = bolbUrl;
     // link.setAttribute(
     //   "download",
     //   `${cookies["user"].firstName || "CustomReport"}.pdf`
     // );
-    // link.target = "_blank";
     // document.body.appendChild(link);
     // link.click();
     // link.remove();
+    const link = document.createElement("a");
+    link.href = pdfLink;
+    link.setAttribute(
+      "download",
+      `${cookies["user"].firstName || "CustomReport"}.pdf`
+    );
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
   }
 
   function printPDF(pdfLink) {
-    const iframe = document.createElement("iframe");
-    iframe.src = pdfLink;
-    iframe.style.display = "none";
-    document.body.appendChild(iframe);
-    iframe.onload = () => {
-      iframe.contentWindow.print();
-      document.body.removeChild(iframe);
-    };
+    const link = document.createElement("a");
+    link.href = pdfLink;
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    link.print();
+    // const iframe = document.createElement("iframe");
+    // iframe.src = pdfLink;
+    // iframe.style.display = "none";
+    // document.body.appendChild(iframe);
+    // iframe.onload = () => {
+    //   iframe.contentWindow.print();
+    //   document.body.removeChild(iframe);
+    // };
   }
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
@@ -126,7 +131,9 @@ const Index = () => {
                 onClick={() => {
                   handleStartOver();
                 }}
-                className="bg-yellow-C09 w-60 rounded-lg white"
+                className={`bg-yellow-C09 w-60 rounded-lg  ${
+                  mode ? "bg-yellow-C09 white" : "bg-white blue-001"
+                }`}
               >
                 {" "}
                 {!mode ? "DOWNLOAD" : "PRINT"} THE REPORT{" "}

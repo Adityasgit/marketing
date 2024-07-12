@@ -41,6 +41,7 @@ const SelectField = ({ options, value, onChange }) => {
             maxHeight: "10rem",
             marginTop: "6px",
             paddingLeft: "2rem",
+            boxShadow: "0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
           }}
         >
           {options &&

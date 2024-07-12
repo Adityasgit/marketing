@@ -82,7 +82,7 @@ const BusinessInfoForm = ({ error }) => {
   return (
     <div className="business-form-container montserrat-medium w-full flex-col justify-start align-center">
       <div className="w-full">
-        <div>1. Job Title</div>
+        <div>1. Job Title *</div>
         <SelectField
           options={jonTitleOptions}
           value={jobTitle}
@@ -99,7 +99,7 @@ const BusinessInfoForm = ({ error }) => {
       </div>
       <div>
         <div>
-          3. Which best describes the area you work in or your business?? *
+          3. Which best describes the area you work in or your business? *
         </div>
         <div className="flex">
           {industryOptions.map((opt, idx) => (

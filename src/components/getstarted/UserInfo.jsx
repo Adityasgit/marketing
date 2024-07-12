@@ -48,18 +48,31 @@ const GetStarted = () => {
           ...p,
           emailAddress: "Email should be valid!",
         }));
-      } else if (!validatePhoneNumber(getUser.mobileNumber)) {
+      }
+      if (!validatePhoneNumber(getUser.mobileNumber)) {
         setError((p) => ({
           ...p,
           mobileNumber: "Mobile Number should be 10-digit!",
         }));
-      } else {
+      }
+      if (getUser?.lastName?.length <= 2 && getUser?.firstName?.length <= 2) {
         setError((p) => ({
           ...p,
           name: "Enter First and Last name correctly!",
         }));
       }
-      return;
+      if (getUser?.lastName?.length <= 2) {
+        setError((p) => ({
+          ...p,
+          name: "Enter Last name correctly!",
+        }));
+      }
+      if (getUser?.firstName?.length <= 2) {
+        setError((p) => ({
+          ...p,
+          name: "Enter First name correctly!",
+        }));
+      }
     }
   };
   const handleSave = async () => {
@@ -119,11 +132,15 @@ const GetStarted = () => {
             <BusinessInfoForm error={error} />
           )}
         </div>
-        <div className="getstarted-foot flex w-50" style={{ margin: "1rem" }}>
+        <div
+          className="getstarted-foot flex w-60"
+          style={{ margin: "1rem", textAlign: "center" }}
+        >
           {!showBusiness ? (
             <div>
               <CustomButton
                 onClick={() => setShowBusiness(true)}
+                style={{ width: "fit-content", minWidth: "8.5rem" }}
                 className={
                   "bg-transparent border-light-blue-CCE light-blue-CCE"
                 }
@@ -144,23 +161,25 @@ const GetStarted = () => {
                 }
               }}
               className={" bg-light-blue-CCE border-light-blue-CCE"}
-              style={{ maxWidth: "6.5rem" }}
+              style={{ width: "8.5rem", minWidth: "8.5rem" }}
             >
               Next
             </CustomButton>
           </div>
         </div>
         {!showBusiness && (
-          <div className="getstarted-footer">
+          <div className="getstarted-footer montserrat-medium">
             {" "}
             <h6>
               By clicking &#34;Next&#34; above,I agree to Business Made
               Simple&#39;s Terms of Service and Privacy Policy.{" "}
             </h6>
-            <p></p>We are committed to your privacy. We will occasionally send
-            you free content and let you know about our offerings and you can
-            unsubscribe at any time. We have never sold data and we never will.
-            Your information is safe with us.
+            <p>
+              We are committed to your privacy. We will occasionally send you
+              free content and let you know about our offerings and you can
+              unsubscribe at any time. We have never sold data and we never
+              will. Your information is safe with us.
+            </p>
           </div>
         )}
       </div>

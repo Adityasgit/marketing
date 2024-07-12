@@ -39,7 +39,7 @@ const Index = () => {
           </h3>
           <p className="generalSans-regular">
             You&#39;ve finished the Your Business Score Assessment powered by
-            XYZ.Click below to save your assessment and get your results.
+            SCORE.Click below to save your assessment and get your results.
           </p>
           <div
             style={{ gap: "1rem", margin: "2rem 0" }}
