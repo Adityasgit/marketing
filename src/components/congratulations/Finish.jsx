@@ -1,6 +1,6 @@
 import Score from "@/components/assessment/Score";
 import Image from "next/image";
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
 import CustomButton from "@/shared/customButton";
 import { useRouter } from "next/router";
@@ -8,14 +8,23 @@ import { QuestionContext } from "@/utils/QustionContext";
 import IOSSwitch from "@/shared/iosSwitch";
 import { useCookies } from "react-cookie";
 import { UserContext } from "@/utils/UserContext";
+import axios from "axios";
 const Index = () => {
+  const [mode, setMode] = useState(false);
+  const handleOnChange = () => {
+    setMode((p) => !p);
+  };
   const router = useRouter();
   const { fetchReport, removeAssessment } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
   const [cookies] = useCookies("user");
   const handleStartOver = async () => {
     const link = await fetchReport();
-    downloadPDF(link);
+    if (mode) {
+      printPDF(link);
+    } else {
+      downloadPDF(link);
+    }
     removeAssessment();
     router.push("/");
   };
@@ -27,13 +36,31 @@ const Index = () => {
   }, []);
 
   function downloadPDF(pdfLink) {
+    // axios
+    //   .get(pdfLink)
+    //   .then((res) => res.blob())
+    //   .then((blob) => {
+    //     const bolbUrl = window.URL.createObjectURL(new Blob([blob]));
+    //     const link = document.createElement("a");
+    //     link.href = bolbUrl;
+    //     link.setAttribute(
+    //       "download",
+    //       `${cookies["user"].firstName || "CustomReport"}.pdf`
+    //     );
+    //     document.body.appendChild(link);
+    //     link.click();
+    //     link.remove();
+    //   });
     const link = document.createElement("a");
     link.href = pdfLink;
+    link.setAttribute(
+      "download",
+      `${cookies["user"].firstName || "CustomReport"}.pdf`
+    );
     link.target = "_blank";
-    link.download = `${cookies["user"].firstName || "CustomReport"}.pdf`; // Set the desired file name
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    link.remove();
   }
 
   function printPDF(pdfLink) {
@@ -82,7 +109,7 @@ const Index = () => {
                 Download
               </div>
               <div>
-                <IOSSwitch></IOSSwitch>
+                <IOSSwitch checked={mode} onChange={handleOnChange}></IOSSwitch>
               </div>
               <div className="w-25" style={{ textAlign: "left" }}>
                 Print
@@ -97,7 +124,7 @@ const Index = () => {
                 className="bg-yellow-C09 w-60 rounded-lg white"
               >
                 {" "}
-                DOWNLOAD THE REPORT{" "}
+                {!mode ? "DOWNLOAD" : "PRINT"} THE REPORT{" "}
               </CustomButton>{" "}
             </div>{" "}
           </div>{" "}

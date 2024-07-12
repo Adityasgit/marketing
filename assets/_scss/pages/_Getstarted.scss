@@ -2,8 +2,34 @@
     .getstarted-container{
         align-items: flex-start;
         padding-top: 2rem;
+        .getstarted-head{
+            font-size: 1rem !important;
+        }
         .getstarted-main{
             width: 90% !important;
+            .main-form{
+                h5{
+                    font-family: "Montserrat-Medium";
+                    font-size: 1rem !important;
+                   
+                }
+                >div span{
+                    display: block;
+                    padding: 0.5rem 0 !important;
+                    font-family: "Montserrat-Regular";
+                    font-size: 0.75rem !important;
+                }
+                >div div{
+                    font-family: "Montserrat-Medium";
+                }
+            }
+            
+        }
+        .business-form-container{
+            .flex div{
+                font-size: 0.75rem !important;
+                padding: 10px 24px !important;
+            }
         }
     }
 }
@@ -35,7 +61,7 @@
                     font-family: "Montserrat-Medium";
                 }
             }
-         
+            
 
         }
         .business-form-container{

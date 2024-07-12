@@ -4,7 +4,7 @@ const { Switch } = require("@mui/material");
 
 const IOSSwitch = styled((props) => (
   <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
-))(({ theme }) => ({
+))(() => ({
   width: 42,
   height: 26,
   padding: 0,
