@@ -13,7 +13,7 @@ const Testimonials = () => {
         {" "}
         <h2 className="testimonials-head w-62 lora-medium">
           Our clients are ambitious, forward thinking, 
-          <span>and want to createchange for good.</span>
+          <span>and want to create change for good.</span>
         </h2>
       </Reveal>
 

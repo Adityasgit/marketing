@@ -57,13 +57,22 @@ const Index = () => {
         (q) => q.uuid === currentQuestionId
       );
       if (question[currentIndex].type === "NUMBER") {
+        if (
+          getAssessment().values?.[currentQuestionId] < 0 ||
+          !getAssessment().values?.[currentQuestionId]
+        ) {
+          return;
+        }
+        if (!Number(getAssessment().values?.[currentQuestionId])) {
+          return;
+        }
         await saveAnswerOnNext(
           {
             questionUuid: currentQuestionId,
             optionUuid: getAssessment().answers[currentQuestionId],
             userUuid: getUser.uuid,
           },
-          getAssessment().value?.[currentQuestionId]
+          getAssessment().values?.[currentQuestionId]
         );
       } else {
         await saveAnswerOnNext({

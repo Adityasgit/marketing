@@ -4,39 +4,69 @@ import { UserContext } from "@/utils/UserContext";
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { useCookies } from "react-cookie";
 
-const Number = ({ questionId, options }) => {
+const Numberd = ({ questionId, options }) => {
   const [cookies] = useCookies(["assessment"]);
+  const [error, setError] = useState(false);
   const { saveCurrentAnswer } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
   const [value, setValue] = useState(
-    cookies["assessment"].value?.[questionId] || null
+    cookies["assessment"].values?.[questionId] || ""
   );
   useEffect(() => {
-    setValue(cookies["assessment"].value?.[questionId] || null);
-  }, []);
-  const input = useRef(null);
+    if (value === "") {
+      setError(false);
+      return;
+    }
+    if (!Number(value)) {
+      setError("Only numeric values!");
+      return;
+    } else {
+      setError(false);
+    }
+    if (value < 0) {
+      setError("Value should be positive!");
+      return;
+    } else {
+      setError(false);
+    }
+  }, [value]);
+
   return (
     <div className="flex-col">
       <input
-        type="number"
-        ref={input}
         value={value}
         style={{ padding: "10px 24px", borderRadius: "8px" }}
         placeholder="Enter a Number"
         onChange={(e) => {
           setValue(e.target.value);
+          const value = e.target.value;
           saveCurrentAnswer(
             {
               questionUuid: questionId,
               userUuid: getUser.uuid,
               optionUuid: options[0].uuid,
             },
-            e.target.value
+            value
           );
+          console.log("saved");
         }}
       />
+      {error ? (
+        <div
+          style={{
+            color: "red",
+            fontSize: "1rem",
+            margin: "1rem 0",
+            textAlign: "left",
+          }}
+        >
+          {error}
+        </div>
+      ) : (
+        ""
+      )}
     </div>
   );
 };
 
-export default Number;
+export default Numberd;
