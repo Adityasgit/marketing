@@ -55,12 +55,7 @@ const GetStarted = () => {
           mobileNumber: "Mobile Number should be 10-digit!",
         }));
       }
-      if (getUser?.lastName?.length <= 2 && getUser?.firstName?.length <= 2) {
-        setError((p) => ({
-          ...p,
-          name: "Enter First and Last name correctly!",
-        }));
-      }
+
       if (getUser?.lastName?.length <= 2) {
         setError((p) => ({
           ...p,
@@ -71,6 +66,12 @@ const GetStarted = () => {
         setError((p) => ({
           ...p,
           name: "Enter First name correctly!",
+        }));
+      }
+      if (getUser?.lastName?.length <= 2 && getUser?.firstName?.length <= 2) {
+        setError((p) => ({
+          ...p,
+          name: "Enter First and Last name correctly!",
         }));
       }
     }
@@ -134,7 +135,11 @@ const GetStarted = () => {
         </div>
         <div
           className="getstarted-foot flex w-60"
-          style={{ margin: "1rem", textAlign: "center" }}
+          style={{
+            margin: "1rem",
+            textAlign: "center",
+            justifyContent: "center",
+          }}
         >
           {!showBusiness ? (
             <div>

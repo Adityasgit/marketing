@@ -21,6 +21,7 @@
 }
 @media screen and (max-width:768px) {
     .assessment-container{
+       
         .assessment-main-wrapper{
             .assessment-main-container{
                 h5{
@@ -38,7 +39,7 @@
             width: 80% !important;
         }
         .controls-main {
-            bottom: -4rem !important;
+            bottom: -18rem !important;
             top: unset !important;
             justify-content: center;
             gap: 1rem;
