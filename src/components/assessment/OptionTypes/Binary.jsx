@@ -35,8 +35,12 @@ const Binary = ({ options, questionId }) => {
               }}
               style={
                 i.uuid === selected
-                  ? { backgroundColor: "#023768", color: "white" }
-                  : ""
+                  ? {
+                      backgroundColor: "#023768",
+                      color: "white",
+                      minWidth: "14rem",
+                    }
+                  : { minWidth: "14rem" }
               }
             >
               {options?.[idx].label}
