@@ -63,6 +63,7 @@ const GetStarted = () => {
     }
   };
   const handleSave = async () => {
+    setError([]);
     if (
       getUser.industry &&
       getUser.jobTitle &&
