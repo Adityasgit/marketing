@@ -8,34 +8,36 @@ import { QuestionContext } from "@/utils/QustionContext";
 import IOSSwitch from "@/shared/iosSwitch";
 import { useCookies } from "react-cookie";
 import { UserContext } from "@/utils/UserContext";
-import axios from "axios";
+import { RouterContext } from "@/utils/RouterContext";
 const Index = () => {
   const [mode, setMode] = useState(false);
   const handleOnChange = () => {
     setMode((p) => !p);
   };
-  const router = useRouter();
+  const { push } = useRouter();
+  const { setRouter } = useContext(RouterContext);
   const { fetchReport, removeAssessment } = useContext(QuestionContext);
-  const { getUser } = useContext(UserContext);
+  const { getUser, deleteUser } = useContext(UserContext);
   const [cookies] = useCookies("user");
   const handleStartOver = async () => {
     const link = await fetchReport();
     if (mode) {
       printPDF(link);
     } else {
-      await downloadPDF(link);
+      downloadPDF(link);
     }
     removeAssessment();
-    router.push("/");
+    deleteUser();
+    push("/");
   };
 
   useEffect(() => {
     if (!getUser.uuid) {
-      router.push("/getstarted");
+      setRouter("getstarted");
     }
   }, []);
 
-  async function downloadPDF(pdfLink) {
+  function downloadPDF(pdfLink) {
     // const blob = await axios.get(pdfLink);
 
     // const bolbUrl = window.URL.createObjectURL(new Blob([blob]));
@@ -65,7 +67,6 @@ const Index = () => {
     link.target = "_blank";
     document.body.appendChild(link);
     link.click();
-    link.print();
     // const iframe = document.createElement("iframe");
     // iframe.src = pdfLink;
     // iframe.style.display = "none";
@@ -78,10 +79,7 @@ const Index = () => {
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
       {" "}
-      <div
-        style={{ width: "10rem", height: "6rem" }}
-        onClick={() => router.push("/")}
-      >
+      <div style={{ width: "10rem", height: "6rem" }} onClick={() => push("/")}>
         {" "}
         <Image
           src={logo}

@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import selectarr from "../../assets/svg/selectArrow.svg";
 import tick from "../../assets/svg/tick.svg";
@@ -50,6 +52,7 @@ const SelectField = ({ options, value, onChange }) => {
                 className="pointer relative flex"
                 key={idx}
                 onClick={() => handleSelect(option)}
+                style={{ textWrap: "nowrap" }}
               >
                 {option}
                 {selected === option && (

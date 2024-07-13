@@ -18,11 +18,7 @@ const Index = () => {
     const handleResize = () => {
       setIsDesktop(window.innerWidth > 1024);
     };
-
-    // Initial check
     handleResize();
-
-    // Listen for window resize events
     window.addEventListener('resize', handleResize);
 
   }, []);

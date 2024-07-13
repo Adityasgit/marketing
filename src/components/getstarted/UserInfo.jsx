@@ -7,6 +7,7 @@ import BusinessInfoForm from "./BusinessInfoForm";
 import { useRouter } from "next/router";
 import { UserContext } from "@/utils/UserContext";
 import { QuestionContext } from "@/utils/QustionContext";
+import { RouterContext } from "@/utils/RouterContext";
 
 function validateEmail(email) {
   const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -18,17 +19,18 @@ function validatePhoneNumber(phoneNumber) {
 }
 
 const GetStarted = () => {
-  const router = useRouter();
+  const { push } = useRouter();
+  const { setRouter } = useContext(RouterContext);
   const { getUser, saveUser } = useContext(UserContext);
   const { getAssessment } = useContext(QuestionContext);
   const [error, setError] = useState([]);
 
   useEffect(() => {
     if (getAssessment().onGoing) {
-      router.push("/continue");
+      setRouter("continue");
     }
     if (getUser.uuid) {
-      router.push("/continue");
+      setRouter("continue");
     }
   }, []);
 
@@ -86,7 +88,7 @@ const GetStarted = () => {
       getUser.selfDescription
     ) {
       await saveUser(getUser);
-      router.push("/assessment");
+      setRouter("assessment");
     } else {
       if (!getUser.annualRevenue) {
         setError((p) => ({ ...p, annualRevenue: "Select to continue" }));
@@ -105,7 +107,7 @@ const GetStarted = () => {
         <div
           className="pointer"
           style={{ width: "10rem", height: "6rem" }}
-          onClick={() => router.push("/")}
+          onClick={() => push("/")}
         >
           <Image
             src={logo}

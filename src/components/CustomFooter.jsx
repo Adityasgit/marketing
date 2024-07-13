@@ -1,10 +1,12 @@
 import Image from "next/image";
-import React from "react";
+import React, { useContext } from "react";
 import logo from "../../assets/svg/logo.svg";
 import CustomButton from "@/shared/customButton";
 import { useRouter } from "next/router";
+import { RouterContext } from "@/utils/RouterContext";
 const Footer = () => {
-  const router = useRouter();
+  const { push } = useRouter();
+  const { setRouter } = useContext(RouterContext);
   return (
     <div className="footer">
       <div className="footer-main flex justify-between align-center">
@@ -25,7 +27,7 @@ const Footer = () => {
             CONTACT US
           </CustomButton>
           <CustomButton
-            onClick={() => router.push("/getstarted")}
+            onClick={() => setRouter("getstarted")}
             className={
               "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
             }
@@ -41,7 +43,7 @@ const Footer = () => {
         </div>
         <div
           className="montserrat-medium pointer"
-          onClick={() => router.push("https://techsphere.co.in/")}
+          onClick={() => push("https://techsphere.co.in/")}
         >
           Crafted by @techsphere
         </div>

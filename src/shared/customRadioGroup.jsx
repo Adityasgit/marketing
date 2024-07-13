@@ -1,3 +1,5 @@
+"use client";
+
 import { QuestionContext } from "@/utils/QustionContext";
 import { UserContext } from "@/utils/UserContext";
 import React, { useContext, useEffect, useState } from "react";

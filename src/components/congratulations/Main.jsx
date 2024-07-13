@@ -5,23 +5,22 @@ import logo from "../../../assets/svg/logo-white.svg";
 import CustomButton from "@/shared/customButton";
 import { useRouter } from "next/router";
 import { UserContext } from "@/utils/UserContext";
+import { RouterContext } from "@/utils/RouterContext";
 
 const Index = () => {
-  const router = useRouter(); // Initialize the router hook
+  const { push } = useRouter(); // Initialize the router hook
+  const { setRouter } = useContext(RouterContext);
   const { getUser } = useContext(UserContext);
 
   useEffect(() => {
     if (!getUser.uuid) {
-      router.push("/getstarted");
+      setRouter("getstarted");
     }
   }, []);
 
   return (
     <div className="assessment-container flex-col align-center bg-blue-001 ">
-      <div
-        style={{ width: "10rem", height: "6rem" }}
-        onClick={() => router.push("/")}
-      >
+      <div style={{ width: "10rem", height: "6rem" }} onClick={() => push("/")}>
         <Image
           style={{ width: "100%", height: "100%" }}
           src={logo}
@@ -47,7 +46,7 @@ const Index = () => {
           >
             <div>
               <CustomButton
-                onClick={() => router.push("/congratulations/finish")}
+                onClick={() => setRouter("congratulations/finish")}
                 className="bg-yellow-C09 w-40 rounded-lg white"
               >
                 FINISH

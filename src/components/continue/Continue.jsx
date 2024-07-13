@@ -5,14 +5,16 @@ import { useRouter } from "next/router"; // Import the useRouter hook from Next.
 import React, { useContext, useEffect } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
 import { UserContext } from "@/utils/UserContext";
+import { RouterContext } from "@/utils/RouterContext";
 const Index = () => {
-  const router = useRouter(); // Initialize the router hook
+  const { push } = useRouter(); // Initialize the router hook
   const { getAssessment, setAssessment, removeAssessment } =
     useContext(QuestionContext);
   const { deleteUser, getUser } = useContext(UserContext);
+  const { setRouter } = useContext(RouterContext);
   useEffect(() => {
     if (!getUser.uuid) {
-      router.push("/getstarted");
+      setRouter("/getstarted");
     }
   }, []);
   // Function to handle continuing the assessment
@@ -23,14 +25,14 @@ const Index = () => {
       handleStartOver();
       return;
     }
-    router.push("/assessment");
+    setRouter("assessment");
   };
 
   // Function to handle starting over the assessment
   const handleStartOver = () => {
     removeAssessment();
     deleteUser();
-    router.push("/getstarted"); // Redirect to assessment page
+    setRouter("getstarted"); // Redirect to assessment page
   };
 
   return (
@@ -38,7 +40,7 @@ const Index = () => {
       <div
         className="absolute pointer"
         style={{ top: "2rem", height: "6rem", width: "10rem" }}
-        onClick={() => router.push("/")}
+        onClick={() => push("/")}
       >
         <Image
           src={logo}
