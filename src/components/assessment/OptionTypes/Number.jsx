@@ -1,7 +1,7 @@
 import CustomButton from "@/shared/customButton";
 import { QuestionContext } from "@/utils/QustionContext";
 import { UserContext } from "@/utils/UserContext";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useCookies } from "react-cookie";
 
 const Numberd = ({ questionId, options }) => {
@@ -32,10 +32,10 @@ const Numberd = ({ questionId, options }) => {
   }, [value]);
 
   return (
-    <div className="flex-col">
+    <div className="number-input-container flex-col">
       <input
         value={value}
-        style={{ padding: "10px 24px", borderRadius: "8px" }}
+        className="number-input"
         placeholder="Enter a Number"
         onChange={(e) => {
           setValue(e.target.value);
@@ -51,20 +51,7 @@ const Numberd = ({ questionId, options }) => {
           console.log("saved");
         }}
       />
-      {error ? (
-        <div
-          style={{
-            color: "red",
-            fontSize: "1rem",
-            margin: "1rem 0",
-            textAlign: "left",
-          }}
-        >
-          {error}
-        </div>
-      ) : (
-        ""
-      )}
+      {error ? <div className="error-message">{error}</div> : ""}
     </div>
   );
 };

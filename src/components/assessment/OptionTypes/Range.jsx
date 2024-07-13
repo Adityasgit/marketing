@@ -3,16 +3,12 @@ import RadioGroup from "@/shared/customRadioGroup";
 
 const Range = ({ options, questionId }) => {
   return (
-    <div
-      style={{ gap: "1rem" }}
-      className="flex montserrat-regular align-center justify-between"
-    >
-      <div>Not Really</div>
-      <div style={{ cursor: "pointer" }}>
-        {" "}
+    <div className="range-container flex montserrat-regular align-center justify-between">
+      <div className="range-label">Not Really</div>
+      <div className="range-radio-group">
         <RadioGroup questionId={questionId} range={options} />
       </div>
-      <div>Absolutely</div>
+      <div className="range-label">Absolutely</div>
     </div>
   );
 };

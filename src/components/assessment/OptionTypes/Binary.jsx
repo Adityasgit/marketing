@@ -15,37 +15,27 @@ const Binary = ({ options, questionId }) => {
     setSelected(cookies["assessment"]?.answers[questionId] || null);
   }, [questionId]);
   return (
-    <div className="flex-col" style={{ gap: "1rem", minWidth: "8rem" }}>
+    <div className="binary-options-container flex-col">
       {options &&
         options.map((i, idx) => (
-          <>
-            {" "}
-            <CustomButton
-              key={idx}
-              className={`${i.uuid === selected ? "bg-blue-001" : ""}`}
-              onClick={() => {
-                if (getUser.uuid) {
-                  saveCurrentAnswer({
-                    optionUuid: i.uuid,
-                    questionUuid: questionId,
-                    userUuid: getUser.uuid,
-                  });
-                }
-                setSelected(i.uuid);
-              }}
-              style={
-                i.uuid === selected
-                  ? {
-                      backgroundColor: "#023768",
-                      color: "white",
-                      minWidth: "14rem",
-                    }
-                  : { minWidth: "14rem" }
+          <CustomButton
+            key={idx}
+            className={`binary-option-button ${
+              i.uuid === selected ? "selected" : ""
+            }`}
+            onClick={() => {
+              if (getUser.uuid) {
+                saveCurrentAnswer({
+                  optionUuid: i.uuid,
+                  questionUuid: questionId,
+                  userUuid: getUser.uuid,
+                });
               }
-            >
-              {options?.[idx].label}
-            </CustomButton>
-          </>
+              setSelected(i.uuid);
+            }}
+          >
+            {options?.[idx].label}
+          </CustomButton>
         ))}
     </div>
   );

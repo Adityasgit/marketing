@@ -35,9 +35,10 @@ const Index = () => {
     if (ass && ass.progress) {
       setCurrentQuestionId(ass.progress);
     } else {
-      setCurrentQuestionId(question?.[0]?.uuid); // Start with the first question
+      setCurrentQuestionId(question?.[0]?.uuid);
     }
   }, [question, getAssessment]);
+
   useEffect(() => {
     if (question.length > 1) return;
     const fetch = async () => {
@@ -88,14 +89,12 @@ const Index = () => {
         currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex;
       const nextQuestion = question[nextIndex];
       const nextQuestionId = nextQuestion.uuid;
-      // Update assessment state with progress and answers
       setAssessment({
         ...getAssessment(),
-        onGoing: true, // Set onGoing to true when starting or continuing assessment
+        onGoing: true,
         progress: nextQuestionId,
       });
 
-      // Move to next question
       setCurrentQuestionId(nextQuestionId);
     }
   };
@@ -106,41 +105,28 @@ const Index = () => {
     );
     const previousIndex = currentIndex > 0 ? currentIndex - 1 : 0;
     const previousQuestionId = question[previousIndex].uuid;
-
-    // Update assessment state with progress and answers
     setAssessment({
       ...getAssessment(),
-      onGoing: true, // Set onGoing to true when starting or continuing assessment
+      onGoing: true,
       progress: previousQuestionId,
     });
-
-    // Move to previous question
     setCurrentQuestionId(previousQuestionId);
   };
 
   const progressPercent =
     ((question.findIndex((q) => q.uuid === currentQuestionId) + 1) /
       getTotalQuestions) *
-    100; // Calculate progress percentage
+    100;
   const currentQuestion = question.find((q) => q.uuid === currentQuestionId);
 
   return (
-    <div className="assessment-container flex-col align-center bg-blue-001 ">
-      <div
-        style={{ height: "6rem", width: "10rem" }}
-        className="pointer"
-        onClick={() => push("/")}
-      >
-        <Image
-          src={logo}
-          style={{ width: "100%", height: "100%" }}
-          alt="logo"
-        />
+    <div className="assessment-container flex-col align-center bg-blue-001">
+      <div className="logo-container pointer" onClick={() => push("/")}>
+        <Image src={logo} className="logo-image" alt="logo" />
       </div>
       <div className="assessment-main-wrapper flex justify-center relative w-full h-full">
         {currentQuestion ? (
           <>
-            {" "}
             <Main
               question={currentQuestion}
               index={
@@ -155,7 +141,7 @@ const Index = () => {
               onPrevious={handlePreviousQuestion}
               index={question?.findIndex((q) => q?.uuid === currentQuestionId)}
               lastIndex={question?.length}
-            />{" "}
+            />
           </>
         ) : (
           <></>
