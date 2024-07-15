@@ -5,12 +5,22 @@ import CongratulationsPage from "@/components/congratulations/Main";
 import CongratulationsFinishPage from "@/components/congratulations/Finish";
 import GetStartedPage from "@/components/getstarted/UserInfo";
 
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { RouterContext } from "@/utils/RouterContext";
+import { UserContext } from "@/utils/UserContext";
 import { useRouter } from "next/router";
 const Index = () => {
   const { push, query } = useRouter();
   const { router } = useContext(RouterContext);
+  const { validateCoach } = useContext(UserContext);
+  useEffect(() => {
+    if (query.coach)
+      validateCoach(query.coach).then((co) => {
+        if (!co) {
+          push("/");
+        }
+      });
+  }, [query]);
   switch (router) {
     case "assessment":
       return <AssessmentPage></AssessmentPage>;
@@ -27,7 +37,7 @@ const Index = () => {
         ></CongratulationsFinishPage>
       );
     default:
-      push("/");
+      <CongratulationsFinishPage></CongratulationsFinishPage>;
   }
 };
 
