@@ -10,7 +10,7 @@ import { useCookies } from "react-cookie";
 import { UserContext } from "@/utils/UserContext";
 import { RouterContext } from "@/utils/RouterContext";
 
-const Index = () => {
+const Index = ({ coach }) => {
   const [mode, setMode] = useState(false);
   const handleOnChange = () => {
     setMode((p) => !p);
@@ -23,7 +23,7 @@ const Index = () => {
   const [cookies] = useCookies("user");
 
   const handleStartOver = async () => {
-    const link = await fetchReport();
+    const link = await fetchReport(coach);
     if (mode) {
       printPDF(link);
     } else {
