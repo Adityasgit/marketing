@@ -12,8 +12,9 @@ import { useRouter } from "next/router";
 
 import axios from "axios";
 
-const Index = ({ coach }) => {
-  const { push } = useRouter();
+const Index = () => {
+  const { push, query } = useRouter();
+  const { coach } = query;
   const { router } = useContext(RouterContext);
   const { validateCoach } = useContext(UserContext);
 

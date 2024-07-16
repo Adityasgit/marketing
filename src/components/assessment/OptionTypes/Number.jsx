@@ -48,7 +48,6 @@ const Numberd = ({ questionId, options }) => {
             },
             value
           );
-          console.log("saved");
         }}
       />
       {error ? <div className="error-message">{error}</div> : ""}
