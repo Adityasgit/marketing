@@ -10,6 +10,8 @@ import { RouterContext } from "@/utils/RouterContext";
 import { UserContext } from "@/utils/UserContext";
 import { useRouter } from "next/router";
 
+import axios from "axios";
+
 const Index = ({ coach }) => {
   const { push } = useRouter();
   const { router } = useContext(RouterContext);
