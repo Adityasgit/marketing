@@ -8,12 +8,12 @@ import RouterContextProvider from '@/utils/RouterContext';
 const App = ({ Component, pageprops }) => {
   return (
     <>
+      <Head>
+        <link rel='icon' href='/favicon.svg' />
+      </Head>
       <RouterContextProvider>
         <QuestionContextProvider>
           <UserContextProvider>
-            <Head>
-              <link rel='icon' href='/public/favicon.svg' />
-            </Head>
             <Component {...pageprops} />
           </UserContextProvider>
         </QuestionContextProvider>
