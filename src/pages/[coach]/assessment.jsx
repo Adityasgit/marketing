@@ -9,14 +9,15 @@ import { useContext, useEffect } from "react";
 import { RouterContext } from "@/utils/RouterContext";
 import { UserContext } from "@/utils/UserContext";
 import { useRouter } from "next/router";
-
 import axios from "axios";
 
-const Index = () => {
-  const { push, query } = useRouter();
-  const { coach } = query;
+const Assessment = () => {
+  const { query, push } = useRouter();
   const { router } = useContext(RouterContext);
   const { validateCoach } = useContext(UserContext);
+
+  // Get coach from query
+  const coach = query.coach;
 
   useEffect(() => {
     if (coach) {
@@ -29,6 +30,7 @@ const Index = () => {
   }, [coach]);
 
   useEffect(() => {
+    // Check if router value is valid
     if (
       ![
         "assessment",
@@ -41,6 +43,8 @@ const Index = () => {
       push("/");
     }
   }, [router, push]);
+
+  if (!coach) return <div>...</div>; // Handle undefined coach case
 
   switch (router) {
     case "assessment":
@@ -58,12 +62,11 @@ const Index = () => {
   }
 };
 
-export default Index;
+export default Assessment;
 
 export async function getStaticPaths() {
   const coaches = await fetchAllCoaches();
 
-  // Generate the paths for each coach
   const paths = coaches.map((coach) => ({
     params: { coach: `${coach.firstName}-${coach.lastName}` },
   }));
@@ -72,7 +75,7 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-  // Fetch data based on the dynamic route
+  // Fetching `coach` from params
   const coach = params.coach;
 
   return {
@@ -89,7 +92,6 @@ const fetchAllCoaches = async () => {
     );
     return data.list;
   } catch (error) {
-    console.error("Failed to fetch coaches:", error);
     return [];
   }
 };
