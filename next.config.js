@@ -22,7 +22,8 @@ const nextConfig = {
     },
     serverRuntimeConfig: {
         NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL
-    }
+    },
+    distDir: "build"
 };
 
 module.exports = nextConfig
