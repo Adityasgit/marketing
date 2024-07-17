@@ -1,9 +1,9 @@
 /** @type { import('next').NextConfig } */
 const nextConfig = {
-    output: "export",
-    images: {
-        unoptimized: true
-    },
+    // output: "export",
+    // images: {
+    //     unoptimized: true
+    // },
     webpack: (config, { isServer }) => {
         // Modify the default file loader to include video files
         config.module.rules.push({

@@ -9,7 +9,7 @@ import { useContext, useEffect } from "react";
 import { RouterContext } from "@/utils/RouterContext";
 import { UserContext } from "@/utils/UserContext";
 import { useRouter } from "next/router";
-import axios from "axios";
+// import axios from "axios";
 
 const Assessment = () => {
   const { query, push } = useRouter();
@@ -20,6 +20,7 @@ const Assessment = () => {
   const coach = query.coach;
 
   useEffect(() => {
+    console.log(coach);
     if (coach) {
       validateCoach(coach).then((co) => {
         if (!co) {
@@ -64,34 +65,34 @@ const Assessment = () => {
 
 export default Assessment;
 
-export async function getStaticPaths() {
-  const coaches = await fetchAllCoaches();
+// export async function getStaticPaths() {
+//   const coaches = await fetchAllCoaches();
 
-  const paths = coaches.map((coach) => ({
-    params: { coach: `${coach.firstName}-${coach.lastName}` },
-  }));
+//   const paths = coaches.map((coach) => ({
+//     params: { coach: `${coach.firstName}-${coach.lastName}` },
+//   }));
 
-  return { paths, fallback: false };
-}
+//   return { paths, fallback: false };
+// }
 
-export async function getStaticProps({ params }) {
-  // Fetching `coach` from params
-  const coach = params.coach;
+// export async function getStaticProps({ params }) {
+//   // Fetching `coach` from params
+//   const coach = params.coach;
 
-  return {
-    props: {
-      coach,
-    },
-  };
-}
+//   return {
+//     props: {
+//       coach,
+//     },
+//   };
+// }
 
-const fetchAllCoaches = async () => {
-  try {
-    const { data } = await axios.get(
-      `${process.env.NEXT_PUBLIC_API_BASE_URL}/custom-report/business-coach/list`
-    );
-    return data.list;
-  } catch (error) {
-    return [];
-  }
-};
+// const fetchAllCoaches = async () => {
+//   try {
+//     const { data } = await axios.get(
+//       `${process.env.NEXT_PUBLIC_API_BASE_URL}/custom-report/business-coach/list`
+//     );
+//     return data.list;
+//   } catch (error) {
+//     return [];
+//   }
+// };
