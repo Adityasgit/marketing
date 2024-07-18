@@ -1,4 +1,3 @@
-"use client";
 import Score from "@/components/assessment/Score";
 import Image from "next/image";
 import React, { useContext, useEffect, useState } from "react";

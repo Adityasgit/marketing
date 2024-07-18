@@ -1,4 +1,3 @@
-"use client";
 import React, { useEffect, useState } from "react";
 import CustomButton from "@/shared/customButton";
 import Image from "next/image";

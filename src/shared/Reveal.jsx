@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useEffect, useRef } from "react";
 import { useAnimation, useInView, motion } from "framer-motion";
 

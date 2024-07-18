@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import selectarr from "../../assets/svg/selectArrow.svg";
 import tick from "../../assets/svg/tick.svg";

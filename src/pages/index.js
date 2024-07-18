@@ -1,4 +1,4 @@
-"use client";
+;
 // client side componet for the animations of framermotion
 
 // imports section of home page

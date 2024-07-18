@@ -1,4 +1,3 @@
-"use client";
 import axios from "axios";
 import React, { useState, createContext, useContext } from "react";
 import { useCookies } from "react-cookie";

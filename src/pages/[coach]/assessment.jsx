@@ -1,4 +1,3 @@
-"use client";
 import AssessmentPage from "@/components/assessment/index";
 import ContinuePage from "@/components/continue/Continue";
 import CongratulationsPage from "@/components/congratulations/Main";
