@@ -6,15 +6,8 @@ import { getClientBuildManifest } from "next/dist/client/route-loader";
 
 async function pageExists(location) {
   const { sortedPages } = await getClientBuildManifest();
-  console.log(sortedPages);
   const pathname = location === "/" ? location : location.replace(/\/$/, "");
-  console.log(pathname);
-  console.log(sortedPages.includes(pathname));
-  console.log(
-    sortedPages.some((page) => {
-      return isDynamicRoute(page) && getRouteRegex(page).re.test(pathname);
-    })
-  );
+
   return (
     sortedPages.includes(pathname) ||
     sortedPages.some((page) => {
