@@ -85,7 +85,7 @@ const GetStarted = () => {
       getUser.jobTitle &&
       getUser.annualRevenue &&
       getUser.employeeCount &&
-      getUser.selfDescription
+      getUser.companyName
     ) {
       await saveUser(getUser);
       setRouter("assessment");

@@ -9,8 +9,10 @@ import IOSSwitch from "@/shared/iosSwitch";
 import { useCookies } from "react-cookie";
 import { UserContext } from "@/utils/UserContext";
 import { RouterContext } from "@/utils/RouterContext";
+import { Spinner } from "react-bootstrap";
 
 const Index = ({ coach }) => {
+  const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState(false);
   const handleOnChange = () => {
     setMode((p) => !p);
@@ -23,15 +25,18 @@ const Index = ({ coach }) => {
   const [cookies] = useCookies("user");
 
   const handleStartOver = async () => {
+    setLoading(true);
     const link = await fetchReport(coach);
-    if (mode) {
-      printPDF(link);
-    } else {
-      downloadPDF(link);
+    try {
+      if (mode) {
+        printPDF(link);
+      } else {
+        downloadPDF(link);
+      }
+    } catch (error) {
+      window.open(link, "_blank");
     }
-    removeAssessment();
-    deleteUser();
-    push("/");
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -81,14 +86,16 @@ const Index = ({ coach }) => {
               <IOSSwitch checked={mode} onChange={handleOnChange} />
               <div className="switch-label">Print</div>
             </div>
-            <div className="w-full">
+            <div className="w-full flex justify-center">
               <CustomButton
                 onClick={handleStartOver}
-                className={`custom-button ${
+                className={`custom-button flex align-center gap-3 ${
                   mode ? "bg-yellow-C09 white" : "bg-white blue-001"
                 }`}
+                disabled={loading}
               >
-                {!mode ? "DOWNLOAD" : "PRINT"} THE REPORT
+                {loading && <Spinner />} {!mode ? "DOWNLOAD" : "PRINT"} THE
+                REPORT{loading && "..."}
               </CustomButton>
             </div>
           </div>

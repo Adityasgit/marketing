@@ -9,6 +9,7 @@ const Input = ({
   bgColor = "white",
   color = "black",
   onChange,
+  className,
   value,
 }) => {
   return (
@@ -17,7 +18,7 @@ const Input = ({
       placeholder={children}
       onChange={onChange}
       value={value}
-      className="rounded-sm"
+      className={"rounded-sm" + (className ? " " + className : "")}
       style={{
         padding: padding,
         width: width,

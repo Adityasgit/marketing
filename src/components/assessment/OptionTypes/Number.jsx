@@ -1,56 +1,91 @@
-import CustomButton from "@/shared/customButton";
-import { QuestionContext } from "@/utils/QustionContext";
-import { UserContext } from "@/utils/UserContext";
 import React, { useContext, useEffect, useState } from "react";
 import { useCookies } from "react-cookie";
+import { QuestionContext } from "@/utils/QustionContext";
+import { UserContext } from "@/utils/UserContext";
+import { CURRENCY, PERCENTAGE } from "../Main";
 
-const Numberd = ({ questionId, options }) => {
+const Numberd = ({ questionId, options, type }) => {
   const [cookies] = useCookies(["assessment"]);
   const [error, setError] = useState(false);
   const { saveCurrentAnswer } = useContext(QuestionContext);
   const { getUser } = useContext(UserContext);
-  const [value, setValue] = useState(
-    cookies["assessment"].values?.[questionId] || ""
+
+  // Keep only numeric value in state
+  const [numericValue, setNumericValue] = useState(
+    cookies["assessment"]?.values?.[questionId] || ""
   );
+
+  // Validate the numeric value
   useEffect(() => {
-    if (value === "") {
+    if (numericValue === "") {
       setError(false);
       return;
     }
-    if (!Number(value)) {
+
+    const value = parseFloat(numericValue);
+
+    if (isNaN(value)) {
       setError("Only numeric values!");
       return;
-    } else {
-      setError(false);
     }
+
     if (value < 0) {
       setError("Value should be positive!");
       return;
-    } else {
-      setError(false);
     }
-  }, [value]);
+
+    if (type === PERCENTAGE && value > 100) {
+      setError("Value should be less than or equal to 100!");
+      return;
+    }
+
+    setError(false);
+  }, [numericValue, type]);
+
+  // Handle change logic to strip symbol
+  const handleChange = (e) => {
+    let rawValue = e.target.value;
+
+    // Strip off '%' when type is percentage or '$' when type is currency
+    rawValue = rawValue.replace(/[%$]/g, ""); // Remove % or $
+
+    // Allow only numbers and dots
+    rawValue = rawValue.replace(/[^0-9.]/g, "");
+    saveCurrentAnswer(
+      {
+        questionUuid: questionId,
+        userUuid: getUser.uuid,
+        optionUuid: options[0].uuid,
+      },
+      rawValue
+    );
+    // Set only numeric value in state
+    setNumericValue(rawValue);
+  };
+
+  // Format the value based on type for display purposes
+  const getFormattedValue = () => {
+    if (numericValue === "") return "";
+    if (type === CURRENCY) return `$${numericValue}`;
+    if (type === PERCENTAGE) return `${numericValue}%`;
+    return numericValue;
+  };
 
   return (
     <div className="number-input-container flex-col">
       <input
-        value={value}
+        value={getFormattedValue()} // Show formatted value
         className="number-input"
-        placeholder="Enter a Number"
-        onChange={(e) => {
-          setValue(e.target.value);
-          const value = e.target.value;
-          saveCurrentAnswer(
-            {
-              questionUuid: questionId,
-              userUuid: getUser.uuid,
-              optionUuid: options[0].uuid,
-            },
-            value
-          );
-        }}
+        placeholder={
+          type === CURRENCY
+            ? "Enter Amount"
+            : type === PERCENTAGE
+            ? "Enter Percentage"
+            : "Enter a Number"
+        }
+        onChange={handleChange} // Call the function that strips '%' or '$' symbol
       />
-      {error ? <div className="error-message">{error}</div> : ""}
+      {error && <div className="error-message">{error}</div>}
     </div>
   );
 };

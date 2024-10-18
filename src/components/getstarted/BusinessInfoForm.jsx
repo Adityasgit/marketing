@@ -1,6 +1,7 @@
 import { UserContext } from "@/utils/UserContext";
 import SelectField from "@/shared/selectField";
 import React, { useContext, useEffect, useState } from "react";
+import Input from "@/shared/inputField";
 
 const industryOptions = [
   "Technology",
@@ -61,9 +62,7 @@ const selfRoleOptions = [
 ];
 const BusinessInfoForm = ({ error }) => {
   const [jobTitle, setJobTitle] = useState("Business Owner/CEO");
-  const [selfDescription, setSelfDescription] = useState(
-    "I'm a business owner (not a consultant or agency)"
-  );
+  const [companyName, setCompanyName] = useState("");
 
   const [industry, setIndustry] = useState(null);
   const [annualRevenue, setAnnualRevenue] = useState(null);
@@ -73,30 +72,31 @@ const BusinessInfoForm = ({ error }) => {
     setUserInfo({
       ...getUser,
       jobTitle,
-      selfDescription,
+      companyName,
       industry,
       annualRevenue,
       employeeCount,
     });
-  }, [jobTitle, selfDescription, industry, annualRevenue, employeeCount]);
+  }, [jobTitle, companyName, industry, annualRevenue, employeeCount]);
   return (
     <div className="business-form-container montserrat-medium w-full flex-col justify-start align-center">
       <div className="w-full">
-        <div>1. Job Title *</div>
+        <div>1. Company Name*</div>
+        <Input
+          className={"mb-0 mt-3"}
+          value={companyName}
+          onChange={(e) => setCompanyName(e.target.value)}
+        />
+      </div>
+      <div className="w-full">
+        <div>2. Job Title *</div>
         <SelectField
           options={jonTitleOptions}
           value={jobTitle}
           onChange={(value) => setJobTitle(value)}
         />
       </div>
-      <div className="w-full">
-        <div>2. Which best describes you? *</div>
-        <SelectField
-          options={selfRoleOptions}
-          value={selfDescription}
-          onChange={(value) => setSelfDescription(value)}
-        />
-      </div>
+
       <div>
         <div>
           3. Which best describes the area you work in or your business? *

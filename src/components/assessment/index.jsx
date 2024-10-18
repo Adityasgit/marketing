@@ -1,7 +1,11 @@
 import Image from "next/image";
 import React, { useContext, useEffect, useState } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
-import Main from "../../components/assessment/Main";
+import Main, {
+  CURRENCY,
+  NUMBER,
+  PERCENTAGE,
+} from "../../components/assessment/Main";
 import Score from "../../components/assessment/Score";
 import Controls from "../../components/assessment/Controls";
 import { QuestionContext } from "@/utils/QustionContext";
@@ -58,7 +62,11 @@ const Index = () => {
       const currentIndex = question.findIndex(
         (q) => q.uuid === currentQuestionId
       );
-      if (question[currentIndex].type === "NUMBER") {
+      if (
+        question[currentIndex].type === NUMBER ||
+        question[currentIndex].type === CURRENCY ||
+        question[currentIndex].type === PERCENTAGE
+      ) {
         if (
           getAssessment().values?.[currentQuestionId] < 0 ||
           !getAssessment().values?.[currentQuestionId]
@@ -83,11 +91,35 @@ const Index = () => {
           userUuid: getUser.uuid,
         });
       }
-
-      const nextIndex =
+      let nextIndex =
         currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex;
-      const nextQuestion = question[nextIndex];
-      const nextQuestionId = nextQuestion.uuid;
+
+      if (
+        question[currentIndex].questionSequence === 1 &&
+        getAssessment().answers[currentQuestionId] ===
+          question[currentIndex]?.questionOptions[0]?.uuid
+      ) {
+        nextIndex =
+          currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex;
+      }
+      if (
+        question[currentIndex].questionSequence === 4 &&
+        getAssessment().answers[currentQuestionId] ===
+          question[currentIndex]?.questionOptions[0]?.uuid
+      ) {
+        nextIndex =
+          currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex;
+      }
+      if (
+        question[currentIndex].questionSequence === 13 &&
+        getAssessment().answers[currentQuestionId] ===
+          question[currentIndex]?.questionOptions[0]?.uuid
+      ) {
+        nextIndex =
+          currentIndex + 1 < question.length ? currentIndex + 2 : currentIndex;
+      }
+      let nextQuestion = question[nextIndex];
+      let nextQuestionId = nextQuestion.uuid;
       setAssessment({
         ...getAssessment(),
         onGoing: true,
@@ -102,13 +134,56 @@ const Index = () => {
     const currentIndex = question.findIndex(
       (q) => q.uuid === currentQuestionId
     );
-    const previousIndex = currentIndex > 0 ? currentIndex - 1 : 0;
+
+    // Start by assuming the previous index is one step back
+    let previousIndex = currentIndex - 1;
+
+    // Check for question skipping logic based on selected answers
+    // If question 4's first option is selected, skip back 3 questions (skipping 2 and 3)
+    if (
+      question[currentIndex].questionSequence === 4 &&
+      getAssessment().answers[question[currentIndex - 3]?.uuid] ===
+        question[currentIndex - 3]?.questionOptions[0]?.uuid
+    ) {
+      previousIndex = currentIndex - 3; // Skip back 3 questions
+    }
+    // If question 7's first option is selected, skip back 3 questions (skipping 5 and 6)
+    else if (
+      question[currentIndex].questionSequence === 7 &&
+      getAssessment().answers[question[currentIndex - 3]?.uuid] ===
+        question[currentIndex - 3]?.questionOptions[0]?.uuid
+    ) {
+      previousIndex = currentIndex - 3; // Skip back 3 questions
+    }
+    // If question 15's first option is selected, skip back 2 questions (skipping 14)
+    else if (
+      question[currentIndex].questionSequence === 15 &&
+      getAssessment().answers[question[currentIndex - 2]?.uuid] ===
+        question[currentIndex - 2]?.questionOptions[0]?.uuid
+    ) {
+      previousIndex = currentIndex - 2; // Skip back 2 questions
+    }
+    // If question 1's first option is selected, skip back 3 questions (skipping 2 and 3)
+    else if (
+      question[currentIndex].questionSequence === 1 &&
+      getAssessment().answers[question[currentIndex - 3]?.uuid] ===
+        question[currentIndex - 3]?.questionOptions[0]?.uuid
+    ) {
+      previousIndex = currentIndex - 3; // Skip back 3 questions
+    }
+
+    // Ensure the index doesn't go below 0 (prevent out-of-bounds access)
+    previousIndex = previousIndex >= 0 ? previousIndex : 0;
+
     const previousQuestionId = question[previousIndex].uuid;
+
+    // Update the assessment with the new progress and set the current question to the previous one
     setAssessment({
       ...getAssessment(),
       onGoing: true,
       progress: previousQuestionId,
     });
+
     setCurrentQuestionId(previousQuestionId);
   };
 
