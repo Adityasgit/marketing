@@ -17,6 +17,7 @@ const Index = ({ coach }) => {
   const handleOnChange = () => {
     setMode((p) => !p);
   };
+  const back = "<";
 
   const { push } = useRouter();
   const { setRouter } = useContext(RouterContext);
@@ -97,6 +98,34 @@ const Index = ({ coach }) => {
                 {loading && <Spinner />} {!mode ? "DOWNLOAD" : "PRINT"} THE
                 REPORT{loading && "..."}
               </CustomButton>
+            </div>
+            <div
+              className="pointer cursor-pointer flex gap-2 align-center justify-center"
+              onClick={() => push("/")}
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 22 22"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M19.6168 11H4.5835"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M11.0002 17.4166L4.5835 10.9999L11.0002 4.58325"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Go Back to Home
             </div>
           </div>
         </div>

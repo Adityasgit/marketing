@@ -91,6 +91,10 @@ const Index = () => {
           userUuid: getUser.uuid,
         });
       }
+      if (currentIndex === question.length - 1) {
+        setRouter("congratulations");
+        return;
+      }
       let nextIndex =
         currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex;
 
