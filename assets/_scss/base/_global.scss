@@ -1,276 +1,284 @@
 html,
 body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
 
-    * {
-        box-sizing: inherit;
-    }
+  * {
+    box-sizing: inherit;
+  }
 
-    // tablet screens
-    @media (min-width: $tablet-min) and (max-width: $tablet-max) {
-        // padding-top: 28px;
-    }
+  // tablet screens
+  @media (min-width: $tablet-min) and (max-width: $tablet-max) {
+    // padding-top: 28px;
+  }
 
-    @media (min-width: $mobile-min) and (max-width: $mobile-max) {
-        background-color: $white;
-        // padding-top: 28px;
-    }
+  @media (min-width: $mobile-min) and (max-width: $mobile-max) {
+    background-color: $white;
+    // padding-top: 28px;
+  }
 }
 
 // Global Classes
 
 .container-fluid {
-    padding: 0 6%;
+  padding: 0 6%;
 }
 
 a {
-    color: $black;
+  color: $black;
 }
-.absolute{
-    position: absolute
+.absolute {
+  position: absolute;
 }
-.relative{
-    position: relative;
+.relative {
+  position: relative;
 }
 .white {
-    color: $white !important;
+  color: $white !important;
 }
 .copy-right {
-    color: $white;
-    font-size: 18px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-    margin-top: 84px;
+  color: $white;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  margin-top: 84px;
 }
-.hidden{
-    width: 0;
-    height: 0;
-    display: none;
+.hidden {
+  width: 0;
+  height: 0;
+  display: none;
 }
-.flex{
-    display: flex;
+.flex {
+  display: flex;
 }
-.flex-col{
-    display: flex;
-    flex-direction: column;
-}
-
-.justify-center{
-    justify-content: center;
-}
-.justify-around{
-    justify-content: space-around;
-}
-.justify-between{
-    justify-content: space-between;
-}
-.justify-evenly{
-    justify-content: space-evenly;
-}
-.content-center{
-    align-content: center;
-}
-.content-between{
-align-content: space-between;
-}
-.content-around{
-align-content: space-around;
-}
-.content-evenly{
-align-content: space-evenly;
-}
-.content-start{
-    align-content: flex-start;
-}
-.content-end{
-    align-content: flex-end;
-}
-.items-center{
-    align-items: center;
-}
-.align-center{
-align-items: center;
+.flex-col {
+  display: flex;
+  flex-direction: column;
 }
 
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-around {
+  justify-content: space-around;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-evenly {
+  justify-content: space-evenly;
+}
+.content-center {
+  align-content: center;
+}
+.content-between {
+  align-content: space-between;
+}
+.content-around {
+  align-content: space-around;
+}
+.content-evenly {
+  align-content: space-evenly;
+}
+.content-start {
+  align-content: flex-start;
+}
+.content-end {
+  align-content: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.align-center {
+  align-items: center;
+}
+.text-right {
+  text-align: right;
+}
 
 .rounded-sm {
-    border-radius: 8px !important;
+  border-radius: 8px !important;
 }
 
 .rounded-md {
-    border-radius: 20px !important; 
+  border-radius: 20px !important;
 }
 .rounded-lg {
-    border-radius: 34px !important; 
+  border-radius: 34px !important;
 }
 
 .rounded-xl {
-    border-radius: 50px !important; 
+  border-radius: 50px !important;
 }
 
-.border-transparent{
-    border: none !important;
-    outline: none !important;
+.border-transparent {
+  border: none !important;
+  outline: none !important;
 }
-.pointer{
-    cursor: pointer;
+.pointer {
+  cursor: pointer;
 }
 
-input:focus{
-    outline: none;
-    border: none;
+.error {
+  color: red;
+  font-size: 10px;
+}
+
+input:focus {
+  outline: none;
+  border: none;
 }
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
-  margin: 0; 
+  margin: 0;
 }
 
 input[type="number"] {
   -moz-appearance: "textfield";
-  appearance:"textfield";
+  appearance: "textfield";
 }
-select{
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-color: white;
-    cursor: pointer;
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: white;
+  cursor: pointer;
 }
-select:focus{
-    outline: none;
-    border: none;
+select:focus {
+  outline: none;
+  border: none;
 }
 
 //widths
 
 $dimensions: (
-    45: 45%,
-    55: 55%,
-    50: 50%,
-    40: 40%,
-    60: 60%,
-    70: 70%,
-    30: 30%,
-    35: 35%,
-    20: 20%,
-    80: 80%,
-    25: 25%,
-    75: 75%,
-    65: 65%,
-    90: 90%,
-    10: 10%,
-    full: 100%,
+  45: 45%,
+  55: 55%,
+  50: 50%,
+  40: 40%,
+  60: 60%,
+  70: 70%,
+  30: 30%,
+  35: 35%,
+  20: 20%,
+  80: 80%,
+  25: 25%,
+  75: 75%,
+  65: 65%,
+  90: 90%,
+  10: 10%,
+  full: 100%,
 );
 @each $key, $value in $dimensions {
-    .w-#{$key} {
-        width: $value !important;
-    }
+  .w-#{$key} {
+    width: $value !important;
+  }
 }
 @each $key, $value in $dimensions {
-    .h-#{$key} {
-        height: $value !important;
-    }
+  .h-#{$key} {
+    height: $value !important;
+  }
 }
-.enter-ani{
-    animation: enter 0.5s  both;
-    transition: all 0.5s linear;
+.enter-ani {
+  animation: enter 0.5s both;
+  transition: all 0.5s linear;
 }
-.exit-ani{
-    animation: exit 0.5s  both;
-    transition: all 0.5s linear;
+.exit-ani {
+  animation: exit 0.5s both;
+  transition: all 0.5s linear;
 }
 @keyframes enter {
-    0%{
-        transform: translateY(1rem);
-        opacity: 0;
-    }
-    100%{
-        transform: translateY(0);
-        opacity: 1;
-    }
-    
+  0% {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 @keyframes exit {
-    0%{
-        transform: translateY(0);
-        opacity: 1;
-    }
-    100%{
-        transform: translateY(1rem);
-        opacity: 0;
-    }
-    
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
 }
-.h-full{
-    height: 100%;
+.h-full {
+  height: 100%;
 }
 
 // colors
-.bg-white{
-    background-color: white;
+.bg-white {
+  background-color: white;
 }
-.bg-transparent{
-    background-color: transparent;
+.bg-transparent {
+  background-color: transparent;
 }
-.blue-001{
-    color: $blue-001;
+.blue-001 {
+  color: $blue-001;
 }
-.bg-blue-001{
-    background-color: $blue-001;
+.bg-blue-001 {
+  background-color: $blue-001;
 }
-.border-blue-001{
-    border-color: $blue-001;
+.border-blue-001 {
+  border-color: $blue-001;
 }
-.light-blue-CCE{
-    color: $light-blue-CCE;  
+.light-blue-CCE {
+  color: $light-blue-CCE;
 }
-.border-light-blue-CCE{
-    border-color:$light-blue-CCE ;
+.border-light-blue-CCE {
+  border-color: $light-blue-CCE;
 }
-.bg-light-blue-CCE{
-    background-color: $light-blue-CCE;
+.bg-light-blue-CCE {
+  background-color: $light-blue-CCE;
 }
-.yellow-C09{
-    color: $yellow-C09;
+.yellow-C09 {
+  color: $yellow-C09;
 }
-.bg-yellow-C09{
-    background-color: $yellow-C09;
+.bg-yellow-C09 {
+  background-color: $yellow-C09;
 }
-.border-yellow-C09{
-    border-color: $yellow-C09;
+.border-yellow-C09 {
+  border-color: $yellow-C09;
 }
-.light-yellow-F7D{
-    color: $yellow-F7D;
+.light-yellow-F7D {
+  color: $yellow-F7D;
 }
-.bg-light-yellow-F7D{
-    background-color: $yellow-F7D;
+.bg-light-yellow-F7D {
+  background-color: $yellow-F7D;
 }
-.border-light-yellow-F7D{
-    border-color: $yellow-F7D;
+.border-light-yellow-F7D {
+  border-color: $yellow-F7D;
 }
-.black{
-    color: $black;
+.black {
+  color: $black;
 }
-.light-grey-F1F{
-    color: $grey-F1F;
+.light-grey-F1F {
+  color: $grey-F1F;
 }
-.bg-light-grey-F1F{
-    background-color: $grey-F1F;
+.bg-light-grey-F1F {
+  background-color: $grey-F1F;
 }
-.border-light-grey-F1F{
-    border-color: $grey-F1F;
+.border-light-grey-F1F {
+  border-color: $grey-F1F;
 }
-.blue-023{
-    color: $blue-023;
+.blue-023 {
+  color: $blue-023;
 }
-.bg-blue-023{
-    background-color: $blue-023;
+.bg-blue-023 {
+  background-color: $blue-023;
 }
-.border-blue-023{
-    border-color: $blue-023;
+.border-blue-023 {
+  border-color: $blue-023;
 }

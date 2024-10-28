@@ -9,26 +9,30 @@ const Input = ({
   bgColor = "white",
   color = "black",
   onChange,
+  name,
   className,
   value,
 }) => {
   return (
-    <input
-      type={type}
-      placeholder={children}
-      onChange={onChange}
-      value={value}
-      className={"rounded-sm" + (className ? " " + className : "")}
-      style={{
-        padding: padding,
-        width: width,
-        margin: margin,
-        backgroundColor: bgColor,
-        color: color,
-        borderStyle: "solid",
-        border: "none",
-      }}
-    />
+    <div>
+      {name && <p className="f-s-16 grey-808">{name}</p>}
+      <input
+        type={type}
+        placeholder={children}
+        onChange={onChange}
+        value={value}
+        className={"rounded-sm" + (className ? " " + className : "")}
+        style={{
+          padding: padding,
+          width: width,
+          margin: margin,
+          backgroundColor: bgColor,
+          color: color,
+          borderStyle: "solid",
+          border: "none",
+        }}
+      />
+    </div>
   );
 };
 

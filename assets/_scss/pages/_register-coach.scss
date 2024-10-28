@@ -1,0 +1,126 @@
+.register-form {
+  .logo {
+    width: 10.375rem;
+    img {
+      width: 10.375rem;
+      height: 2.6563rem;
+    }
+  }
+  .form-bg-continaer {
+    background: url("../../../assets/images/desktop-bg.png");
+    @media screen and (max-width: "768px") {
+      background: url("../../../assets/images/mobile-bg.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 400px;
+    .form-bg {
+      width: 100%;
+      height: 400px;
+    }
+
+    .bg-content {
+      top: 70px;
+      width: 100%;
+      .form-bg-head {
+        font-size: 32px;
+        @media screen and (max-width: "768px") {
+          font-size: 24px;
+        }
+        margin-top: 30px;
+      }
+    }
+  }
+  .main-form-wrapper {
+    .main-form-footer {
+      position: relative;
+      top: -7rem;
+      cursor: pointer;
+      @media screen and (max-width: "768px") {
+        text-align: center;
+        padding: 1rem;
+        font-size: 11px;
+      }
+    }
+    .main-form-contanier {
+      margin: 0 auto;
+      width: 80%;
+      box-shadow: 0rem 0rem 0.625rem $black-000-25;
+      border-radius: 1.25rem;
+      padding: 42px 78px;
+      position: relative;
+      top: -10rem;
+      background-color: $white;
+      @media screen and (max-width: "768px") {
+        width: 90%;
+        padding: 38.4px 16px;
+      }
+      .company-form {
+        .main-heading {
+          text-align: left;
+          margin: 16px 0 48px;
+          @media screen and (max-width: "768px") {
+            font-size: 25.6px;
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+}
+
+.register-form {
+  * {
+    font-family: Montserrat-Regular;
+  }
+  .input {
+    height: 40px;
+    border: 1px solid $grey-CDC !important;
+    font-size: 12px;
+    color: $grey-808;
+  }
+  .input-name {
+    color: $grey-808;
+    margin-bottom: 13px;
+    margin-top: 10px;
+  }
+  .submit-btn,
+  .cancel-btn {
+    height: 40px !important;
+    border: none !important;
+    border-radius: 20px !important;
+    color: red;
+  }
+  .submit-btn {
+    width: 194px;
+    color: $white;
+    background-color: $blue-1A4;
+  }
+  .textarea {
+    height: unset !important;
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .img-picker {
+    width: 100px;
+    height: 100px;
+    background-color: $grey-808;
+    border-radius: 100%;
+    color: white;
+    font-size: 64px;
+    cursor: pointer;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 100%;
+    }
+  }
+  .file-input {
+    display: none;
+  }
+}
