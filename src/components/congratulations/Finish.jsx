@@ -59,12 +59,23 @@ const Index = ({ coach }) => {
   }
 
   function printPDF(pdfLink) {
-    const link = document.createElement("a");
-    link.href = pdfLink;
-    link.target = "_blank";
-    document.body.appendChild(link);
-    link.click();
-  }
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "absolute";
+    iframe.style.width = "0px";
+    iframe.style.height = "0px";
+    iframe.style.border = "none";
+    iframe.src = pdfLink;
+
+    iframe.onload = function() {
+        setTimeout(() => {
+            iframe.contentWindow.print();
+            document.body.removeChild(iframe); 
+        }, 500);  
+    };
+
+    document.body.appendChild(iframe);
+}
+
 
   return (
     <div className="congratulations-container flex-col align-center">

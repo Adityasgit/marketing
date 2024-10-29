@@ -3,6 +3,7 @@ import { Row, Col, Container, Spinner } from "react-bootstrap";
 import CustomInput from "../../shared/FormInput";
 import CustomButton from "../../shared/customButton";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 const MembershipForm = () => {
   let formData = new FormData();
@@ -26,6 +27,7 @@ const MembershipForm = () => {
   });
   const [loading, setLoading] = useState(false);
   const [img, setImg] = useState("");
+  const router = useRouter()
 
   const handleCancel = () => {
     window.location.reload();
@@ -116,9 +118,8 @@ const MembershipForm = () => {
       formData.append("emailAddress", addData.email);
       formData.append("websiteUrl", addData.websiteURL);
       formData.append("address", addData.address);
-    }
 
-    try {
+      try {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/business-coach`,
         formData,
@@ -130,11 +131,23 @@ const MembershipForm = () => {
       );
 
       console.log("Data submitted successfully:", response.data);
+      setAddData({
+        firstName: "",
+        lastName: "",
+        phone: "",
+        email: "",
+        websiteURL: "",
+        address: "",
+        profileImage: null, 
+      })
+     
+      router.push("/register-coach/success")
     } catch (error) {
       console.error("Error submitting data:", error);
-    } finally {
-      setLoading(false);
+    } 
     }
+   
+      setLoading(false);
   };
 
   return (
