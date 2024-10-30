@@ -32,7 +32,28 @@ const MembershipForm = () => {
   const handleCancel = () => {
     window.location.reload();
   };
-
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (file.type !== "image/png") {
+        setError((prev) => ({
+          ...prev,
+          profileImage: "Only PNG images are allowed.",
+        }));
+        setImg(""); // Clear any previously selected image preview
+        setAddData((prev) => ({ ...prev, profileImage: null })); // Clear the file
+      } else {
+        setAddData((prev) => ({ ...prev, profileImage: file }));
+        setError((prev) => ({ ...prev, profileImage: "" })); // Clear error if valid
+  
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setImg(reader.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  };
   const validation = (data) => {
     let isValid = true;
     const newError = {
@@ -92,18 +113,7 @@ const MembershipForm = () => {
     return isValid;
   };
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setAddData((prev) => ({ ...prev, profileImage: file }));
 
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImg(reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
 
   const handleSubmit = async () => {
     setLoading(true);
@@ -168,7 +178,10 @@ const MembershipForm = () => {
             >
               {img ? <img src={img} alt="profile" /> : <>+</>}
             </div>
-            <p>Attach profile Image</p>
+            <div className="flex align-center gap-2">
+            <p>Attach profile Image</p><p style={{fontSize:"10px"}}>(only png)</p>
+            </div>
+           
             {error.profileImage && (
               <p className="error">{error.profileImage}</p>
             )}
