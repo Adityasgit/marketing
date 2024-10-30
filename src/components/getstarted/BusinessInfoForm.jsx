@@ -86,7 +86,7 @@ const BusinessInfoForm = ({ error }) => {
           className={"mb-0 mt-3"}
           value={companyName}
           onChange={(e) => setCompanyName(e.target.value)}
-        >Enter Company name</Input>
+        >Company name</Input>
       </div>
       <div className="w-full">
         <div>2. Job Title *</div>

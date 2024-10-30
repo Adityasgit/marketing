@@ -22,7 +22,7 @@ const Input = ({
             country={'us'}
             value={value}
             onChange={onChange}
-            placeholder="8888888888"
+            placeholder="888-888-8888"
             />
         </div>
     }
