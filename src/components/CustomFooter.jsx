@@ -38,8 +38,7 @@ const Footer = () => {
       </div>
       <div className="footer-copyright bg-light-grey-F1F flex justify-between align-center">
         <div className="montserrat-medium">
-          Copyright © 2024 Your business score. All right reserved. Terms and
-          Conditions / Privacy Policy.
+          Copyright © 2024 Your business score. All right reserved.
         </div>
         <div
           className="montserrat-medium pointer"
