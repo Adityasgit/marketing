@@ -94,7 +94,6 @@ const MembershipForm = () => {
       newError.email = "Please enter a valid email address.";
       isValid = false;
     }
-
     // Check if website URL is valid
     const urlRegex =
       /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\:[0-9]{1,5})?(\/.*)?$/i;
@@ -179,7 +178,7 @@ const MembershipForm = () => {
               {img ? <img src={img} alt="profile" /> : <>+</>}
             </div>
             <div className="flex align-center gap-2">
-            <p>Attach profile Image</p><p style={{fontSize:"10px"}}>(only png)</p>
+            <p>Attach profile Image</p><p style={{fontSize:"10px"}}>(upload only .png image)</p>
             </div>
            
             {error.profileImage && (
