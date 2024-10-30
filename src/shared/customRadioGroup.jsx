@@ -71,6 +71,7 @@ const Line = ({ width, height }) => {
         borderBottom: "0",
         borderLeft: "0",
         borderRight: "0",
+        
       }}
       className="radio-line"
     ></div>
@@ -84,6 +85,7 @@ const Circle = ({ width, toggle }) => {
         height: width,
         borderRadius: "50%",
         border: "1px solid white",
+        cursor:"pointer"
       }}
       className={toggle ? "bg-white" : "bg-transparent"}
     ></div>

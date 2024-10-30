@@ -101,7 +101,7 @@ const Index = () => {
       if (
         question[currentIndex].questionSequence === 1 &&
         getAssessment().answers[currentQuestionId] ===
-          question[currentIndex]?.questionOptions[0]?.uuid
+          question[currentIndex]?.questionOptions[1]?.uuid
       ) {
         nextIndex =
           currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex;
@@ -109,7 +109,7 @@ const Index = () => {
       if (
         question[currentIndex].questionSequence === 4 &&
         getAssessment().answers[currentQuestionId] ===
-          question[currentIndex]?.questionOptions[0]?.uuid
+          question[currentIndex]?.questionOptions[1]?.uuid
       ) {
         nextIndex =
           currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex;
@@ -117,7 +117,7 @@ const Index = () => {
       if (
         question[currentIndex].questionSequence === 13 &&
         getAssessment().answers[currentQuestionId] ===
-          question[currentIndex]?.questionOptions[0]?.uuid
+          question[currentIndex]?.questionOptions[1]?.uuid
       ) {
         nextIndex =
           currentIndex + 1 < question.length ? currentIndex + 2 : currentIndex;
@@ -147,7 +147,7 @@ const Index = () => {
     if (
       question[currentIndex].questionSequence === 4 &&
       getAssessment().answers[question[currentIndex - 3]?.uuid] ===
-        question[currentIndex - 3]?.questionOptions[0]?.uuid
+        question[currentIndex - 3]?.questionOptions[1]?.uuid
     ) {
       previousIndex = currentIndex - 3; // Skip back 3 questions
     }
@@ -155,7 +155,7 @@ const Index = () => {
     else if (
       question[currentIndex].questionSequence === 7 &&
       getAssessment().answers[question[currentIndex - 3]?.uuid] ===
-        question[currentIndex - 3]?.questionOptions[0]?.uuid
+        question[currentIndex - 3]?.questionOptions[1]?.uuid
     ) {
       previousIndex = currentIndex - 3; // Skip back 3 questions
     }
@@ -163,7 +163,7 @@ const Index = () => {
     else if (
       question[currentIndex].questionSequence === 15 &&
       getAssessment().answers[question[currentIndex - 2]?.uuid] ===
-        question[currentIndex - 2]?.questionOptions[0]?.uuid
+        question[currentIndex - 2]?.questionOptions[1]?.uuid
     ) {
       previousIndex = currentIndex - 2; // Skip back 2 questions
     }

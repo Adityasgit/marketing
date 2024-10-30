@@ -176,6 +176,7 @@ const MembershipForm = () => {
           <input
             type="file"
             className="file-input"
+            accept="image/png"
             ref={imgref}
             onChange={handleImageChange}
           />

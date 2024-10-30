@@ -30,12 +30,14 @@ const Index = ({ coach }) => {
     const link = await fetchReport(coach);
     try {
       if (mode) {
-        printPDF(link);
+        // printPDF(link);
       } else {
         downloadPDF(link);
       }
     } catch (error) {
-      window.open(link, "_blank");
+    }
+    finally{
+      window.open(link,"_blank")
     }
     setLoading(false);
   };
@@ -45,6 +47,10 @@ const Index = ({ coach }) => {
       setRouter("getstarted");
     }
   }, []);
+ 
+  useEffect(()=>{
+    removeAssessment()
+  },[])
 
   function downloadPDF(pdfLink) {
     const link = document.createElement("a");
@@ -106,13 +112,16 @@ const Index = ({ coach }) => {
                 }`}
                 disabled={loading}
               >
-                {loading && <Spinner />} {!mode ? "DOWNLOAD" : "PRINT"} THE
+                {loading && <Spinner size="sm" />} {!mode ? "DOWNLOAD" : "PRINT"} THE
                 REPORT{loading && "..."}
               </CustomButton>
             </div>
             <div
               className="pointer cursor-pointer flex gap-2 align-center justify-center"
-              onClick={() => push("/")}
+              onClick={() => {
+                push("/");
+                setRouter("getstarted");
+              }}
             >
               <svg
                 width="22"

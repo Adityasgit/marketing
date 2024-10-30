@@ -28,7 +28,7 @@ const Index = () => {
           <h3 className="lora-medium yellow-C09">Congratulation!</h3>
           <p className="generalSans-regular">
             You&#39;ve finished the Your Business Score Assessment powered by
-            SCORE. Click below to save your assessment and get your results.
+            SCORE.<br/> Click below to save your assessment and get your results.
           </p>
           <div className="button-container flex-col w-full">
             <div className="button-wrapper">
