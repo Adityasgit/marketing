@@ -40,8 +40,7 @@ const GetStarted = () => {
     if (
       getUser?.lastName?.length > 2 &&
       getUser?.firstName?.length > 2 &&
-      validateEmail(getUser?.emailAddress) &&
-      validatePhoneNumber(getUser.mobileNumber)
+      validateEmail(getUser?.emailAddress) 
     ) {
       setShowBusiness(false);
     } else {
@@ -51,10 +50,10 @@ const GetStarted = () => {
           emailAddress: "Email should be valid!",
         }));
       }
-      if (!validatePhoneNumber(getUser.mobileNumber)) {
+      if (!getUser.mobileNumber) {
         setError((p) => ({
           ...p,
-          mobileNumber: "Mobile Number should be 10-digit!",
+          mobileNumber: "Mobile Number should be valid!",
         }));
       }
 

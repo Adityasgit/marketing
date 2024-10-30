@@ -36,7 +36,27 @@
         }
     }
 }
-
+li.country{
+    display: flex;
+    align-items: center;
+    *{
+        color: $black;
+    }
+}
+.react-tel-input{
+    height: 44px !important;
+    border:none;
+    .form-control{
+        height: 44px !important;
+        border:none;
+        box-shadow:none;
+        border-radius: 8px !important;
+    }
+   .selected-flag{
+        border-top-left-radius: 8px !important;
+        border-bottom-left-radius: 8px !important;
+    }
+}
 .getstarted-container{
     min-height: 100dvh;
     color: $grey-F1F;
@@ -62,7 +82,7 @@
                     font-family: "Montserrat-Regular" ;
                     font-size: 1rem ;
                 }
-                >div div{
+                >div input{
                     font-family: "Montserrat-Medium";
                     width: 100%;
                 }

@@ -19,7 +19,13 @@ body {
     // padding-top: 28px;
   }
 }
-
+input{
+  box-shadow: none !important;
+  border :none !important;
+}
+ .arrow{
+  width: 0 !important;
+}
 // Global Classes
 
 .container-fluid {

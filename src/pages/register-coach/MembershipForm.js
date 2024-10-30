@@ -43,17 +43,31 @@ const MembershipForm = () => {
         setImg(""); // Clear any previously selected image preview
         setAddData((prev) => ({ ...prev, profileImage: null })); // Clear the file
       } else {
-        setAddData((prev) => ({ ...prev, profileImage: file }));
-        setError((prev) => ({ ...prev, profileImage: "" })); // Clear error if valid
+        const img = new Image();
+        img.src = URL.createObjectURL(file);
+        img.onload = () => {
+          if (img.width < 210 || img.height < 240) {
+            setError((prev) => ({
+              ...prev,
+              profileImage: "Image must be at least 210x240 pixels.",
+            }));
+            setImg(""); // Clear preview if invalid
+            setAddData((prev) => ({ ...prev, profileImage: null })); // Clear file data
+          } else {
+            setAddData((prev) => ({ ...prev, profileImage: file }));
+            setError((prev) => ({ ...prev, profileImage: "" })); // Clear error if valid
   
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          setImg(reader.result);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              setImg(reader.result); // Set preview if valid
+            };
+            reader.readAsDataURL(file);
+          }
         };
-        reader.readAsDataURL(file);
       }
     }
   };
+  
   const validation = (data) => {
     let isValid = true;
     const newError = {
@@ -177,8 +191,8 @@ const MembershipForm = () => {
             >
               {img ? <img src={img} alt="profile" /> : <>+</>}
             </div>
-            <div className="flex align-center gap-2">
-            <p>Attach profile Image</p><p style={{fontSize:"10px"}}>(upload only .png image)</p>
+            <div className="flex flex-col align-center gap-2">
+            <p>Attach profile Image</p><p style={{fontSize:"10px"}}>(upload only .png image of dimensions atleast 210x240)</p>
             </div>
            
             {error.profileImage && (

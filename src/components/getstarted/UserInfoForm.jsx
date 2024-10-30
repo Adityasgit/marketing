@@ -1,7 +1,10 @@
 import React, { useContext, useEffect, useState } from "react";
 import Input from "../../shared/inputField";
+import FormInput from "../../shared/FormInput";
+
 import { UserContext } from "@/utils/UserContext";
 import { useCookies } from "react-cookie";
+
 const UserInfoForm = ({ error }) => {
   const { setUserInfo, getUser } = useContext(UserContext);
   const [cookies] = useCookies(["user"]);
@@ -33,8 +36,9 @@ const UserInfoForm = ({ error }) => {
             <span>First Name</span>
             <Input
               value={firstName}
+              place
               onChange={(e) => setFirstName(e.target.value)}
-            />
+            >Jhon</Input>
             <div style={{ color: "red", fontSize: "0.75rem" }}>
               {error.name ? error.name : ""}
             </div>
@@ -44,7 +48,7 @@ const UserInfoForm = ({ error }) => {
             <Input
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
-            />
+            >Doe</Input>
           </div>
         </div>
       </div>
@@ -57,7 +61,7 @@ const UserInfoForm = ({ error }) => {
               type="email"
               value={emailAddress}
               onChange={(e) => setEmailAddress(e.target.value)}
-            />
+            >jhondoe@mail.com</Input>
             <div style={{ color: "red", fontSize: "0.75rem" }}>
               {error.emailAddress ? error.emailAddress : ""}
             </div>
@@ -68,11 +72,11 @@ const UserInfoForm = ({ error }) => {
         <h5>3. What&#39;s the best phone number to reach you at? *</h5>
         <div>
           <span>Phone Number</span>
-
-          <Input
+          <FormInput
             value={mobileNumber}
-            type="number"
-            onChange={(e) => setmobileNumber(e.target.value)}
+            type="phone-advanced"
+            placeholder={""}
+            onChange={(e) => setmobileNumber(e)}
           />
           <div style={{ color: "red", fontSize: "0.75rem" }}>
             {error.mobileNumber ? error.mobileNumber : ""}

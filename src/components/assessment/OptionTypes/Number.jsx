@@ -3,7 +3,8 @@ import { useCookies } from "react-cookie";
 import { QuestionContext } from "@/utils/QustionContext";
 import { UserContext } from "@/utils/UserContext";
 import { CURRENCY, PERCENTAGE } from "../Main";
-
+import Form from 'react-bootstrap/Form';
+import InputGroup from 'react-bootstrap/InputGroup';
 const Numberd = ({ questionId, options, type }) => {
   const [cookies] = useCookies(["assessment"]);
   const [error, setError] = useState(false);
@@ -44,13 +45,7 @@ const Numberd = ({ questionId, options, type }) => {
 
   // Handle change logic to strip symbol
   const handleChange = (e) => {
-    let rawValue = e.target.value;
-
-    // Strip off '%' when type is percentage or '$' when type is currency
-    rawValue = rawValue.replace(/[%$]/g, ""); // Remove % or $
-
-    // Allow only numbers and dots
-    rawValue = rawValue.replace(/[^0-9.]/g, "");
+const rawValue = e.target.value;
     saveCurrentAnswer(
       {
         questionUuid: questionId,
@@ -59,32 +54,29 @@ const Numberd = ({ questionId, options, type }) => {
       },
       rawValue
     );
-    // Set only numeric value in state
     setNumericValue(rawValue);
   };
 
-  // Format the value based on type for display purposes
-  const getFormattedValue = () => {
-    if (numericValue === "") return "";
-    if (type === CURRENCY) return `$${numericValue}`;
-    if (type === PERCENTAGE) return `${numericValue}%`;
-    return numericValue;
-  };
 
+    
   return (
     <div className="number-input-container flex-col">
-      <input
-        value={getFormattedValue()} // Show formatted value
-        className="number-input"
-        placeholder={
-          type === CURRENCY
+         <InputGroup className="mb-3">
+     {type === CURRENCY &&  <InputGroup.Text id="basic-addon1">$</InputGroup.Text>}
+        <Form.Control
+          placeholder={ type === CURRENCY
             ? "Enter Amount"
             : type === PERCENTAGE
             ? "Enter Percentage"
-            : "Enter a Number"
-        }
-        onChange={handleChange} // Call the function that strips '%' or '$' symbol
-      />
+            : "Enter a Number"}
+            type="number"
+            value={numericValue}
+            onChange={handleChange}
+            className="number-input"
+
+        />
+     {type === PERCENTAGE &&  <InputGroup.Text id="basic-addon1">%</InputGroup.Text>}
+      </InputGroup>
       {error && <div className="error-message">{error}</div>}
     </div>
   );
