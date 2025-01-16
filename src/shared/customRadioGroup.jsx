@@ -29,7 +29,12 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
                 })
               }
               setSelected(i.uuid)
-              // onSelect()
+
+              onSelect({
+                answer: i.uuid,
+                targetQuestionUuid: questionId,
+                value: null
+              })
             }}
           >
             <Circle width={"15px"} toggle={selected === i.uuid} />

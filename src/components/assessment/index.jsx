@@ -57,6 +57,50 @@ const Index = () => {
     }
   }, [getAssessment, getTotalQuestions])
 
+  const handleInstantNextQuestion = async ({ targetQuestionUuid, answer, value }) => {
+    const targetIndex = question.findIndex((q) => q.uuid === targetQuestionUuid);
+    if (targetIndex === -1) {
+      console.error("Invalid target question UUID");
+      return;
+    }
+
+    // Save the answer with or without a value
+    if (answer) {
+      if (value !== undefined && value !== null) {
+        await saveAnswerOnNext(
+          {
+            questionUuid: targetQuestionUuid,
+            optionUuid: answer,
+            userUuid: getUser.uuid,
+          },
+          value
+        );
+      } else {
+        await saveAnswerOnNext({
+          questionUuid: targetQuestionUuid,
+          optionUuid: answer,
+          userUuid: getUser.uuid,
+        });
+      }
+    }
+
+    // Determine the next question in sequence
+    const nextIndex = targetIndex + 1 < question.length ? targetIndex + 1 : targetIndex;
+    const nextQuestion = question[nextIndex];
+    const nextQuestionUuid = nextQuestion.uuid;
+
+    // Update assessment and move to the next question
+    setAssessment({
+      ...getAssessment(),
+      onGoing: true,
+      progress: nextQuestionUuid,
+    });
+
+    setCurrentQuestionId(nextQuestionUuid);
+  };
+
+
+
   const handleNextQuestion = async () => {
     if (getAssessment().answers[currentQuestionId]) {
       const currentIndex = question.findIndex(
@@ -134,6 +178,10 @@ const Index = () => {
     }
   }
 
+
+
+
+
   const handlePreviousQuestion = () => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
 
@@ -209,7 +257,7 @@ const Index = () => {
                 question.findIndex((q) => q.uuid === currentQuestionId) + 1
               }
               totalQuestions={getTotalQuestions}
-              onNext={handleNextQuestion}
+              onNext={(data)=>handleInstantNextQuestion(data)}
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />

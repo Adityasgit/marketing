@@ -23,16 +23,20 @@ const Binary = ({ options, questionId, onSelect }) => {
             className={`binary-option-button ${
               i.uuid === selected ? "selected" : ""
             }`}
-            onClick={() => {
+            onClick={async() => {
               if (getUser.uuid) {
-                saveCurrentAnswer({
+               await saveCurrentAnswer({
                   optionUuid: i.uuid,
                   questionUuid: questionId,
                   userUuid: getUser.uuid
                 })
               }
               setSelected(i.uuid)
-              // onSelect()
+              onSelect({
+                answer: i.uuid,
+                targetQuestionUuid: questionId,
+                value: null
+              })
             }}
           >
             {options?.[idx].label}

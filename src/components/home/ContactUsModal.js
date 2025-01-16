@@ -149,10 +149,10 @@ const ContactUsModal = () => {
 ) : (
   <div className="thank-you-message d-flex flex-column align-items-center gap-2">
     <h3>Thank You!</h3>
-    <p>
-      Your query has been successfully submitted. Our team will get back to you as soon as possible.
+    <p className="text-center">
+      Your query has been successfully submitted. <br/> Our team will get back to you as soon as possible.
     </p>
-    <p>If you have further questions, feel free to contact us again.</p>
+    <p className="text-center">If you have further questions, feel free to contact us again.</p>
     <button
       className="white border-light-blue-CCE bg-blue-001 btn-primary"
       onClick={() => {
