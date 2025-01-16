@@ -117,8 +117,8 @@ const ScoreConcept = () => {
                       hoveredStick === 1 ? "enter-ani" : "exit-ani"
                     }`}
                   >
-                    Guide your strategy with a clear mission, unique value
-                    proposition, SWOT analysis
+                   All elements of your business that impact the long term functioning of your business
+
                   </div>
                 </div>
               </div>
@@ -136,8 +136,8 @@ const ScoreConcept = () => {
                       hoveredStick === 2 ? "enter-ani" : "exit-ani"
                     }`}
                   >
-                    Guide your strategy with a clear mission, unique value
-                    proposition, SWOT analysis
+                    The people of your business, your teams their attitude and the way we function
+
                   </div>
                 </div>
               </div>
@@ -155,8 +155,8 @@ const ScoreConcept = () => {
                       hoveredStick === 3 ? "enter-ani" : "exit-ani"
                     }`}
                   >
-                    Guide your strategy with a clear mission, unique value
-                    proposition, SWOT analysis
+                    Systems, processes and operations that ensure your business functions like a well-oiled machine
+
                   </div>
                 </div>
               </div>
@@ -174,8 +174,8 @@ const ScoreConcept = () => {
                       hoveredStick === 4 ? "enter-ani" : "exit-ani"
                     }`}
                   >
-                    Guide your strategy with a clear mission, unique value
-                    proposition, SWOT analysis
+                  Marketing and Sales. Essentially the growth engine of your business
+
                   </div>
                 </div>
               </div>
@@ -193,8 +193,7 @@ const ScoreConcept = () => {
                       hoveredStick === 5 ? "enter-ani" : "exit-ani"
                     }`}
                   >
-                    Guide your strategy with a clear mission, unique value
-                    proposition, SWOT analysis
+                    Your structures to convert spoken word in to reality is measured in your capacity to execute
                   </div>
                 </div>
               </div>
