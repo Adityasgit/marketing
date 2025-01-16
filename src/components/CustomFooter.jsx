@@ -47,11 +47,11 @@ const Footer = () => {
       </div>
       <div className="footer-copyright bg-light-grey-F1F flex justify-between align-center">
         <div className="montserrat-medium">
-          Copyright © 2024 Your business score. All right reserved.
+        Copyright ©{new Date().getFullYear()} Your Business Score. All rights reserved.
         </div>
         <div
           className="montserrat-medium pointer"
-          onClick={() => push("https://techsphere.co.in/")}
+          onClick={() => window.open("https://techsphere.co.in/","_blank")}
         >
           Crafted by @techsphere
         </div>
