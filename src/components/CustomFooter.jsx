@@ -13,8 +13,8 @@ const Footer = () => {
   return (
     <div className="footer">
       {openModal && (
-        <BasicModal hideCloseButton open={openModal} handleClose={() => setOpenModal(false)}>
-          <ContactUsModal />
+        <BasicModal  open={openModal} handleClose={() => setOpenModal(false)}>
+          <ContactUsModal close={() => setOpenModal(false)} />
         </BasicModal>
       )}
       <div className="footer-main flex justify-between align-center">

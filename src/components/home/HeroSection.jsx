@@ -14,11 +14,10 @@ const HeorSection = () => {
     <section className="hero-section-container container">
       {openModal && (
         <BasicModal
-          hideCloseButton
           open={openModal}
           handleClose={() => setOpenModal(false)}
         >
-          <ContactUsModal />
+          <ContactUsModal close={() => setOpenModal(false)} />
         </BasicModal>
       )}
 

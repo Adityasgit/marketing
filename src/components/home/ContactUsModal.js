@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { Input } from "../../shared/inputField"; // Assuming a custom Input component
 
-const ContactUsModal = () => {
+const ContactUsModal = ({close}) => {
   const [data, setData] = useState({
     name: "",
     phone: "",
@@ -156,11 +156,11 @@ const ContactUsModal = () => {
     <button
       className="white border-light-blue-CCE bg-blue-001 btn-primary"
       onClick={() => {
-        setSent(false); // Reset to allow another submission
+        close()
       }}
       style={{padding:"0 1rem"}}
     >
-      Submit Another Query
+      Ok
     </button>
   </div>
 )}
