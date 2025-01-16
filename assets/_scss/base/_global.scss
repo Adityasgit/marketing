@@ -19,11 +19,26 @@ body {
     // padding-top: 28px;
   }
 }
-input{
+input {
   box-shadow: none !important;
-  border :none !important;
+  border: none !important;
 }
- .arrow{
+.btn-primary{
+  background-color:red;
+  height:40px;
+  border-radius:8px;
+}
+.error-message{
+  color:red;
+  font-size:14px;
+}
+textarea:hover,
+textarea:focus {
+  box-shadow: none;
+  border: none;
+  outline: none !important;
+}
+.arrow {
   width: 0 !important;
 }
 // Global Classes
@@ -180,7 +195,7 @@ $dimensions: (
   65: 65%,
   90: 90%,
   10: 10%,
-  full: 100%,
+  full: 100%
 );
 @each $key, $value in $dimensions {
   .w-#{$key} {

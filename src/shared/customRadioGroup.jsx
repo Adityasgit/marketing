@@ -1,18 +1,18 @@
-import { QuestionContext } from "@/utils/QustionContext";
-import { UserContext } from "@/utils/UserContext";
-import React, { useContext, useEffect, useState } from "react";
-import { useCookies } from "react-cookie";
+import { QuestionContext } from "@/utils/QustionContext"
+import { UserContext } from "@/utils/UserContext"
+import React, { useContext, useEffect, useState } from "react"
+import { useCookies } from "react-cookie"
 
-const RadioGroup = ({ range, questionId }) => {
-  const { saveCurrentAnswer } = useContext(QuestionContext);
-  const { getUser } = useContext(UserContext);
-  const [cookies] = useCookies("assessment");
+const RadioGroup = ({ range, questionId, onSelect }) => {
+  const { saveCurrentAnswer } = useContext(QuestionContext)
+  const { getUser } = useContext(UserContext)
+  const [cookies] = useCookies("assessment")
   const [selected, setSelected] = useState(
     cookies["assessment"].answers[questionId]
-  );
+  )
   useEffect(() => {
-    setSelected(cookies["assessment"].answers[questionId]);
-  }, [questionId]);
+    setSelected(cookies["assessment"].answers[questionId])
+  }, [questionId])
   return (
     <div className="flex justify-center align-center">
       {range.map((i, idx) =>
@@ -25,10 +25,11 @@ const RadioGroup = ({ range, questionId }) => {
                 saveCurrentAnswer({
                   optionUuid: i.uuid,
                   questionUuid: questionId,
-                  userUuid: getUser.uuid,
-                });
+                  userUuid: getUser.uuid
+                })
               }
-              setSelected(i.uuid);
+              setSelected(i.uuid)
+              onSelect()
             }}
           >
             <Circle width={"15px"} toggle={selected === i.uuid} />
@@ -44,10 +45,11 @@ const RadioGroup = ({ range, questionId }) => {
             saveCurrentAnswer({
               optionUuid: range[range.length - 1].uuid,
               questionUuid: questionId,
-              userUuid: getUser.uuid,
-            });
+              userUuid: getUser.uuid
+            })
           }
-          setSelected(range[range.length - 1].uuid);
+          setSelected(range[range.length - 1].uuid)
+          onSelect()
         }}
       >
         {" "}
@@ -57,10 +59,10 @@ const RadioGroup = ({ range, questionId }) => {
         />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default RadioGroup;
+export default RadioGroup
 const Line = ({ width, height }) => {
   return (
     <div
@@ -70,13 +72,12 @@ const Line = ({ width, height }) => {
         border: "1px solid white",
         borderBottom: "0",
         borderLeft: "0",
-        borderRight: "0",
-        
+        borderRight: "0"
       }}
       className="radio-line"
     ></div>
-  );
-};
+  )
+}
 const Circle = ({ width, toggle }) => {
   return (
     <div
@@ -85,9 +86,9 @@ const Circle = ({ width, toggle }) => {
         height: width,
         borderRadius: "50%",
         border: "1px solid white",
-        cursor:"pointer"
+        cursor: "pointer"
       }}
       className={toggle ? "bg-white" : "bg-transparent"}
     ></div>
-  );
-};
+  )
+}

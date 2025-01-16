@@ -1,0 +1,76 @@
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+.modal-container {
+  button {
+    border-radius: 20px;
+  }
+}
+.modal-main {
+  position: relative;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 25%;
+  width: fit-content;
+  max-width: 90%;
+  max-height: 90%;
+  background-color: white;
+  border: 1px solid $black-000-25;
+  border-radius: 8px;
+  outline: none;
+  overflow: auto;
+  padding: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: $grey-808 transparent; /* Use color code if CSS variable fails */
+  .input {
+    min-width: 300px;
+    @media screen and (max-width: 768px) {
+      min-width: unset;
+      width: 100%;
+    }
+  }
+  @media screen and (max-width: 768px) {
+    position: absolute;
+    bottom: 0px;
+    padding: 16px;
+    width: 100vw;
+    height: fit-content;
+    max-height: 90%;
+    top: unset;
+    max-width: unset;
+    left: unset;
+    right: unset;
+    transform: translate(0);
+    animation: enter 0.3s ease-out both;
+  }
+}
+@keyframes enter {
+  0% {
+    opacity: 1;
+    transform: translateY(50%);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-main::-webkit-scrollbar {
+  width: 2px;
+}
+
+.modal-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-main::-webkit-scrollbar-thumb {
+  background-color: #4c4c4c;
+  border-radius: 0.25rem;
+}
+
+.modal-main::-webkit-scrollbar-track {
+  display: none;
+}

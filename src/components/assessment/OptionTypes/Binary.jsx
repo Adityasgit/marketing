@@ -1,19 +1,19 @@
-import CustomButton from "@/shared/customButton";
-import { QuestionContext } from "@/utils/QustionContext";
-import { UserContext } from "@/utils/UserContext";
-import React, { useContext, useEffect, useState } from "react";
-import { useCookies } from "react-cookie";
+import CustomButton from "@/shared/customButton"
+import { QuestionContext } from "@/utils/QustionContext"
+import { UserContext } from "@/utils/UserContext"
+import React, { useContext, useEffect, useState } from "react"
+import { useCookies } from "react-cookie"
 
-const Binary = ({ options, questionId }) => {
-  const { saveCurrentAnswer } = useContext(QuestionContext);
-  const { getUser } = useContext(UserContext);
-  const [cookies] = useCookies("assessment");
+const Binary = ({ options, questionId, onSelect }) => {
+  const { saveCurrentAnswer } = useContext(QuestionContext)
+  const { getUser } = useContext(UserContext)
+  const [cookies] = useCookies("assessment")
   const [selected, setSelected] = useState(
     cookies["assessment"]?.answers[questionId] || null
-  );
+  )
   useEffect(() => {
-    setSelected(cookies["assessment"]?.answers[questionId] || null);
-  }, [questionId]);
+    setSelected(cookies["assessment"]?.answers[questionId] || null)
+  }, [questionId])
   return (
     <div className="binary-options-container flex-col">
       {options &&
@@ -28,17 +28,18 @@ const Binary = ({ options, questionId }) => {
                 saveCurrentAnswer({
                   optionUuid: i.uuid,
                   questionUuid: questionId,
-                  userUuid: getUser.uuid,
-                });
+                  userUuid: getUser.uuid
+                })
               }
-              setSelected(i.uuid);
+              setSelected(i.uuid)
+              onSelect()
             }}
           >
             {options?.[idx].label}
           </CustomButton>
         ))}
     </div>
-  );
-};
+  )
+}
 
-export default Binary;
+export default Binary

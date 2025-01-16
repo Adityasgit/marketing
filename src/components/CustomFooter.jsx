@@ -1,14 +1,22 @@
-import Image from "next/image";
-import React, { useContext } from "react";
-import logo from "../../assets/svg/logo.svg";
-import CustomButton from "@/shared/customButton";
-import { useRouter } from "next/router";
-import { RouterContext } from "@/utils/RouterContext";
+import Image from "next/image"
+import React, { useContext,useState } from "react"
+import logo from "../../assets/svg/logo.svg"
+import CustomButton from "@/shared/customButton"
+import { useRouter } from "next/router"
+import { RouterContext } from "@/utils/RouterContext"
+import BasicModal from "@/shared/BasciModal"
+import ContactUsModal from "./home/ContactUsModal"
 const Footer = () => {
-  const { push } = useRouter();
-  const { setRouter } = useContext(RouterContext);
+  const { push } = useRouter()
+  const { setRouter } = useContext(RouterContext)
+  const [openModal, setOpenModal] = useState(false)
   return (
     <div className="footer">
+      {openModal && (
+        <BasicModal hideCloseButton open={openModal} handleClose={() => setOpenModal(false)}>
+          <ContactUsModal />
+        </BasicModal>
+      )}
       <div className="footer-main flex justify-between align-center">
         <div>
           <Image
@@ -23,11 +31,12 @@ const Footer = () => {
             className={
               "blue-001 border-light-blue-CCE bg-light-blue-CCE rounded-sm montserrat-medium change"
             }
+            onClick={() => setOpenModal(true)}
           >
             CONTACT US
           </CustomButton>
           <CustomButton
-            onClick={() => setRouter("getstarted")}
+            onClick={() => push("/assessment")}
             className={
               "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
             }
@@ -48,7 +57,7 @@ const Footer = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

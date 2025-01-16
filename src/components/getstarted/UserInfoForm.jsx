@@ -1,21 +1,21 @@
-import React, { useContext, useEffect, useState } from "react";
-import Input from "../../shared/inputField";
-import FormInput from "../../shared/FormInput";
+import React, { useContext, useEffect, useState } from "react"
+import Input from "../../shared/inputField"
+import FormInput from "../../shared/FormInput"
 
-import { UserContext } from "@/utils/UserContext";
-import { useCookies } from "react-cookie";
+import { UserContext } from "@/utils/UserContext"
+import { useCookies } from "react-cookie"
 
 const UserInfoForm = ({ error }) => {
-  const { setUserInfo, getUser } = useContext(UserContext);
-  const [cookies] = useCookies(["user"]);
-  const [firstName, setFirstName] = useState(cookies["user"]?.firstName || "");
-  const [lastName, setLastName] = useState(cookies["user"]?.lastName || "");
+  const { setUserInfo, getUser } = useContext(UserContext)
+  const [cookies] = useCookies(["user"])
+  const [firstName, setFirstName] = useState(cookies["user"]?.firstName || "")
+  const [lastName, setLastName] = useState(cookies["user"]?.lastName || "")
   const [mobileNumber, setmobileNumber] = useState(
-    cookies["user"]?.mobileNumber || ""
-  );
+    cookies["user"]?.mobileNumber || "91"
+  )
   const [emailAddress, setEmailAddress] = useState(
     cookies["user"]?.emailAddress || ""
-  );
+  )
 
   useEffect(() => {
     setUserInfo({
@@ -23,9 +23,9 @@ const UserInfoForm = ({ error }) => {
       firstName,
       lastName,
       mobileNumber,
-      emailAddress,
-    });
-  }, [firstName, lastName, mobileNumber, emailAddress]);
+      emailAddress
+    })
+  }, [firstName, lastName, mobileNumber, emailAddress])
 
   return (
     <div className="main-form flex-col">
@@ -38,7 +38,9 @@ const UserInfoForm = ({ error }) => {
               value={firstName}
               place
               onChange={(e) => setFirstName(e.target.value)}
-            >Jhon</Input>
+            >
+              Jhon
+            </Input>
             <div style={{ color: "red", fontSize: "0.75rem" }}>
               {error.name ? error.name : ""}
             </div>
@@ -48,7 +50,9 @@ const UserInfoForm = ({ error }) => {
             <Input
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
-            >Doe</Input>
+            >
+              Doe
+            </Input>
           </div>
         </div>
       </div>
@@ -61,7 +65,9 @@ const UserInfoForm = ({ error }) => {
               type="email"
               value={emailAddress}
               onChange={(e) => setEmailAddress(e.target.value)}
-            >jhondoe@mail.com</Input>
+            >
+              jhondoe@mail.com
+            </Input>
             <div style={{ color: "red", fontSize: "0.75rem" }}>
               {error.emailAddress ? error.emailAddress : ""}
             </div>
@@ -84,7 +90,7 @@ const UserInfoForm = ({ error }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default UserInfoForm;
+export default UserInfoForm

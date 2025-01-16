@@ -1,11 +1,11 @@
-import React from "react";
-import vid from "../../../assets/videos/video.mp4";
-import img1 from "../../../assets/svg/bScore.svg";
-import Image from "next/image";
-import harshit from "../../../assets/images/harshit.png";
-import prateek from "../../../assets/images/prateek.png";
-import zomato from "../../../assets/svg/zomato.svg";
-import Reveal from "@/shared/Reveal";
+import React from "react"
+import vid from "../../../assets/videos/video.mp4"
+import img1 from "../../../assets/svg/bScore.svg"
+import Image from "next/image"
+import harshit from "../../../assets/images/harshit.png"
+import prateek from "../../../assets/images/prateek.png"
+import zomato from "../../../assets/images/5-star.png"
+import Reveal from "@/shared/Reveal"
 const Testimonials = () => {
   return (
     <div className="testimonials-container container">
@@ -25,7 +25,7 @@ const Testimonials = () => {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                borderRadius: "8px",
+                borderRadius: "8px"
               }}
               autoPlay
               loop
@@ -123,7 +123,7 @@ const Testimonials = () => {
         </div>
       </Reveal>
     </div>
-  );
-};
+  )
+}
 
-export default Testimonials;
+export default Testimonials

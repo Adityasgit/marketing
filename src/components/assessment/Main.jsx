@@ -1,14 +1,14 @@
-import Range from "./OptionTypes/Range";
-import Number from "./OptionTypes/Number";
-import Binary from "./OptionTypes/Binary";
-export const BINARY = "BINARY";
-export const NUMBER = "NUMBER";
-export const RANGE = "RANGE";
-export const PERCENTAGE = "PERCENTAGE";
-export const CURRENCY = "CURRENCY";
+import Range from "./OptionTypes/Range"
+import Number from "./OptionTypes/Number"
+import Binary from "./OptionTypes/Binary"
+export const BINARY = "BINARY"
+export const NUMBER = "NUMBER"
+export const RANGE = "RANGE"
+export const PERCENTAGE = "PERCENTAGE"
+export const CURRENCY = "CURRENCY"
 
-const Main = ({ question, totalQuestions, index }) => {
-  console.log(question);
+const Main = ({ question, totalQuestions, index, onNext }) => {
+  console.log(question)
   return (
     <div className="assessment-main-container flex-col justify-center align-center w-40">
       <h5 className="italic">
@@ -18,6 +18,7 @@ const Main = ({ question, totalQuestions, index }) => {
       {question.type === BINARY && (
         <div>
           <Binary
+            onSelect={onNext}
             questionId={question.uuid}
             options={question.questionOptions}
           />
@@ -26,6 +27,7 @@ const Main = ({ question, totalQuestions, index }) => {
       {question.type === NUMBER && (
         <div>
           <Number
+            onSelect={onNext}
             options={question.questionOptions}
             questionId={question.uuid}
           />
@@ -34,6 +36,7 @@ const Main = ({ question, totalQuestions, index }) => {
       {question.type === RANGE && (
         <div className="range-container">
           <Range
+            onSelect={onNext}
             questionId={question.uuid}
             options={question.questionOptions}
           />
@@ -42,6 +45,7 @@ const Main = ({ question, totalQuestions, index }) => {
       {question.type === PERCENTAGE && (
         <div className="range-container">
           <Number
+            onSelect={onNext}
             type={PERCENTAGE}
             questionId={question.uuid}
             options={question.questionOptions}
@@ -51,6 +55,7 @@ const Main = ({ question, totalQuestions, index }) => {
       {question.type === CURRENCY && (
         <div className="range-container">
           <Number
+            onSelect={onNext}
             type={CURRENCY}
             questionId={question.uuid}
             options={question.questionOptions}
@@ -58,7 +63,7 @@ const Main = ({ question, totalQuestions, index }) => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default Main;
+export default Main
