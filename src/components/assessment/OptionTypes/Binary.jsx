@@ -32,7 +32,7 @@ const Binary = ({ options, questionId, onSelect }) => {
                 })
               }
               setSelected(i.uuid)
-              onSelect()
+              // onSelect()
             }}
           >
             {options?.[idx].label}
