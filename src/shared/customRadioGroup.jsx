@@ -42,7 +42,7 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
         onClick={async() => {
 
           setSelected(range[range.length - 1].uuid)
-         await onSelect(
+         await saveCurrentAnswer(
             {
               optionUuid: range[range.length - 1].uuid,
                 questionUuid: questionId,
