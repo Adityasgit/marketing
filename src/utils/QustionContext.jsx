@@ -28,6 +28,7 @@ const QuestionContextProvider = ({ children }) => {
   };
 
   const setAssessment = (newAssessment) => {
+
     setAssessmentState((prev) => {
       const updatedAssessment = { ...prev, ...newAssessment };
       handleSetCookie(updatedAssessment);
@@ -53,7 +54,7 @@ const QuestionContextProvider = ({ children }) => {
     return data.customReportPdfPath;
   };
   const saveCurrentAnswer = async (
-    { questionUuid, optionUuid, userUuid },
+    { questionUuid, optionUuid },
     value = false
   ) => {
     const answers = assessment.answers || {};

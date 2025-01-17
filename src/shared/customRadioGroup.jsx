@@ -21,13 +21,7 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
             key={idx}
             className="flex align-center"
             onClick={() => {
-              if (getUser.uuid) {
-                saveCurrentAnswer({
-                  optionUuid: i.uuid,
-                  questionUuid: questionId,
-                  userUuid: getUser.uuid
-                })
-              }
+
               setSelected(i.uuid)
 
               onSelect({
@@ -46,15 +40,15 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
       )}
       <div
         onClick={() => {
-          if (getUser.uuid) {
-            saveCurrentAnswer({
-              optionUuid: range[range.length - 1].uuid,
-              questionUuid: questionId,
-              userUuid: getUser.uuid
-            })
-          }
+
           setSelected(range[range.length - 1].uuid)
-          onSelect()
+          onSelect(
+            {
+              answer: range[range.length - 1].uuid,
+                targetQuestionUuid: questionId,
+                value: null
+            }
+          )
         }}
       >
         {" "}

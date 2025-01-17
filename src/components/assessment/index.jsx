@@ -22,7 +22,8 @@ const Index = () => {
     getTotalQuestions,
     getQuestions: question,
     fetchQuestions,
-    saveAnswerOnNext
+    saveAnswerOnNext,
+    saveCurrentAnswer
   } = useContext(QuestionContext)
   const { getUser } = useContext(UserContext)
   const [currentQuestionId, setCurrentQuestionId] = useState(null)
@@ -67,6 +68,7 @@ const Index = () => {
     // Save the answer with or without a value
     if (answer) {
       if (value !== undefined && value !== null) {
+
         await saveAnswerOnNext(
           {
             questionUuid: targetQuestionUuid,
@@ -76,6 +78,11 @@ const Index = () => {
           value
         );
       } else {
+         saveCurrentAnswer({
+          optionUuid: answer,
+          questionUuid: targetQuestionUuid,
+        },false)
+
         await saveAnswerOnNext({
           questionUuid: targetQuestionUuid,
           optionUuid: answer,
@@ -83,20 +90,50 @@ const Index = () => {
         });
       }
     }
+    const currentIndex = question.findIndex(
+      (q) => q.uuid === currentQuestionId
+    )
 
-    // Determine the next question in sequence
-    const nextIndex = targetIndex + 1 < question.length ? targetIndex + 1 : targetIndex;
-    const nextQuestion = question[nextIndex];
-    const nextQuestionUuid = nextQuestion.uuid;
+    if (currentIndex === question.length - 1) {
+      setRouter("congratulations")
+      return
+    }
+    let nextIndex =
+      currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex
 
-    // Update assessment and move to the next question
+    if (
+      question[currentIndex].questionSequence === 1 &&
+      answer ===
+        question[currentIndex]?.questionOptions[1]?.uuid
+    ) {
+      nextIndex =
+        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
+    }
+    if (
+      question[currentIndex].questionSequence === 4 &&
+      answer ===
+        question[currentIndex]?.questionOptions[1]?.uuid
+    ) {
+      nextIndex =
+        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
+    }
+    if (
+      question[currentIndex].questionSequence === 13 &&
+      answer ===
+        question[currentIndex]?.questionOptions[1]?.uuid
+    ) {
+      nextIndex =
+        currentIndex + 1 < question.length ? currentIndex + 2 : currentIndex
+    }
+    let nextQuestion = question[nextIndex]
+    let nextQuestionId = nextQuestion.uuid
     setAssessment({
       ...getAssessment(),
       onGoing: true,
-      progress: nextQuestionUuid,
-    });
+      progress: nextQuestionId
+    })
 
-    setCurrentQuestionId(nextQuestionUuid);
+    setCurrentQuestionId(nextQuestionId)
   };
 
 

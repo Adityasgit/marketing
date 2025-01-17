@@ -5,8 +5,7 @@ import React, { useContext, useEffect, useState } from "react"
 import { useCookies } from "react-cookie"
 
 const Binary = ({ options, questionId, onSelect }) => {
-  const { saveCurrentAnswer } = useContext(QuestionContext)
-  const { getUser } = useContext(UserContext)
+
   const [cookies] = useCookies("assessment")
   const [selected, setSelected] = useState(
     cookies["assessment"]?.answers[questionId] || null
@@ -14,6 +13,7 @@ const Binary = ({ options, questionId, onSelect }) => {
   useEffect(() => {
     setSelected(cookies["assessment"]?.answers[questionId] || null)
   }, [questionId])
+  console.log(cookies["assessment"])
   return (
     <div className="binary-options-container flex-col">
       {options &&
@@ -24,19 +24,12 @@ const Binary = ({ options, questionId, onSelect }) => {
               i.uuid === selected ? "selected" : ""
             }`}
             onClick={async() => {
-              if (getUser.uuid) {
-               await saveCurrentAnswer({
-                  optionUuid: i.uuid,
-                  questionUuid: questionId,
-                  userUuid: getUser.uuid
-                })
-              }
               setSelected(i.uuid)
-              onSelect({
-                answer: i.uuid,
-                targetQuestionUuid: questionId,
-                value: null
-              })
+               await onSelect({
+                  answer: i.uuid,
+                  targetQuestionUuid: questionId,
+                  value: null
+                })
             }}
           >
             {options?.[idx].label}
