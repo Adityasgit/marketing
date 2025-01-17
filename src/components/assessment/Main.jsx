@@ -7,7 +7,7 @@ export const RANGE = "RANGE"
 export const PERCENTAGE = "PERCENTAGE"
 export const CURRENCY = "CURRENCY"
 
-const Main = ({ question, totalQuestions, index, onNext }) => {
+const Main = ({ question, totalQuestions, index }) => {
   console.log(question)
   return (
     <div className="assessment-main-container flex-col justify-center align-center w-40">
@@ -18,7 +18,6 @@ const Main = ({ question, totalQuestions, index, onNext }) => {
       {question.type === BINARY && (
         <div>
           <Binary
-            onSelect={onNext}
             questionId={question.uuid}
             options={question.questionOptions}
           />
@@ -27,7 +26,6 @@ const Main = ({ question, totalQuestions, index, onNext }) => {
       {question.type === NUMBER && (
         <div>
           <Number
-            onSelect={onNext}
             options={question.questionOptions}
             questionId={question.uuid}
           />
@@ -36,7 +34,6 @@ const Main = ({ question, totalQuestions, index, onNext }) => {
       {question.type === RANGE && (
         <div className="range-container">
           <Range
-            onSelect={onNext}
             questionId={question.uuid}
             options={question.questionOptions}
           />
@@ -45,7 +42,6 @@ const Main = ({ question, totalQuestions, index, onNext }) => {
       {question.type === PERCENTAGE && (
         <div className="range-container">
           <Number
-            onSelect={onNext}
             type={PERCENTAGE}
             questionId={question.uuid}
             options={question.questionOptions}
@@ -55,7 +51,6 @@ const Main = ({ question, totalQuestions, index, onNext }) => {
       {question.type === CURRENCY && (
         <div className="range-container">
           <Number
-            onSelect={onNext}
             type={CURRENCY}
             questionId={question.uuid}
             options={question.questionOptions}

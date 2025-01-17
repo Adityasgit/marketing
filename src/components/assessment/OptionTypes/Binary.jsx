@@ -10,6 +10,8 @@ const Binary = ({ options, questionId, onSelect }) => {
   const [selected, setSelected] = useState(
     cookies["assessment"]?.answers[questionId] || null
   )
+    const { saveCurrentAnswer } = useContext(QuestionContext)
+
   useEffect(() => {
     setSelected(cookies["assessment"]?.answers[questionId] || null)
   }, [questionId])
@@ -25,10 +27,9 @@ const Binary = ({ options, questionId, onSelect }) => {
             }`}
             onClick={async() => {
               setSelected(i.uuid)
-               await onSelect({
-                  answer: i.uuid,
-                  targetQuestionUuid: questionId,
-                  value: null
+               await saveCurrentAnswer({
+                  optionUuid: i.uuid,
+                  questionUuid: questionId,
                 })
             }}
           >

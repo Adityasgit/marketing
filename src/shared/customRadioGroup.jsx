@@ -10,6 +10,7 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
   const [selected, setSelected] = useState(
     cookies["assessment"].answers[questionId]
   )
+
   useEffect(() => {
     setSelected(cookies["assessment"].answers[questionId])
   }, [questionId])
@@ -24,10 +25,9 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
 
               setSelected(i.uuid)
 
-              await onSelect({
-                answer: i.uuid,
-                targetQuestionUuid: questionId,
-                value: null
+              await saveCurrentAnswer({
+                optionUuid: i.uuid,
+                questionUuid: questionId,
               })
             }}
           >
@@ -44,9 +44,8 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
           setSelected(range[range.length - 1].uuid)
          await onSelect(
             {
-              answer: range[range.length - 1].uuid,
-                targetQuestionUuid: questionId,
-                value: null
+              optionUuid: range[range.length - 1].uuid,
+                questionUuid: questionId,
             }
           )
         }}

@@ -58,84 +58,6 @@ const Index = () => {
     }
   }, [getAssessment, getTotalQuestions])
 
-  const handleInstantNextQuestion = async ({ targetQuestionUuid, answer, value }) => {
-    const targetIndex = question.findIndex((q) => q.uuid === targetQuestionUuid);
-    if (targetIndex === -1) {
-      console.error("Invalid target question UUID");
-      return;
-    }
-
-    // Save the answer with or without a value
-    if (answer) {
-      if (value !== undefined && value !== null) {
-
-        await saveAnswerOnNext(
-          {
-            questionUuid: targetQuestionUuid,
-            optionUuid: answer,
-            userUuid: getUser.uuid,
-          },
-          value
-        );
-      } else {
-      await  saveCurrentAnswer({
-          optionUuid: answer,
-          questionUuid: targetQuestionUuid,
-        },false)
-
-        await saveAnswerOnNext({
-          questionUuid: targetQuestionUuid,
-          optionUuid: answer,
-          userUuid: getUser.uuid,
-        });
-      }
-    }
-    const currentIndex = question.findIndex(
-      (q) => q.uuid === currentQuestionId
-    )
-
-    if (currentIndex === question.length - 1) {
-      setRouter("congratulations")
-      return
-    }
-    let nextIndex =
-      currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex
-
-    if (
-      question[currentIndex].questionSequence === 1 &&
-      answer ===
-        question[currentIndex]?.questionOptions[1]?.uuid
-    ) {
-      nextIndex =
-        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
-    }
-    if (
-      question[currentIndex].questionSequence === 4 &&
-      answer ===
-        question[currentIndex]?.questionOptions[1]?.uuid
-    ) {
-      nextIndex =
-        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
-    }
-    if (
-      question[currentIndex].questionSequence === 13 &&
-      answer ===
-        question[currentIndex]?.questionOptions[1]?.uuid
-    ) {
-      nextIndex =
-        currentIndex + 1 < question.length ? currentIndex + 2 : currentIndex
-    }
-    let nextQuestion = question[nextIndex]
-    let nextQuestionId = nextQuestion.uuid
-    setAssessment({
-      ...getAssessment(),
-      onGoing: true,
-      progress: nextQuestionId
-    })
-
-    setCurrentQuestionId(nextQuestionId)
-  };
-
 
 
   const handleNextQuestion = async () => {
@@ -294,7 +216,6 @@ const Index = () => {
                 question.findIndex((q) => q.uuid === currentQuestionId) + 1
               }
               totalQuestions={getTotalQuestions}
-              onNext={handleInstantNextQuestion}
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
