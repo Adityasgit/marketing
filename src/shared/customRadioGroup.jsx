@@ -20,11 +20,11 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
           <div
             key={idx}
             className="flex align-center"
-            onClick={() => {
+            onClick={async() => {
 
               setSelected(i.uuid)
 
-              onSelect({
+              await onSelect({
                 answer: i.uuid,
                 targetQuestionUuid: questionId,
                 value: null
@@ -39,10 +39,10 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
         )
       )}
       <div
-        onClick={() => {
+        onClick={async() => {
 
           setSelected(range[range.length - 1].uuid)
-          onSelect(
+         await onSelect(
             {
               answer: range[range.length - 1].uuid,
                 targetQuestionUuid: questionId,

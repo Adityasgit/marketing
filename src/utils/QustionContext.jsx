@@ -7,7 +7,7 @@ const QuestionContextProvider = ({ children }) => {
   const [cookies, setCookie, removeCookie] = useCookies(["assessment", "user"]);
 
   const handleSetCookie = (value) => {
-    setCookie("assessment", value);
+   setCookie("assessment", value);
   };
 
   const handleRemoveCookie = () => {
@@ -28,15 +28,19 @@ const QuestionContextProvider = ({ children }) => {
   };
 
   const setAssessment = (newAssessment) => {
-
+    const updatedAssessment = { ...assessment, ...newAssessment };
+     handleSetCookie(updatedAssessment);
     setAssessmentState((prev) => {
       const updatedAssessment = { ...prev, ...newAssessment };
-      handleSetCookie(updatedAssessment);
+
+      // Ensure all changes are saved in the cookie
+
       return updatedAssessment;
     });
   };
 
-  const removeAssessment = () => {
+
+  const removeAssessment = async() => {
     handleRemoveCookie();
     setAssessment({
       onGoing: false,
@@ -53,36 +57,24 @@ const QuestionContextProvider = ({ children }) => {
     );
     return data.customReportPdfPath;
   };
-  const saveCurrentAnswer = async (
-    { questionUuid, optionUuid },
-    value = false
-  ) => {
+  const saveCurrentAnswer = async ({ questionUuid, optionUuid }, value = false) => {
     const answers = assessment.answers || {};
     const values = assessment.values || {};
-    let updatedAnswers;
-    let updatedValues;
-    if (value) {
-      updatedAnswers = {
-        ...answers,
-        [questionUuid]: optionUuid,
-      };
-      updatedValues = {
-        ...values,
-        [questionUuid]: value,
-      };
-    } else {
-      updatedAnswers = {
-        ...answers,
-        [questionUuid]: optionUuid,
-      };
-    }
 
-    setAssessment({
+    // Build updated answers and values
+    const updatedAnswers = { ...answers, [questionUuid]: optionUuid };
+    const updatedValues = value ? { ...values, [questionUuid]: value } : values;
+
+    // Update the assessment state and cookies
+    const updatedAssessment = {
       ...assessment,
       answers: updatedAnswers,
       values: updatedValues,
-    });
+    };
+
+     setAssessment(updatedAssessment);
   };
+
   const saveAnswerOnNext = async (
     { questionUuid, optionUuid, userUuid },
     value = false

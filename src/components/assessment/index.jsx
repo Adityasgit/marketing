@@ -78,7 +78,7 @@ const Index = () => {
           value
         );
       } else {
-         saveCurrentAnswer({
+      await  saveCurrentAnswer({
           optionUuid: answer,
           questionUuid: targetQuestionUuid,
         },false)
@@ -294,7 +294,7 @@ const Index = () => {
                 question.findIndex((q) => q.uuid === currentQuestionId) + 1
               }
               totalQuestions={getTotalQuestions}
-              onNext={(data)=>handleInstantNextQuestion(data)}
+              onNext={handleInstantNextQuestion}
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
