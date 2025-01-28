@@ -50,7 +50,7 @@ function Assessment() {
     case "continue":
       return <ContinuePage />;
     case "getstarted":
-      return <GetStartedPage />;
+      return <GetStartedPage coach={coach} />;
     case "congratulations":
       return <CongratulationsPage />;
     case "congratulations/finish":

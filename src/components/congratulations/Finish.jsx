@@ -47,7 +47,7 @@ const Index = ({ coach }) => {
       setRouter("getstarted");
     }
   }, []);
- 
+
   useEffect(()=>{
     removeAssessment()
   },[])
@@ -75,8 +75,8 @@ const Index = ({ coach }) => {
     iframe.onload = function() {
         setTimeout(() => {
             iframe.contentWindow.print();
-            document.body.removeChild(iframe); 
-        }, 500);  
+            document.body.removeChild(iframe);
+        }, 500);
     };
 
     document.body.appendChild(iframe);
@@ -94,17 +94,15 @@ const Index = ({ coach }) => {
             Your custom report is ready!
           </h3>
           <p className="generalSans-regular">
-            Click below to download your report and find out how to optimize
-            your business, available in both digital and print-friendly
-            versions.
+          Please get in touch with your coach to get the detailed report and find out how to optimize your business, available in both digital and print-friendly versions.
           </p>
           <div className="button-container flex-col w-full">
-            <div className="switch-container generalSans-medium flex justify-center gap-4">
+            {/* <div className="switch-container generalSans-medium flex justify-center gap-4">
               <div className="switch-label">Download</div>
               <IOSSwitch checked={mode} onChange={handleOnChange} />
               <div className="switch-label">Print</div>
-            </div>
-            <div className="w-full flex justify-center">
+            </div> */}
+            {/* <div className="w-full flex justify-center">
               <CustomButton
                 onClick={handleStartOver}
                 className={`custom-button flex align-center gap-3 ${
@@ -115,7 +113,7 @@ const Index = ({ coach }) => {
                 {loading && <Spinner size="sm" />} {!mode ? "DOWNLOAD" : "PRINT"} THE
                 REPORT{loading && "..."}
               </CustomButton>
-            </div>
+            </div> */}
             <div
               className="pointer cursor-pointer flex gap-2 align-center justify-center"
               onClick={() => {

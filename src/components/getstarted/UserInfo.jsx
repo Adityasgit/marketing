@@ -18,7 +18,7 @@ function validatePhoneNumber(phoneNumber) {
   return pattern.test(phoneNumber);
 }
 
-const GetStarted = () => {
+const GetStarted = ({coach}) => {
   const { push } = useRouter();
   const { setRouter } = useContext(RouterContext);
   const { getUser, saveUser } = useContext(UserContext);
@@ -40,7 +40,7 @@ const GetStarted = () => {
     if (
       getUser?.lastName?.length > 2 &&
       getUser?.firstName?.length > 2 &&
-      validateEmail(getUser?.emailAddress) 
+      validateEmail(getUser?.emailAddress)
     ) {
       setShowBusiness(false);
     } else {
@@ -86,7 +86,7 @@ const GetStarted = () => {
       getUser.employeeCount &&
       getUser.companyName
     ) {
-      await saveUser(getUser);
+      await saveUser({...getUser,businessCoachName : coach || "Sanjay-Wadhwa"});
       setRouter("assessment");
     } else {
       if (!getUser.annualRevenue) {

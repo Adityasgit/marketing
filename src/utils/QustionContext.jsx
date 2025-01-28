@@ -50,7 +50,7 @@ const QuestionContextProvider = ({ children }) => {
     });
   };
 
-  const fetchReport = async (coach = "default") => {
+  const fetchReport = async (coach) => {
     const { data } = await axios.post(
       process.env.NEXT_PUBLIC_API_BASE_URL + "/custom-report",
       { userUuid: cookies["user"].uuid, businessCouch: coach }

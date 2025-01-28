@@ -136,9 +136,9 @@
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 4rem;
-  @media  screen and (max-width:"768px") {
+  @media screen and (max-width: "768px") {
     padding: 4rem 1rem;
-    width:90%;
+    width: 90%;
   }
   background: rgba(255, 255, 255, 0.2); // Add transparency for glass effect
   border: 1px solid rgba(255, 255, 255, 0.3); // Lighter border for a subtle outline
@@ -160,8 +160,8 @@
 
 .thank-you-modal h2 {
   margin: 0 0 1em;
-  @media  screen and (max-width:"768px") {
-   font-size:18px
+  @media screen and (max-width: "768px") {
+    font-size: 18px;
   }
 }
 
@@ -169,6 +169,50 @@
   background: url("../../images/mobile-bg.png");
   background-size: cover; // Ensure the background image covers the viewport
   width: 100vw;
-  background-repeat:no-repeat;
+  background-repeat: no-repeat;
   height: 100vh;
+}
+
+.pay-now-container {
+  position: relative;
+  margin-bottom: 10rem;
+  img {
+    width: 100%;
+    height: unset;
+  }
+  #start {
+    width: fit-content;
+    position: absolute;
+    top: 60%;
+    right: 4rem;
+    background-color: white;
+    padding: 70px 50px;
+    box-shadow: -2px -13px 30px 7px rgba(0, 0, 0, 0.25);
+border-radius: 8px;
+@media screen and (max-width: "768px"){
+  position : relative;
+  top:6rem;
+  right:unset;
+  width : 100%;
+  padding: 45px 55px;
+}
+  }
+  @media screen and (max-width: "768px") {
+    padding: 0 2.6rem;
+    margin-bottom: unset;
+  }
+
+  .pay-now-content{
+    display:flex;
+    flex-direction: column;
+    gap:2rem;
+  }
+  .heading{
+    position:absolute;
+    top:0;
+    right:6rem;
+    top:55%;
+    padding:26px 70px;
+background-color:#CCE5FF;
+  }
 }

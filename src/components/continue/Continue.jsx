@@ -14,7 +14,7 @@ const Index = () => {
   const { setRouter } = useContext(RouterContext);
   useEffect(() => {
     if (!getUser.uuid) {
-      setRouter("/getstarted");
+      setRouter("getstarted");
     }
   }, []);
   // Function to handle continuing the assessment

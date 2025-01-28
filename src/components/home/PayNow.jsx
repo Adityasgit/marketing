@@ -1,0 +1,33 @@
+import React from 'react'
+import PayNowBg from "../../../assets/images/pay-now-bg.png"
+import Image from 'next/image'
+import CustomButton from '@/shared/customButton'
+import { useRouter } from 'next/router'
+
+const PayNow = () => {
+  const router = useRouter()
+  return (
+    <div className='pay-now-container container'>
+      <Image src={PayNowBg} className='rounded' alt=""/>
+      <div id="start">
+        <div className="pay-now-content">
+          <h1 className="pay-now-title">Pay Now</h1>
+          <p className="pay-now-text">You can pay now to get your business score report.</p>
+          <div className="pay-now-button">
+          <CustomButton
+            onClick={() => router.push("/assessment")}
+            className={" bg-blue-001 white"}
+          >
+           PAY & TAKE ASSESSMENT NOW
+          </CustomButton>
+          </div>
+        </div>
+
+      </div>
+      <div className="heading lato-medium f-s-32">
+      Price Details        </div>
+          </div>
+  )
+}
+
+export default PayNow
