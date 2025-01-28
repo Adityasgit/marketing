@@ -36,7 +36,10 @@ const Footer = () => {
             CONTACT US
           </CustomButton>
           <CustomButton
-            onClick={() => push("/assessment")}
+            onClick={() => {
+              push("/assessment")
+              // push("/#start")
+            }}
             className={
               "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
             }

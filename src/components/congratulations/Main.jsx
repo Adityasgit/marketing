@@ -1,22 +1,26 @@
-import Score from "@/components/assessment/Score";
-import Image from "next/image";
-import React, { useContext, useEffect } from "react";
-import logo from "../../../assets/svg/logo-white.svg";
-import CustomButton from "@/shared/customButton";
-import { useRouter } from "next/router";
-import { UserContext } from "@/utils/UserContext";
-import { RouterContext } from "@/utils/RouterContext";
+import Score from "@/components/assessment/Score"
+import Image from "next/image"
+import React, { useContext, useEffect } from "react"
+import logo from "../../../assets/svg/logo-white.svg"
+import CustomButton from "@/shared/customButton"
+import { useRouter } from "next/router"
+import { UserContext } from "@/utils/UserContext"
+import { RouterContext } from "@/utils/RouterContext"
+import { QuestionContext } from "@/utils/QustionContext"
 
-const Index = () => {
-  const { push } = useRouter();
-  const { setRouter } = useContext(RouterContext);
-  const { getUser } = useContext(UserContext);
+const Index = ({ coach }) => {
+  const { push } = useRouter()
+  const { setRouter } = useContext(RouterContext)
+  const { getUser } = useContext(UserContext)
+  const { fetchReport, removeAssessment } = useContext(QuestionContext)
+
+  console.log(coach)
 
   useEffect(() => {
     if (!getUser.uuid) {
-      setRouter("getstarted");
+      setRouter("getstarted")
     }
-  }, []);
+  }, [])
 
   return (
     <div className="congratulations-container flex-col align-center">
@@ -28,12 +32,18 @@ const Index = () => {
           <h3 className="lora-medium yellow-C09">Congratulation!</h3>
           <p className="generalSans-regular">
             You&#39;ve finished the Your Business Score Assessment powered by
-            SCORE.<br/> Click below to save your assessment and get your results.
+            SCORE.
+            <br /> Click below to save your assessment and get your results.
+
+            
           </p>
           <div className="button-container flex-col w-full">
             <div className="button-wrapper">
               <CustomButton
-                onClick={() => setRouter("congratulations/finish")}
+                onClick={async () => {
+                  await fetchReport(coach || "sanjay-wadhwa")
+                  setRouter("congratulations/finish")
+                }}
                 className="custom-button"
               >
                 FINISH
@@ -44,7 +54,7 @@ const Index = () => {
         <Score width={`${100}%`} bgColor="#C09B30" />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Index;
+export default Index

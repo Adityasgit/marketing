@@ -8,6 +8,7 @@ import AssessmentWorks from '@/components/home/AssessmentWorks'
 import { ScoreConcept, ScoreConceptCarousel } from '@/components/home/ScoreConcept'
 import ReportWorks from '@/components/home/ReportWorks'
 import Testimonials from '@/components/home/Testimonials'
+import PayNow from "@/components/home/PayNow"
 
 
 import React, { useEffect, useState } from 'react'
@@ -30,6 +31,7 @@ const Index = () => {
       {isDesktop ? <ScoreConcept /> : <ScoreConceptCarousel />}
       <ReportWorks />
       <Testimonials />
+      {/* <PayNow /> */}
       <CustomFooter />
     </div>
   )

@@ -27,6 +27,7 @@ const Index = () => {
   } = useContext(QuestionContext)
   const { getUser } = useContext(UserContext)
   const [currentQuestionId, setCurrentQuestionId] = useState(null)
+  const router = useRouter();
 
   useEffect(() => {
     if (!getUser.uuid) {

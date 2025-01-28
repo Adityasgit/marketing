@@ -94,9 +94,7 @@ const Index = ({ coach }) => {
             Your custom report is ready!
           </h3>
           <p className="generalSans-regular">
-            Please get in touch with your coach to get the detailed report and find out how to optimize
-            your business, available in both digital and print-friendly
-            versions.
+            Please get in touch with your coach to get the detailed report and find out how to optimize your business, available in both digital and print-friendly versions.
           </p>
           <div className="button-container flex-col w-full">
             {/* <div className="switch-container generalSans-medium flex justify-center gap-4">
