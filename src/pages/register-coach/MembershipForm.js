@@ -42,7 +42,18 @@ const MembershipForm = () => {
         }));
         setImg(""); // Clear any previously selected image preview
         setAddData((prev) => ({ ...prev, profileImage: null })); // Clear the file
-      } else {
+      }
+      else if(file.size > 5000000) {
+        setError((prev) => ({
+          ...prev,
+          profileImage: "Image must be less than 5MB.",
+        }));
+        setImg(""); // Clear preview if invalid
+        setAddData((prev) => ({ ...prev, profileImage: null })); // Clear file data
+      }
+
+
+      else {
         const img = new Image();
         img.src = URL.createObjectURL(file);
         img.onload = () => {
@@ -56,7 +67,7 @@ const MembershipForm = () => {
           } else {
             setAddData((prev) => ({ ...prev, profileImage: file }));
             setError((prev) => ({ ...prev, profileImage: "" })); // Clear error if valid
-  
+
             const reader = new FileReader();
             reader.onloadend = () => {
               setImg(reader.result); // Set preview if valid
@@ -67,7 +78,7 @@ const MembershipForm = () => {
       }
     }
   };
-  
+
   const validation = (data) => {
     let isValid = true;
     const newError = {
@@ -161,15 +172,15 @@ const MembershipForm = () => {
         email: "",
         websiteURL: "",
         address: "",
-        profileImage: null, 
+        profileImage: null,
       })
-     
+
       router.push("/register-coach/success")
     } catch (error) {
       console.error("Error submitting data:", error);
-    } 
     }
-   
+    }
+
       setLoading(false);
   };
 
@@ -194,7 +205,7 @@ const MembershipForm = () => {
             <div className="flex flex-col align-center gap-2">
             <p>Attach profile Image</p><p style={{fontSize:"10px"}}>(upload only .png image of dimensions atleast 210x240)</p>
             </div>
-           
+
             {error.profileImage && (
               <p className="error">{error.profileImage}</p>
             )}
