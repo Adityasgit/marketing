@@ -177,8 +177,7 @@ const GetStarted = ({coach}) => {
           <div className="getstarted-footer montserrat-medium">
             {" "}
             <h6>
-              By clicking &#34;Next&#34; above,I agree to Business Made
-              Simple&#39;s Terms of Service and Privacy Policy.{" "}
+              By clicking &#34;Next&#34; above,I agree to Your Business Score&#39;s Terms of Service and Privacy Policy.{" "}
             </h6>
             <p>
               We are committed to your privacy. We will occasionally send you
