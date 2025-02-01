@@ -42,6 +42,7 @@ const Index = ({ coach }) => {
           <div className="button-container flex-col w-full">
             <div className="button-wrapper">
               <CustomButton
+                disabled={loading}
                 onClick={async () => {
                   setLoading(true)
                   await fetchReport(coach || "sanjay-wadhwa")
