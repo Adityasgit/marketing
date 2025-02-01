@@ -7,12 +7,14 @@ import { useRouter } from "next/router"
 import { UserContext } from "@/utils/UserContext"
 import { RouterContext } from "@/utils/RouterContext"
 import { QuestionContext } from "@/utils/QustionContext"
+import { Spinner } from "react-bootstrap"
 
 const Index = ({ coach }) => {
   const { push } = useRouter()
   const { setRouter } = useContext(RouterContext)
   const { getUser } = useContext(UserContext)
   const { fetchReport, removeAssessment } = useContext(QuestionContext)
+  const [loading, setLoading] = React.useState(false)
 
   console.log(coach)
 
@@ -35,18 +37,20 @@ const Index = ({ coach }) => {
             SCORE.
             <br /> Click below to save your assessment and get your results.
 
-            
+
           </p>
           <div className="button-container flex-col w-full">
             <div className="button-wrapper">
               <CustomButton
                 onClick={async () => {
+                  setLoading(true)
                   await fetchReport(coach || "sanjay-wadhwa")
                   setRouter("congratulations/finish")
+                  setLoading(false)
                 }}
                 className="custom-button"
               >
-                FINISH
+                {loading ? <Spinner size="sm"/> :"FINISH"}
               </CustomButton>
             </div>
           </div>
