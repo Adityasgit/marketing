@@ -7,8 +7,7 @@ export const RANGE = "RANGE"
 export const PERCENTAGE = "PERCENTAGE"
 export const CURRENCY = "CURRENCY"
 
-const Main = ({ question, totalQuestions, index }) => {
-  console.log(question)
+const Main = ({ question, totalQuestions, index, onNext }) => {
   return (
     <div className="assessment-main-container flex-col justify-center align-center w-40">
       <h5 className="italic">
@@ -20,6 +19,7 @@ const Main = ({ question, totalQuestions, index }) => {
           <Binary
             questionId={question.uuid}
             options={question.questionOptions}
+            onNext={onNext}
           />
         </div>
       )}
@@ -36,6 +36,7 @@ const Main = ({ question, totalQuestions, index }) => {
           <Range
             questionId={question.uuid}
             options={question.questionOptions}
+            onNext={onNext}
           />
         </div>
       )}

@@ -16,7 +16,6 @@ const Index = ({ coach }) => {
   const { fetchReport, removeAssessment } = useContext(QuestionContext)
   const [loading, setLoading] = React.useState(false)
 
-  console.log(coach)
 
   useEffect(() => {
     if (!getUser.uuid) {

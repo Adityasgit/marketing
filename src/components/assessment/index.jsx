@@ -22,12 +22,12 @@ const Index = () => {
     getTotalQuestions,
     getQuestions: question,
     fetchQuestions,
-    saveAnswerOnNext,
+    saveAnswerApi,
     saveCurrentAnswer
   } = useContext(QuestionContext)
   const { getUser } = useContext(UserContext)
   const [currentQuestionId, setCurrentQuestionId] = useState(null)
-  const router = useRouter();
+  const router = useRouter()
 
   useEffect(() => {
     if (!getUser.uuid) {
@@ -36,7 +36,7 @@ const Index = () => {
   }, [])
 
   useEffect(() => {
-    const ass = getAssessment()
+    const ass = getAssessment
     if (ass && ass.progress) {
       setCurrentQuestionId(ass.progress)
     } else {
@@ -53,94 +53,72 @@ const Index = () => {
   }, [question])
 
   useEffect(() => {
-    const answers = getAssessment().answers
+    const answers = getAssessment.answers
     if (Object.keys(answers).length === getTotalQuestions) {
       setRouter("congratulations")
     }
   }, [getAssessment, getTotalQuestions])
 
+  const handleNextQuestion = async (instant=true) => {
+    const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
+    if(!instant && !getAssessment.answers[currentQuestionId]){
+      return
+    }
 
 
-  const handleNextQuestion = async () => {
-    if (getAssessment().answers[currentQuestionId]) {
-      const currentIndex = question.findIndex(
-        (q) => q.uuid === currentQuestionId
-      )
-      if (
-        question[currentIndex].type === NUMBER ||
-        question[currentIndex].type === CURRENCY ||
-        question[currentIndex].type === PERCENTAGE
-      ) {
-        if (
-          getAssessment().values?.[currentQuestionId] < 0 ||
-          !getAssessment().values?.[currentQuestionId]
-        ) {
-          return
-        }
-        if (!Number(getAssessment().values?.[currentQuestionId])) {
-          return
-        }
-        await saveAnswerOnNext(
+    if([NUMBER,PERCENTAGE,CURRENCY].includes(question[currentIndex].type)){
+      if(Number(getAssessment.values?.[currentQuestionId])){
+        await saveAnswerApi(
           {
             questionUuid: currentQuestionId,
-            optionUuid: getAssessment().answers[currentQuestionId],
-            userUuid: getUser.uuid
+            optionUuid: getAssessment.answers?.[currentQuestionId]
           },
-          getAssessment().values?.[currentQuestionId]
+          getAssessment.values?.[currentQuestionId]
         )
-      } else {
-        await saveAnswerOnNext({
-          questionUuid: currentQuestionId,
-          optionUuid: getAssessment().answers[currentQuestionId],
-          userUuid: getUser.uuid
-        })
       }
-      if (currentIndex === question.length - 1) {
-        setRouter("congratulations")
-        return
-      }
-      let nextIndex =
-        currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex
-
-      if (
-        question[currentIndex].questionSequence === 1 &&
-        getAssessment().answers[currentQuestionId] ===
-          question[currentIndex]?.questionOptions[1]?.uuid
-      ) {
-        nextIndex =
-          currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
-      }
-      if (
-        question[currentIndex].questionSequence === 4 &&
-        getAssessment().answers[currentQuestionId] ===
-          question[currentIndex]?.questionOptions[1]?.uuid
-      ) {
-        nextIndex =
-          currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
-      }
-      if (
-        question[currentIndex].questionSequence === 13 &&
-        getAssessment().answers[currentQuestionId] ===
-          question[currentIndex]?.questionOptions[1]?.uuid
-      ) {
-        nextIndex =
-          currentIndex + 1 < question.length ? currentIndex + 2 : currentIndex
-      }
-      let nextQuestion = question[nextIndex]
-      let nextQuestionId = nextQuestion.uuid
-      setAssessment({
-        ...getAssessment(),
-        onGoing: true,
-        progress: nextQuestionId
-      })
-
-      setCurrentQuestionId(nextQuestionId)
     }
+
+
+    if (currentIndex === question.length - 1) {
+      setRouter("congratulations")
+      return
+    }
+    let nextIndex =
+      currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex
+
+    if (
+      question[currentIndex].questionSequence === 1 &&
+      getAssessment.answers[currentQuestionId] ===
+        question[currentIndex]?.questionOptions[1]?.uuid
+    ) {
+      nextIndex =
+        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
+    }
+    if (
+      question[currentIndex].questionSequence === 4 &&
+      getAssessment.answers[currentQuestionId] ===
+        question[currentIndex]?.questionOptions[1]?.uuid
+    ) {
+      nextIndex =
+        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
+    }
+    if (
+      question[currentIndex].questionSequence === 13 &&
+      getAssessment.answers[currentQuestionId] ===
+        question[currentIndex]?.questionOptions[1]?.uuid
+    ) {
+      nextIndex =
+        currentIndex + 1 < question.length ? currentIndex + 2 : currentIndex
+    }
+    let nextQuestion = question[nextIndex]
+    let nextQuestionId = nextQuestion.uuid
+    setAssessment({
+      onGoing: true,
+      progress: nextQuestionId
+    })
+
+    setCurrentQuestionId(nextQuestionId)
   }
-
-
-
-
 
   const handlePreviousQuestion = () => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
@@ -152,7 +130,7 @@ const Index = () => {
     // If question 4's first option is selected, skip back 3 questions (skipping 2 and 3)
     if (
       question[currentIndex].questionSequence === 4 &&
-      getAssessment().answers[question[currentIndex - 3]?.uuid] ===
+      getAssessment.answers[question[currentIndex - 3]?.uuid] ===
         question[currentIndex - 3]?.questionOptions[1]?.uuid
     ) {
       previousIndex = currentIndex - 3 // Skip back 3 questions
@@ -160,7 +138,7 @@ const Index = () => {
     // If question 7's first option is selected, skip back 3 questions (skipping 5 and 6)
     else if (
       question[currentIndex].questionSequence === 7 &&
-      getAssessment().answers[question[currentIndex - 3]?.uuid] ===
+      getAssessment.answers[question[currentIndex - 3]?.uuid] ===
         question[currentIndex - 3]?.questionOptions[1]?.uuid
     ) {
       previousIndex = currentIndex - 3 // Skip back 3 questions
@@ -168,7 +146,7 @@ const Index = () => {
     // If question 15's first option is selected, skip back 2 questions (skipping 14)
     else if (
       question[currentIndex].questionSequence === 15 &&
-      getAssessment().answers[question[currentIndex - 2]?.uuid] ===
+      getAssessment.answers[question[currentIndex - 2]?.uuid] ===
         question[currentIndex - 2]?.questionOptions[1]?.uuid
     ) {
       previousIndex = currentIndex - 2 // Skip back 2 questions
@@ -176,7 +154,7 @@ const Index = () => {
     // If question 1's first option is selected, skip back 3 questions (skipping 2 and 3)
     else if (
       question[currentIndex].questionSequence === 1 &&
-      getAssessment().answers[question[currentIndex - 3]?.uuid] ===
+      getAssessment.answers[question[currentIndex - 3]?.uuid] ===
         question[currentIndex - 3]?.questionOptions[0]?.uuid
     ) {
       previousIndex = currentIndex - 3 // Skip back 3 questions
@@ -189,7 +167,6 @@ const Index = () => {
 
     // Update the assessment with the new progress and set the current question to the previous one
     setAssessment({
-      ...getAssessment(),
       onGoing: true,
       progress: previousQuestionId
     })
@@ -217,11 +194,12 @@ const Index = () => {
                 question.findIndex((q) => q.uuid === currentQuestionId) + 1
               }
               totalQuestions={getTotalQuestions}
+              onNext={handleNextQuestion}
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
             <Controls
-              onNext={handleNextQuestion}
+              onNext={()=>handleNextQuestion(false)}
               onPrevious={handlePreviousQuestion}
               index={question?.findIndex((q) => q?.uuid === currentQuestionId)}
               lastIndex={question?.length}

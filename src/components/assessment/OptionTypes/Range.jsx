@@ -1,14 +1,14 @@
 import React from "react"
 import RadioGroup from "@/shared/customRadioGroup"
 
-const Range = ({ options, questionId ,onSelect}) => {
+const Range = ({ options, questionId ,onNext}) => {
   return (
     <div className="range-container flex montserrat-regular align-center justify-between">
       <div className="range-label">
         {options[0]?.label ? options[0]?.label : "Not Really"}
       </div>
       <div className="range-radio-group">
-        <RadioGroup onSelect={onSelect} questionId={questionId} range={options} />
+        <RadioGroup onNext={onNext} questionId={questionId} range={options} />
       </div>
       <div className="range-label">
         {options[options.length - 1]?.label

@@ -4,18 +4,17 @@ import { UserContext } from "@/utils/UserContext"
 import React, { useContext, useEffect, useState } from "react"
 import { useCookies } from "react-cookie"
 
-const Binary = ({ options, questionId, onSelect }) => {
+const Binary = ({ options, questionId, onNext }) => {
 
-  const [cookies] = useCookies("assessment")
+  const [cookies] = useCookies(["assessment"])
   const [selected, setSelected] = useState(
     cookies["assessment"]?.answers[questionId] || null
   )
-    const { saveCurrentAnswer } = useContext(QuestionContext)
+    const { saveCurrentAnswer,getAssessment,saveAnswerApi } = useContext(QuestionContext)
 
   useEffect(() => {
     setSelected(cookies["assessment"]?.answers[questionId] || null)
-  }, [questionId])
-  console.log(cookies["assessment"])
+  }, [questionId,getAssessment])
   return (
     <div className="binary-options-container flex-col">
       {options &&
@@ -31,6 +30,13 @@ const Binary = ({ options, questionId, onSelect }) => {
                   optionUuid: i.uuid,
                   questionUuid: questionId,
                 })
+                await saveAnswerApi(
+                  {
+                    optionUuid: i.uuid,
+                  questionUuid: questionId,
+                  }
+                )
+                onNext(true);
             }}
           >
             {options?.[idx].label}

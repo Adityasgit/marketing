@@ -26,7 +26,7 @@ const GetStarted = ({coach}) => {
   const [error, setError] = useState([]);
 
   useEffect(() => {
-    if (getAssessment().onGoing) {
+    if (getAssessment.onGoing) {
       setRouter("continue");
     }
     if (getUser.uuid) {

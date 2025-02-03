@@ -19,7 +19,7 @@ const Index = () => {
   }, []);
   // Function to handle continuing the assessment
   const handleContinue = () => {
-    setAssessment({ ...getAssessment(), onGoing: false });
+    setAssessment({  onGoing: false });
 
     if (!getUser.uuid) {
       handleStartOver();

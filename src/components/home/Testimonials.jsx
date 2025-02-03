@@ -50,7 +50,7 @@ const Testimonials = () => {
         <div className="c22 flex rounded">
           <div className="c221 flex-col justify-center align-center bg-blue-001 rounded-sm w-30 h-full white lora">
             <h2 className="c2211">97%</h2>
-            <h2 className="c2212">Growth in Companies that took assement</h2>
+            <h2 className="c2212">Growth in Companies that took assessment</h2>
           </div>
           <div className="c222 flex justify-between rounded-sm bg-light-grey-F1F w-70 h-full">
             <div className="c2221 w-50 rounded-sm">

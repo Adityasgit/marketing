@@ -3,10 +3,10 @@ import { UserContext } from "@/utils/UserContext"
 import React, { useContext, useEffect, useState } from "react"
 import { useCookies } from "react-cookie"
 
-const RadioGroup = ({ range, questionId, onSelect }) => {
-  const { saveCurrentAnswer } = useContext(QuestionContext)
+const RadioGroup = ({ range, questionId, onNext }) => {
+  const { saveCurrentAnswer, saveAnswerApi } = useContext(QuestionContext)
   const { getUser } = useContext(UserContext)
-  const [cookies] = useCookies("assessment")
+  const [cookies] = useCookies(["assessment"])
   const [selected, setSelected] = useState(
     cookies["assessment"].answers[questionId]
   )
@@ -21,14 +21,18 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
           <div
             key={idx}
             className="flex align-center"
-            onClick={async() => {
-
+            onClick={async () => {
               setSelected(i.uuid)
 
               await saveCurrentAnswer({
                 optionUuid: i.uuid,
-                questionUuid: questionId,
+                questionUuid: questionId
               })
+              await saveAnswerApi({
+                optionUuid: i.uuid,
+                questionUuid: questionId
+              })
+              onNext(true)
             }}
           >
             <Circle width={"15px"} toggle={selected === i.uuid} />
@@ -39,15 +43,17 @@ const RadioGroup = ({ range, questionId, onSelect }) => {
         )
       )}
       <div
-        onClick={async() => {
-
+        onClick={async () => {
           setSelected(range[range.length - 1].uuid)
-         await saveCurrentAnswer(
-            {
-              optionUuid: range[range.length - 1].uuid,
-                questionUuid: questionId,
-            }
-          )
+          await saveCurrentAnswer({
+            optionUuid: range[range.length - 1].uuid,
+            questionUuid: questionId
+          })
+          await saveAnswerApi({
+            optionUuid: range[range.length - 1].uuid,
+            questionUuid: questionId
+          })
+          onNext(true)
         }}
       >
         {" "}

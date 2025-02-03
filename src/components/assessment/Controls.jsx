@@ -20,7 +20,7 @@ const Controls = ({ onNext, onPrevious, index }) => {
       <div className="control-button">
         <CustomButton
           className={"bg-light-blue-CCE border-light-blue-CCE"}
-          onClick={onNext}
+          onClick={()=>onNext(false)}
           style={{ minWidth: "6.5rem" }}
         >
           Next
