@@ -31,7 +31,7 @@ const Index = () => {
       {isDesktop ? <ScoreConcept /> : <ScoreConceptCarousel />}
       <ReportWorks />
       <Testimonials />
-      {/* <PayNow /> */}
+      <PayNow />
       <CustomFooter />
     </div>
   )

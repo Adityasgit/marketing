@@ -94,12 +94,12 @@ const MembershipForm = () => {
       newError.profileImage = "Profile Image is required";
     }
     // Check if first and last names are filled and valid
-    if (!data.firstName || data.firstName.length < 3) {
-      newError.firstName = "First Name should be at least 3 characters long.";
+    if (!data.firstName || data.firstName.length < 1) {
+      newError.firstName = "First Name should be at least 1 characters long.";
       isValid = false;
     }
-    if (!data.lastName || data.lastName.length < 3) {
-      newError.lastName = "Last Name should be at least 3 characters long.";
+    if (!data.lastName || data.lastName.length < 1) {
+      newError.lastName = "Last Name should be at least 1 characters long.";
       isValid = false;
     }
 
@@ -117,13 +117,6 @@ const MembershipForm = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!data.email || !emailRegex.test(data.email)) {
       newError.email = "Please enter a valid email address.";
-      isValid = false;
-    }
-    // Check if website URL is valid
-    const urlRegex =
-      /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\:[0-9]{1,5})?(\/.*)?$/i;
-    if (data.websiteURL && !urlRegex.test(data.websiteURL)) {
-      newError.websiteURL = "Please enter a valid URL.";
       isValid = false;
     }
 

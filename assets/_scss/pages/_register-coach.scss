@@ -206,13 +206,26 @@ border-radius: 8px;
     display:flex;
     flex-direction: column;
     gap:2rem;
+    .pay-now-button{
+      @media screen and (max-width: "768px"){
+        width: 100%;
+        font-size: 0.75rem;
+      }
+    }
   }
   .heading{
     position:absolute;
-    top:0;
-    right:6rem;
-    top:55%;
-    padding:26px 70px;
+    top:-2rem;
+    z-index:2;
+    right:3rem;
+    font-size: 22px;
+    padding:16px 70px;
 background-color:#CCE5FF;
+border-radius: 8px;
+box-shadow: -2px -13px 30px 7px rgba(0, 0, 0, 0.25);
+@media screen and (max-width: "768px"){
+  padding: 10px 70px;
+  right:-1rem
+}
   }
 }

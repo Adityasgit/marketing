@@ -53,7 +53,7 @@ const AssessmentWorks = () => {
       </div>
       <div className="assessment-button">
         <CustomButton
-          onClick={() => router.push("/assessment")}
+          onClick={() => router.push("/#start")}
           className={"bg-transparent border-yellow-C09 yellow-C09"}
         >
           TAKE ASSESSMENT NOW

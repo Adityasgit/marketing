@@ -37,8 +37,8 @@ const Footer = () => {
           </CustomButton>
           <CustomButton
             onClick={() => {
-              push("/assessment")
-              // push("/#start")
+              // push("/assessment")
+              push("/#start")
             }}
             className={
               "blue-001 bg-transparent border-blue-001 rounded-sm montserrat-medium"
