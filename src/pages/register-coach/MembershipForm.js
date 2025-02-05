@@ -4,6 +4,8 @@ import CustomInput from "../../shared/FormInput";
 import CustomButton from "../../shared/customButton";
 import axios from "axios";
 import { useRouter } from "next/router";
+import PhoneInput from 'react-phone-input-2'
+
 
 const MembershipForm = () => {
   let formData = new FormData();
@@ -244,10 +246,11 @@ const MembershipForm = () => {
       <Row>
         <Col md={6}>
           <CustomInput
+          type="phone-input"
             name="Contact Number"
             value={addData.phone}
             onChange={(e) =>
-              setAddData((p) => ({ ...p, phone: e.target.value }))
+              setAddData((p) => ({ ...p, phone: e }))
             }
             error={error.phone && <p className="error">{error.phone}</p>}
           >

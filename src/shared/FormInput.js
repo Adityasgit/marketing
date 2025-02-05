@@ -17,13 +17,25 @@ const Input = ({
 }) => {
 
     if(type === "phone-advanced"){
-        return <div>
+        return <div >
             <PhoneInput
-            country={'us'}
+            country={'in'}
             value={value}
             onChange={onChange}
             placeholder="888-888-8888"
             />
+        </div>
+    }
+    if(type === "phone-input"){
+        return <div className="phone-advanced">
+            {name && <p className="f-s-16 grey-808 input-name">{name}</p>}
+            <PhoneInput
+            country={'in'}
+            value={value}
+            onChange={onChange}
+            placeholder="888-888-8888"
+            />
+            {error && error}
         </div>
     }
 

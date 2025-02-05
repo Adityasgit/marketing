@@ -116,8 +116,9 @@ const Index = () => {
       onGoing: true,
       progress: nextQuestionId
     })
-
-    setCurrentQuestionId(nextQuestionId)
+    setTimeout(() => {
+      setCurrentQuestionId(nextQuestionId)
+    }, 400);
   }
 
   const handlePreviousQuestion = () => {

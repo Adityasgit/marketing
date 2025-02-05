@@ -36,7 +36,7 @@ const Binary = ({ options, questionId, onNext }) => {
                   questionUuid: questionId,
                   }
                 )
-                onNext(true);
+                  onNext(true);
             }}
           >
             {options?.[idx].label}
