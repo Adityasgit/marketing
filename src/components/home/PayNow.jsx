@@ -12,10 +12,10 @@ const PayNow = () => {
       <div id="start">
       <div className="heading lato-medium ">Price Details </div>
         <div className="pay-now-content">
-          <h1 className="pay-now-title">Pay Now</h1>
           <p className="pay-now-text">
             You can pay now to get your business score report.
           </p>
+          <h1 className="pay-now-title lato-bold">$499</h1>
           <div className="pay-now-button">
             <CustomButton
               onClick={() => window.open("https://rzp.io/rzp/PqExBxa")}
