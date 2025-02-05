@@ -14,7 +14,7 @@ const Binary = ({ options, questionId, onNext }) => {
 
   useEffect(() => {
     setSelected(cookies["assessment"]?.answers[questionId] || null)
-  }, [questionId,getAssessment])
+  }, [questionId])
   return (
     <div className="binary-options-container flex-col">
       {options &&
