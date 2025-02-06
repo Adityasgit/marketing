@@ -1,7 +1,11 @@
-import CongratulationsMain from "../../components/congratulations/Main";
+import React from 'react'
+import Finish from '../../components/congratulations/Finish'
+const index = () => {
+  return (
+    <div>
+      <Finish/>
+    </div>
+  )
+}
 
-const Index = () => {
-  return <CongratulationsMain />;
-};
-
-export default Index;
+export default index

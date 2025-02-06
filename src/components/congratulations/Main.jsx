@@ -1,52 +1,56 @@
-import Score from "@/components/assessment/Score";
-import Image from "next/image";
-import React, { useContext } from "react";
-import logo from "../../../assets/svg/logo-white.svg";
-import CustomButton from "@/shared/customButton";
-import { useRouter } from "next/router";
-import { QuestionContext } from "@/utils/QustionContext";
+import Score from "@/components/assessment/Score"
+import Image from "next/image"
+import React, { useContext, useEffect } from "react"
+import logo from "../../../assets/svg/logo-white.svg"
+import CustomButton from "@/shared/customButton"
+import { useRouter } from "next/router"
+import { UserContext } from "@/utils/UserContext"
+import { RouterContext } from "@/utils/RouterContext"
+import { QuestionContext } from "@/utils/QustionContext"
+import { Spinner } from "react-bootstrap"
 
-const Index = () => {
-  const router = useRouter(); // Initialize the router hook
-  const { getAssessment, setAssessment, removeAssessment } =
-    useContext(QuestionContext);
-  // Function to handle starting over the assessment
-  const handleStartOver = () => {
-    setAssessment({
-      ...getAssessment(),
-      onGoing: false,
-      progress: 0,
-    });
-    removeAssessment();
-    router.push("/assessment"); // Redirect to assessment page
-  };
+const Index = ({ coach }) => {
+  const { push } = useRouter()
+  const { setRouter } = useContext(RouterContext)
+  const { getUser } = useContext(UserContext)
+  const { fetchReport, removeAssessment } = useContext(QuestionContext)
+  const [loading, setLoading] = React.useState(false)
+
+
+  useEffect(() => {
+    if (!getUser.uuid) {
+      setRouter("getstarted")
+    }
+  }, [])
+
   return (
-    <div className="assessment-container flex-col align-center bg-blue-001 ">
-      <div style={{ padding: "2rem" }}>
-        <Image src={logo} alt="logo" />
+    <div className="congratulations-container flex-col align-center">
+      <div className="logo-container pointer" onClick={() => push("/")}>
+        <Image className="logo-image" src={logo} alt="logo" />
       </div>
-      <div className="assessment-main-wrapper flex justify-center relative w-full h-full">
-        <div className="assessment-main-container flex-col align-center w-40">
-          <h3
-            className="lora-medium yellow-C09"
-            style={{ margin: "1rem", fontSize: "2rem" }}
-          >
-            Congratulation!
-          </h3>
+      <div className="congratulations-main-wrapper flex justify-center relative w-full h-full">
+        <div className="congratulations-main-container flex-col align-center w-40">
+          <h3 className="lora-medium yellow-C09">Congratulation!</h3>
           <p className="generalSans-regular">
             You&#39;ve finished the Your Business Score Assessment powered by
-            XYZ.Click below to save your assessment and get your results.
+            SCORE.
+            <br /> Click below to save your assessment and get your results.
+
+
           </p>
-          <div
-            style={{ gap: "1rem", margin: "2rem 0" }}
-            className="flex-col w-full"
-          >
-            <div>
+          <div className="button-container flex-col w-full">
+            <div className="button-wrapper">
               <CustomButton
-                onClick={() => router.push("/congratulations/finish")}
-                className="bg-yellow-C09 w-40 rounded-lg white"
+                disabled={loading}
+                onClick={async () => {
+                  setLoading(true)
+                  await fetchReport(coach || "sanjay-wadhwa")
+                  setRouter("congratulations/finish")
+                  setLoading(false)
+                }}
+                className="custom-button"
               >
-                FINISH
+                {loading ? <Spinner size="sm"/> :"FINISH"}
               </CustomButton>
             </div>
           </div>
@@ -54,7 +58,7 @@ const Index = () => {
         <Score width={`${100}%`} bgColor="#C09B30" />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Index;
+export default Index

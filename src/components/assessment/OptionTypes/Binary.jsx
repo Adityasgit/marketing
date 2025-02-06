@@ -1,25 +1,49 @@
-import CustomButton from "@/shared/customButton";
-import React from "react";
+import CustomButton from "@/shared/customButton"
+import { QuestionContext } from "@/utils/QustionContext"
+import { UserContext } from "@/utils/UserContext"
+import React, { useContext, useEffect, useState } from "react"
+import { useCookies } from "react-cookie"
 
-const Binary = ({ options }) => {
+const Binary = ({ options, questionId, onNext }) => {
+
+  const [cookies] = useCookies(["assessment"])
+  const [selected, setSelected] = useState(
+    cookies["assessment"]?.answers[questionId] || null
+  )
+    const { saveCurrentAnswer,getAssessment,saveAnswerApi } = useContext(QuestionContext)
+
+  useEffect(() => {
+    setSelected(cookies["assessment"]?.answers[questionId] || null)
+  }, [questionId])
   return (
-    <div className="flex-col" style={{ gap: "1rem", minWidth: "8rem" }}>
-      {options ? (
+    <div className="binary-options-container flex-col">
+      {options &&
         options.map((i, idx) => (
-          <>
-            {" "}
-            <CustomButton>{options?.[idx].label}</CustomButton>
-          </>
-        ))
-      ) : (
-        <>
-          {" "}
-          <CustomButton>Yes</CustomButton>
-          <CustomButton>No</CustomButton>
-        </>
-      )}
+          <CustomButton
+            key={idx}
+            className={`binary-option-button ${
+              i.uuid === selected ? "selected" : ""
+            }`}
+            onClick={async() => {
+              setSelected(i.uuid)
+               await saveCurrentAnswer({
+                  optionUuid: i.uuid,
+                  questionUuid: questionId,
+                })
+                await saveAnswerApi(
+                  {
+                    optionUuid: i.uuid,
+                  questionUuid: questionId,
+                  }
+                )
+                  onNext(true);
+            }}
+          >
+            {options?.[idx].label}
+          </CustomButton>
+        ))}
     </div>
-  );
-};
+  )
+}
 
-export default Binary;
+export default Binary

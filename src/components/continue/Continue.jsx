@@ -2,41 +2,53 @@ import CustomButton from "@/shared/customButton"; // Adjust the import path as p
 import { QuestionContext } from "@/utils/QustionContext";
 import Image from "next/image";
 import { useRouter } from "next/router"; // Import the useRouter hook from Next.js
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import logo from "../../../assets/svg/logo-white.svg";
+import { UserContext } from "@/utils/UserContext";
+import { RouterContext } from "@/utils/RouterContext";
 const Index = () => {
-  const router = useRouter(); // Initialize the router hook
+  const { push } = useRouter(); // Initialize the router hook
   const { getAssessment, setAssessment, removeAssessment } =
     useContext(QuestionContext);
-
+  const { deleteUser, getUser } = useContext(UserContext);
+  const { setRouter } = useContext(RouterContext);
+  useEffect(() => {
+    if (!getUser.uuid) {
+      setRouter("getstarted");
+    }
+  }, []);
   // Function to handle continuing the assessment
   const handleContinue = () => {
-    setAssessment({ ...getAssessment(), onGoing: false });
-    const answers = getAssessment().answers;
-    if (Object.keys(answers).length === 0) {
+    setAssessment({  onGoing: false });
+
+    if (!getUser.uuid) {
       handleStartOver();
       return;
     }
-    router.push("/assessment");
+    setRouter("assessment");
   };
 
   // Function to handle starting over the assessment
   const handleStartOver = () => {
-    setAssessment({
-      ...getAssessment(),
-      onGoing: false,
-      progress: 0,
-    });
     removeAssessment();
-    router.push("/getstarted"); // Redirect to assessment page
+    deleteUser();
+    setRouter("getstarted"); // Redirect to assessment page
   };
 
   return (
-    <div className="continue-container relative flex-col bg-blue-001">
-      <div className="absolute" style={{ top: "2rem" }}>
-        <Image src={logo} alt="logo"></Image>
+    <div className="continue-container container relative flex-col bg-blue-001">
+      <div
+        className="absolute pointer"
+        style={{ top: "2rem", height: "6rem", width: "10rem" }}
+        onClick={() => push("/")}
+      >
+        <Image
+          src={logo}
+          style={{ width: "100%", height: "100%" }}
+          alt="logo"
+        ></Image>
       </div>
-      <div className="continue-wrapper flex-col w-40 rounded-md">
+      <div className="continue-wrapper flex-col  rounded-md">
         <h3 className="lora-medium">Hey there!</h3>
         <p className="generalSans-regular">
           Looks like you have an unfinished assessment saved.{" "}

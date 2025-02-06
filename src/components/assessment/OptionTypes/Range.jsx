@@ -1,19 +1,22 @@
-import React from "react";
-import RadioGroup from "@/shared/customRadioGroup";
-const Range = () => {
-  return (
-    <div
-      style={{ gap: "1rem" }}
-      className="flex montserrat-regular align-center justify-between"
-    >
-      <div>Not Really</div>
-      <div style={{ cursor: "pointer" }}>
-        {" "}
-        <RadioGroup range={[1, 2, 3, 4, 5]} />
-      </div>
-      <div>Absolutely</div>
-    </div>
-  );
-};
+import React from "react"
+import RadioGroup from "@/shared/customRadioGroup"
 
-export default Range;
+const Range = ({ options, questionId ,onNext}) => {
+  return (
+    <div className="range-container flex montserrat-regular align-center justify-between">
+      <div className="range-label">
+        {options[0]?.label ? options[0]?.label : "Not Really"}
+      </div>
+      <div className="range-radio-group">
+        <RadioGroup onNext={onNext} questionId={questionId} range={options} />
+      </div>
+      <div className="range-label">
+        {options[options.length - 1]?.label
+          ? options[options.length - 1]?.label
+          : "Absolutely"}
+      </div>
+    </div>
+  )
+}
+
+export default Range

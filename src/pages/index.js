@@ -1,4 +1,4 @@
-"use client";
+;
 // client side componet for the animations of framermotion
 
 // imports section of home page
@@ -8,6 +8,7 @@ import AssessmentWorks from '@/components/home/AssessmentWorks'
 import { ScoreConcept, ScoreConceptCarousel } from '@/components/home/ScoreConcept'
 import ReportWorks from '@/components/home/ReportWorks'
 import Testimonials from '@/components/home/Testimonials'
+import PayNow from "@/components/home/PayNow"
 
 
 import React, { useEffect, useState } from 'react'
@@ -18,12 +19,7 @@ const Index = () => {
     const handleResize = () => {
       setIsDesktop(window.innerWidth > 1024);
     };
-    console.log(window)
-
-    // Initial check
     handleResize();
-
-    // Listen for window resize events
     window.addEventListener('resize', handleResize);
 
   }, []);
@@ -35,6 +31,7 @@ const Index = () => {
       {isDesktop ? <ScoreConcept /> : <ScoreConceptCarousel />}
       <ReportWorks />
       <Testimonials />
+      <PayNow />
       <CustomFooter />
     </div>
   )
