@@ -86,30 +86,6 @@ const Index = () => {
     let nextIndex =
       currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex
 
-    if (
-      question[currentIndex].questionSequence === 1 &&
-      getAssessment.answers[currentQuestionId] ===
-        question[currentIndex]?.questionOptions[1]?.uuid
-    ) {
-      nextIndex =
-        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
-    }
-    if (
-      question[currentIndex].questionSequence === 4 &&
-      getAssessment.answers[currentQuestionId] ===
-        question[currentIndex]?.questionOptions[1]?.uuid
-    ) {
-      nextIndex =
-        currentIndex + 1 < question.length ? currentIndex + 3 : currentIndex
-    }
-    if (
-      question[currentIndex].questionSequence === 13 &&
-      getAssessment.answers[currentQuestionId] ===
-        question[currentIndex]?.questionOptions[1]?.uuid
-    ) {
-      nextIndex =
-        currentIndex + 1 < question.length ? currentIndex + 2 : currentIndex
-    }
     let nextQuestion = question[nextIndex]
     let nextQuestionId = nextQuestion.uuid
     setAssessment({
@@ -127,39 +103,6 @@ const Index = () => {
     // Start by assuming the previous index is one step back
     let previousIndex = currentIndex - 1
 
-    // Check for question skipping logic based on selected answers
-    // If question 4's first option is selected, skip back 3 questions (skipping 2 and 3)
-    if (
-      question[currentIndex].questionSequence === 4 &&
-      getAssessment.answers[question[currentIndex - 3]?.uuid] ===
-        question[currentIndex - 3]?.questionOptions[1]?.uuid
-    ) {
-      previousIndex = currentIndex - 3 // Skip back 3 questions
-    }
-    // If question 7's first option is selected, skip back 3 questions (skipping 5 and 6)
-    else if (
-      question[currentIndex].questionSequence === 7 &&
-      getAssessment.answers[question[currentIndex - 3]?.uuid] ===
-        question[currentIndex - 3]?.questionOptions[1]?.uuid
-    ) {
-      previousIndex = currentIndex - 3 // Skip back 3 questions
-    }
-    // If question 15's first option is selected, skip back 2 questions (skipping 14)
-    else if (
-      question[currentIndex].questionSequence === 15 &&
-      getAssessment.answers[question[currentIndex - 2]?.uuid] ===
-        question[currentIndex - 2]?.questionOptions[1]?.uuid
-    ) {
-      previousIndex = currentIndex - 2 // Skip back 2 questions
-    }
-    // If question 1's first option is selected, skip back 3 questions (skipping 2 and 3)
-    else if (
-      question[currentIndex].questionSequence === 1 &&
-      getAssessment.answers[question[currentIndex - 3]?.uuid] ===
-        question[currentIndex - 3]?.questionOptions[0]?.uuid
-    ) {
-      previousIndex = currentIndex - 3 // Skip back 3 questions
-    }
 
     // Ensure the index doesn't go below 0 (prevent out-of-bounds access)
     previousIndex = previousIndex >= 0 ? previousIndex : 0

@@ -28,9 +28,8 @@ const QuestionContextProvider = ({ children }) => {
   const [getTotalQuestions, setTotalQuestions] = useState(false)
   const [getQuestions, setquestions] = useState([])
 
-
   const setAssessment = (newAssessment) => {
-    setAssessmentState(p=>({...p,...newAssessment}))
+    setAssessmentState((p) => ({ ...p, ...newAssessment }))
   }
 
   const removeAssessment = async () => {
@@ -45,7 +44,7 @@ const QuestionContextProvider = ({ children }) => {
 
   const fetchReport = async (coach) => {
     const { data } = await axios.post(
-      process.env.NEXT_PUBLIC_API_BASE_URL + "/custom-report",
+      process.env.NEXT_PUBLIC_API_BASE_URL + "/marketing-custom-report",
       { userUuid: cookies["user"].uuid, businessCouch: coach }
     )
     return data.customReportPdfPath
@@ -75,24 +74,30 @@ const QuestionContextProvider = ({ children }) => {
     value = false
   ) => {
     if (value) {
-      await axios.post(process.env.NEXT_PUBLIC_API_BASE_URL + "/user/answer", {
-        questionUuid,
-        optionUuid,
-        userUuid,
-        value
-      })
+      await axios.post(
+        process.env.NEXT_PUBLIC_API_BASE_URL + "/marketing-user/answer",
+        {
+          questionUuid,
+          optionUuid,
+          userUuid,
+          value
+        }
+      )
     } else {
-      await axios.post(process.env.NEXT_PUBLIC_API_BASE_URL + "/user/answer", {
-        questionUuid,
-        optionUuid,
-        userUuid
-      })
+      await axios.post(
+        process.env.NEXT_PUBLIC_API_BASE_URL + "/marketing-user/answer",
+        {
+          questionUuid,
+          optionUuid,
+          userUuid
+        }
+      )
     }
   }
 
   const fetchQuestions = async () => {
     const { data } = await axios.get(
-      process.env.NEXT_PUBLIC_API_BASE_URL + "/question"
+      process.env.NEXT_PUBLIC_API_BASE_URL + "/marketing-question"
     )
     setTotalQuestions(data.count)
     setquestions(data.list)
@@ -101,7 +106,7 @@ const QuestionContextProvider = ({ children }) => {
   return (
     <QuestionContext.Provider
       value={{
-        getAssessment:assessment,
+        getAssessment: assessment,
         setAssessment,
         removeAssessment,
         getTotalQuestions,

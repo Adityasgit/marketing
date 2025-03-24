@@ -45,7 +45,7 @@ const MembershipForm = () => {
         setImg(""); // Clear any previously selected image preview
         setAddData((prev) => ({ ...prev, profileImage: null })); // Clear the file
       }
-      else if(file.size > 5000000) {
+      else if (file.size > 5000000) {
         setError((prev) => ({
           ...prev,
           profileImage: "Image must be less than 5MB.",
@@ -149,34 +149,34 @@ const MembershipForm = () => {
       formData.append("address", addData.address);
 
       try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/business-coach`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        }
-      );
+        const response = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/marketing-business-coach`,
+          formData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
 
-      console.log("Data submitted successfully:", response.data);
-      setAddData({
-        firstName: "",
-        lastName: "",
-        phone: "",
-        email: "",
-        websiteURL: "",
-        address: "",
-        profileImage: null,
-      })
+        console.log("Data submitted successfully:", response.data);
+        setAddData({
+          firstName: "",
+          lastName: "",
+          phone: "",
+          email: "",
+          websiteURL: "",
+          address: "",
+          profileImage: null,
+        })
 
-      router.push("/register-coach/success")
-    } catch (error) {
-      console.error("Error submitting data:", error);
+        router.push("/register-coach/success")
+      } catch (error) {
+        console.error("Error submitting data:", error);
+      }
     }
-    }
 
-      setLoading(false);
+    setLoading(false);
   };
 
   return (
@@ -198,7 +198,7 @@ const MembershipForm = () => {
               {img ? <img src={img} alt="profile" /> : <>+</>}
             </div>
             <div className="flex flex-col align-center gap-2">
-            <p>Attach profile Image</p><p style={{fontSize:"10px"}}>(upload only .png image of dimensions atleast 210x240)</p>
+              <p>Attach profile Image</p><p style={{ fontSize: "10px" }}>(upload only .png image of dimensions atleast 210x240)</p>
             </div>
 
             {error.profileImage && (
@@ -246,7 +246,7 @@ const MembershipForm = () => {
       <Row>
         <Col md={6}>
           <CustomInput
-          type="phone-input"
+            type="phone-input"
             name="Contact Number"
             value={addData.phone}
             onChange={(e) =>
