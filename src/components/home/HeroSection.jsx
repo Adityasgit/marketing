@@ -1,4 +1,4 @@
-import React,{useState} from "react"
+import React, { useState } from "react"
 import logo from "../../../assets/svg/logo.svg"
 import graph from "../../../assets/svg/sec1Graph.svg"
 import Image from "next/image"
@@ -13,17 +13,14 @@ const HeorSection = () => {
   return (
     <section className="hero-section-container container">
       {openModal && (
-        <BasicModal
-          open={openModal}
-          handleClose={() => setOpenModal(false)}
-        >
+        <BasicModal open={openModal} handleClose={() => setOpenModal(false)}>
           <ContactUsModal close={() => setOpenModal(false)} />
         </BasicModal>
       )}
 
       <div className="hero-head-wrapper flex justify-between align-center">
         <div className="hero-head-1-child">
-          <Image src={logo} alt="logo" />
+          <Image src={logo} alt="logo" id="logo" />
         </div>
         <div className="hero-head-2-child">
           <CustomButton

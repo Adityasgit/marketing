@@ -1,4 +1,5 @@
 // section 1 container -- HERO
+
 @media screen and (max-width: 768px) {
   .hero-section-container {
     padding: 2rem 1.5rem !important;
@@ -32,11 +33,14 @@
   }
 }
 .hero-section-container {
-  padding: 3rem 0;
+  padding: 2.5rem 0;
   background-color: white;
   width: 100%;
   min-height: fit-content;
-
+  #logo {
+    width: 9rem;
+    height: 5rem;
+  }
   .hero-main-wrapper {
     .hero-main-content {
       width: 44.5rem;
@@ -85,11 +89,10 @@
     font-weight: 500;
     font-size: 18px;
     margin: 1rem;
-    margin-bottom:2rem;
+    margin-bottom: 2rem;
   }
   .assessment-button button {
     margin: 2rem 0 1rem;
-
   }
 }
 
@@ -469,13 +472,14 @@
     text-align: center;
     font-weight: 600;
   }
-  input,textarea {
+  input,
+  textarea {
     border: 1px solid #000 !important;
-    min-width:300px;
-    margin-bottom:5px !important;
-    @media screen and (max-width:768px){
-      min-width:unset;
-      width:100%;
+    min-width: 300px;
+    margin-bottom: 5px !important;
+    @media screen and (max-width: 768px) {
+      min-width: unset;
+      width: 100%;
     }
   }
 }
