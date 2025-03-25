@@ -16,7 +16,6 @@ const Index = ({ coach }) => {
   const { fetchReport, removeAssessment } = useContext(QuestionContext)
   const [loading, setLoading] = React.useState(false)
 
-
   useEffect(() => {
     if (!getUser.uuid) {
       setRouter("getstarted")
@@ -32,11 +31,9 @@ const Index = ({ coach }) => {
         <div className="congratulations-main-container flex-col align-center w-40">
           <h3 className="lora-medium yellow-C09">Congratulation!</h3>
           <p className="generalSans-regular">
-            You&#39;ve finished the Your Business Score Assessment powered by
-            SCORE.
+            You&#39;ve finished the Your Business Score Marketing Assessment
+            powered by SCORE.
             <br /> Click below to save your assessment and get your results.
-
-
           </p>
           <div className="button-container flex-col w-full">
             <div className="button-wrapper">
@@ -50,7 +47,7 @@ const Index = ({ coach }) => {
                 }}
                 className="custom-button"
               >
-                {loading ? <Spinner size="sm"/> :"FINISH"}
+                {loading ? <Spinner size="sm" /> : "FINISH"}
               </CustomButton>
             </div>
           </div>
