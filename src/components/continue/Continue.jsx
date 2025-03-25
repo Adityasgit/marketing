@@ -1,42 +1,42 @@
-import CustomButton from "@/shared/customButton"; // Adjust the import path as per your project structure
-import { QuestionContext } from "@/utils/QustionContext";
-import Image from "next/image";
-import { useRouter } from "next/router"; // Import the useRouter hook from Next.js
-import React, { useContext, useEffect } from "react";
-import logo from "../../../assets/svg/logo-white.svg";
-import { UserContext } from "@/utils/UserContext";
-import { RouterContext } from "@/utils/RouterContext";
+import CustomButton from "@/shared/customButton" // Adjust the import path as per your project structure
+import { QuestionContext } from "@/utils/QustionContext"
+import Image from "next/image"
+import { useRouter } from "next/router" // Import the useRouter hook from Next.js
+import React, { useContext, useEffect } from "react"
+import logo from "../../../assets/svg/logo-white.svg"
+import { UserContext } from "@/utils/UserContext"
+import { RouterContext } from "@/utils/RouterContext"
 const Index = () => {
-  const { push } = useRouter(); // Initialize the router hook
+  const { push } = useRouter() // Initialize the router hook
   const { getAssessment, setAssessment, removeAssessment } =
-    useContext(QuestionContext);
-  const { deleteUser, getUser } = useContext(UserContext);
-  const { setRouter } = useContext(RouterContext);
+    useContext(QuestionContext)
+  const { deleteUser, getUser } = useContext(UserContext)
+  const { setRouter } = useContext(RouterContext)
   useEffect(() => {
     if (!getUser.uuid) {
-      setRouter("getstarted");
+      setRouter("getstarted")
     }
-  }, []);
+  }, [])
   // Function to handle continuing the assessment
   const handleContinue = () => {
-    setAssessment({  onGoing: false });
+    setAssessment({ onGoing: false })
 
     if (!getUser.uuid) {
-      handleStartOver();
-      return;
+      handleStartOver()
+      return
     }
-    setRouter("assessment");
-  };
+    setRouter("assessment")
+  }
 
   // Function to handle starting over the assessment
   const handleStartOver = () => {
-    removeAssessment();
-    deleteUser();
-    setRouter("getstarted"); // Redirect to assessment page
-  };
+    removeAssessment()
+    deleteUser()
+    setRouter("getstarted") // Redirect to assessment page
+  }
 
   return (
-    <div className="continue-container container relative flex-col bg-blue-001">
+    <div className="continue-container container relative flex-col ">
       <div
         className="absolute pointer"
         style={{ top: "2rem", height: "6rem", width: "10rem" }}
@@ -74,7 +74,7 @@ const Index = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Index;
+export default Index

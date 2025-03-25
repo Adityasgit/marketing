@@ -59,15 +59,14 @@ const Index = () => {
     }
   }, [getAssessment, getTotalQuestions])
 
-  const handleNextQuestion = async (instant=true) => {
+  const handleNextQuestion = async (instant = true) => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
-    if(!instant && !getAssessment.answers[currentQuestionId]){
+    if (!instant && !getAssessment.answers[currentQuestionId]) {
       return
     }
 
-
-    if([NUMBER,PERCENTAGE,CURRENCY].includes(question[currentIndex].type)){
-      if(Number(getAssessment.values?.[currentQuestionId])){
+    if ([NUMBER, PERCENTAGE, CURRENCY].includes(question[currentIndex].type)) {
+      if (Number(getAssessment.values?.[currentQuestionId])) {
         await saveAnswerApi(
           {
             questionUuid: currentQuestionId,
@@ -77,7 +76,6 @@ const Index = () => {
         )
       }
     }
-
 
     if (currentIndex === question.length - 1) {
       setRouter("congratulations")
@@ -94,7 +92,7 @@ const Index = () => {
     })
     setTimeout(() => {
       setCurrentQuestionId(nextQuestionId)
-    }, 400);
+    }, 400)
   }
 
   const handlePreviousQuestion = () => {
@@ -102,7 +100,6 @@ const Index = () => {
 
     // Start by assuming the previous index is one step back
     let previousIndex = currentIndex - 1
-
 
     // Ensure the index doesn't go below 0 (prevent out-of-bounds access)
     previousIndex = previousIndex >= 0 ? previousIndex : 0
@@ -125,7 +122,7 @@ const Index = () => {
   const currentQuestion = question.find((q) => q.uuid === currentQuestionId)
 
   return (
-    <div className="assessment-container flex-col align-center bg-blue-001">
+    <div className="assessment-container flex-col align-center">
       <div className="logo-container pointer" onClick={() => push("/")}>
         <Image src={logo} className="logo-image" alt="logo" />
       </div>
@@ -143,7 +140,7 @@ const Index = () => {
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
             <Controls
-              onNext={()=>handleNextQuestion(false)}
+              onNext={() => handleNextQuestion(false)}
               onPrevious={handlePreviousQuestion}
               index={question?.findIndex((q) => q?.uuid === currentQuestionId)}
               lastIndex={question?.length}

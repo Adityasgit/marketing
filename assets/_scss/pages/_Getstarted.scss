@@ -1,141 +1,136 @@
-@media screen and (max-width:768px) {
-    .getstarted-container{
-        align-items: flex-start;
-        padding-top: 2rem;
-        .getstarted-head{
-            font-size: 1rem !important;
-        }
-        .getstarted-footer{
-            text-align: center !important;
-        }
-        .getstarted-main{
-            width: 90% !important;
-            .main-form{
-                h5{
-                    font-family: "Montserrat-Medium" !important;
-                    font-size: 0.8rem !important;
-                   
-                }
-                >div span{
-                    display: block;
-                    padding: 0.5rem 0 !important;
-                    font-family: "Montserrat-Regular" !important;
-                    font-size: 0.8rem !important;
-                }
-                >div div{
-                    font-family: "Montserrat-Medium" !important;
-                }
-            }
-            
-        }
-        .business-form-container{
-            .flex div{
-                font-size: 0.75rem !important;
-                padding: 10px 24px !important;
-            }
-        }
+@media screen and (max-width: 768px) {
+  .getstarted-container {
+    align-items: flex-start;
+    padding-top: 2rem;
+    .getstarted-head {
+      font-size: 1rem !important;
     }
-}
-li.country{
-    display: flex;
-    align-items: center;
-    *{
-        color: $black;
+    .getstarted-footer {
+      text-align: center !important;
     }
+    .getstarted-main {
+      width: 90% !important;
+      .main-form {
+        h5 {
+          font-family: "Montserrat-Medium" !important;
+          font-size: 0.8rem !important;
+        }
+        > div span {
+          display: block;
+          padding: 0.5rem 0 !important;
+          font-family: "Montserrat-Regular" !important;
+          font-size: 0.8rem !important;
+        }
+        > div div {
+          font-family: "Montserrat-Medium" !important;
+        }
+      }
+    }
+    .business-form-container {
+      .flex div {
+        font-size: 0.75rem !important;
+        padding: 10px 24px !important;
+      }
+    }
+  }
 }
-.country-list{
-    position: absolute;
-    top: -15rem;
+li.country {
+  display: flex;
+  align-items: center;
+  * {
+    color: $black;
+  }
 }
-.react-tel-input{
-    height: 44px !important;
+.country-list {
+  position: absolute;
+  top: -15rem;
+}
+.react-tel-input {
+  height: 44px !important;
 
-    border:none;
-    .form-control{
-        height: 44px !important;
+  border: none;
+  .form-control {
+    height: 44px !important;
     font-size: 16px !important;
 
-        border:none;
-        box-shadow:none;
-        border-radius: 8px !important;
-    }
-   .selected-flag{
-        border-top-left-radius: 8px !important;
-        border-bottom-left-radius: 8px !important;
-    }
+    border: none;
+    box-shadow: none;
+    border-radius: 8px !important;
+  }
+  .selected-flag {
+    border-top-left-radius: 8px !important;
+    border-bottom-left-radius: 8px !important;
+  }
 }
-.getstarted-container{
-    min-height: 100dvh;
-    color: $grey-F1F;
-    height: fit-content;
-    .getstarted-head{
+.getstarted-container {
+  min-height: 100dvh;
+  color: $grey-F1F;
+  height: fit-content;
+  background: linear-gradient(180deg, #00132f 0%, #013787 100%);
+
+  .getstarted-head {
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 1.25rem;
+  }
+  .getstarted-main {
+    .main-form {
+      h5 {
+        font-family: "Montserrat-Medium";
+        font-size: 1rem;
+      }
+      > div {
+        margin-top: 0.5rem;
+      }
+      > div span {
+        display: block;
+        padding: 0.5rem 0;
+        font-family: "Montserrat-Regular";
+        font-size: 1rem;
+      }
+      > div input {
+        font-family: "Montserrat-Medium";
+        width: 100%;
+      }
+    }
+
+    .business-form-container {
+      > div {
+        margin-top: 1rem !important;
+      }
+      .flex {
         text-align: center;
-        padding: 2rem 0;
-        font-size: 1.25rem;
-    }
-        .getstarted-main{
-            .main-form{
-                h5{
-                    font-family: "Montserrat-Medium" ;
-                    font-size: 1rem ;
-                   
-                }
-                >div{
-                    margin-top: 0.5rem;
-                }
-                >div span{
-                    display: block;
-                    padding: 0.5rem 0 ;
-                    font-family: "Montserrat-Regular" ;
-                    font-size: 1rem ;
-                }
-                >div input{
-                    font-family: "Montserrat-Medium";
-                    width: 100%;
-                }
-            }
-            
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1rem 0;
+        > div {
+          width: calc(50% - 0.5rem);
+          padding: 1rem 2rem;
 
-        
-        .business-form-container{
-            >div{
-                margin-top: 1rem !important;
-            }
-            .flex{
-                text-align: center;
-                flex-wrap: wrap;
-                gap: 1rem;
-                margin: 1rem 0;
-                >div{
-                    width: calc(50% - 0.5rem);
-                    padding: 1rem 2rem;
-                   
-                    border-radius: 8px;
-                    cursor: pointer;
-                }
-            }
+          border-radius: 8px;
+          cursor: pointer;
         }
-        .getstarted-foot{
-            gap: 1rem;
-            div{
-                width: 100%;
-                button{
-                    width: 100%;
-                }
-            }
-           
-        }
-        .getstarted-footer{
-            text-align: left;
-            padding: 0.5rem 0rem 4rem 0rem;
-            font-size: 0.75rem;
-            h6{
-                font-size: 0.75rem;
-            }
-            p{
-                padding: 0.5rem 0;
-            }
-        }
+      }
     }
-
+    .getstarted-foot {
+      gap: 1rem;
+      div {
+        width: 100%;
+        button {
+          width: 100%;
+        }
+      }
+    }
+    .getstarted-footer {
+      text-align: left;
+      padding: 0.5rem 0rem 4rem 0rem;
+      font-size: 0.75rem;
+      h6 {
+        font-size: 0.75rem;
+      }
+      p {
+        padding: 0.5rem 0;
+      }
+    }
+  }
 }
