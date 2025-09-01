@@ -1,15 +1,21 @@
 import Range from "./OptionTypes/Range"
 import Number from "./OptionTypes/Number"
 import Binary from "./OptionTypes/Binary"
+import Table from "./OptionTypes/Table"
+import Controls from "./Controls"
 export const BINARY = "BINARY"
 export const NUMBER = "NUMBER"
 export const RANGE = "RANGE"
 export const PERCENTAGE = "PERCENTAGE"
 export const CURRENCY = "CURRENCY"
+export const TABLE = "TABLE"
 
-const Main = ({ question, totalQuestions, index, onNext }) => {
+const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex }) => {
+  if(!question.type) {
+    question.type = TABLE
+  }
   return (
-    <div className="assessment-main-container flex-col justify-center align-center w-40">
+    <div className="assessment-main-container flex-col justify-center align-center w-60">
       <h5 className="italic">
         Question {index} of {totalQuestions}
       </h5>
@@ -58,6 +64,20 @@ const Main = ({ question, totalQuestions, index, onNext }) => {
           />
         </div>
       )}
+      {question.type === TABLE && (
+        <div className="range-container w-full">
+          <Table
+            data={question}
+            onNext={onNext}
+          />
+        </div>
+      )}
+      <Controls
+              onNext={() => onNext(false)}
+              onPrevious={onPrevious}
+              index={index-1}
+              lastIndex={lastIndex}
+            />
     </div>
   )
 }

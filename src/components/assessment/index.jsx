@@ -4,7 +4,8 @@ import logo from "../../../assets/svg/logo-white.svg"
 import Main, {
   CURRENCY,
   NUMBER,
-  PERCENTAGE
+  PERCENTAGE,
+  TABLE
 } from "../../components/assessment/Main"
 import Score from "../../components/assessment/Score"
 import Controls from "../../components/assessment/Controls"
@@ -52,12 +53,12 @@ const Index = () => {
     fetch()
   }, [question])
 
-  useEffect(() => {
-    const answers = getAssessment.answers
-    if (Object.keys(answers).length === getTotalQuestions) {
-      setRouter("congratulations")
-    }
-  }, [getAssessment, getTotalQuestions])
+  // useEffect(() => {
+  //   const answers = getAssessment.answers
+  //   if (Object.keys(answers).length === getTotalQuestions) {
+  //     setRouter("congratulations")
+  //   }
+  // }, [getAssessment, getTotalQuestions])
 
   const handleNextQuestion = async (instant = true) => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
@@ -74,6 +75,13 @@ const Index = () => {
           },
           getAssessment.values?.[currentQuestionId]
         )
+      }
+    }
+    if ([TABLE].includes(question[currentIndex].type)) {
+      console.log(getAssessment?.answers?.[currentQuestionId])
+      console.log(question[currentIndex]?.questions?.length)
+      if (Object.keys(getAssessment?.answers?.[currentQuestionId] || {}).length !== question[currentIndex]?.questions?.length) {
+        return
       }
     }
 
@@ -128,7 +136,7 @@ const Index = () => {
       </div>
       <div className="assessment-main-wrapper flex justify-center relative w-full h-full">
         {currentQuestion ? (
-          <>
+          <div className="d-flex flex-col align-center w-full"> 
             <Main
               question={currentQuestion}
               index={
@@ -136,16 +144,13 @@ const Index = () => {
               }
               totalQuestions={getTotalQuestions}
               onNext={handleNextQuestion}
+              onPrevious={handlePreviousQuestion}
+              lastIndex={question?.length-1}
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
-            <Controls
-              onNext={() => handleNextQuestion(false)}
-              onPrevious={handlePreviousQuestion}
-              index={question?.findIndex((q) => q?.uuid === currentQuestionId)}
-              lastIndex={question?.length}
-            />
-          </>
+            
+          </div>
         ) : (
           <></>
         )}

@@ -1,7 +1,7 @@
 import CustomButton from "@/shared/customButton";
 import React from "react";
 
-const Controls = ({ onNext, onPrevious, index }) => {
+const Controls = ({ onNext, onPrevious, index,lastIndex }) => {
   return (
     <div className="controls-container absolute flex justify-between controls-main">
       <div className="control-button">
@@ -23,7 +23,7 @@ const Controls = ({ onNext, onPrevious, index }) => {
           onClick={()=>onNext(false)}
           style={{ minWidth: "6.5rem" }}
         >
-          Next
+          {lastIndex === index ? "Submit" : "Next"}
         </CustomButton>
       </div>
     </div>

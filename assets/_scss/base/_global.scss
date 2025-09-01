@@ -44,6 +44,23 @@ textarea:focus {
 .arrow {
   width: 0 !important;
 }
+.text-left{
+  text-align: left;
+}
+input[type="radio"] {
+   appearance: none;
+  border: 1px solid $white !important;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  &:checked {
+    background-color: $white;
+  } 
+}
+
 // Global Classes
 
 .container-fluid {
