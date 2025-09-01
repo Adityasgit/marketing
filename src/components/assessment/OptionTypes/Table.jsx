@@ -32,13 +32,14 @@ const Table = ({ data,onNext }) => {
                   return (
                     <label
                       key={`answer-${qId}-${optIndex}`}
-                      className="flex gap-2 align-center"
+                      className="flex gap-2 align-center pointer cursor-pointer"
                     >
                       <input
                         type="radio"
                         name={`answer-${qId}`}
                         checked={selected[qId] === option.uuid}
                         value={option.uuid}
+                        className="cursor-pointer pointer"
                         id={`answer-${qId}-${optIndex}`}
                         onChange={async (e) => {
                           const isChecked = e.target.checked;
