@@ -61,6 +61,15 @@ input[type="radio"] {
   } 
 }
 
+.Toastify__close-button{
+  svg{
+    fill: $white;
+    path{
+      fill: $white;
+    }
+  }
+}
+
 // Global Classes
 
 .container-fluid {

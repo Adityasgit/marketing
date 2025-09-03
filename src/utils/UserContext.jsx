@@ -35,7 +35,7 @@ const UserContextProvider = ({ children }) => {
       val
     )
     setquestions(data.questions.list)
-    setTotalQuestions(data.questions.count)
+    setTotalQuestions(data?.list?.length || 0);
     setUserInfo(data.user)
   }
 

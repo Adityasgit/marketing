@@ -13,6 +13,7 @@ import { QuestionContext } from "@/utils/QustionContext"
 import { useRouter } from "next/router"
 import { UserContext } from "@/utils/UserContext"
 import { RouterContext } from "@/utils/RouterContext"
+import { toast, ToastContainer } from "react-toastify"
 
 const Index = () => {
   const { push } = useRouter()
@@ -63,7 +64,7 @@ const Index = () => {
   const handleNextQuestion = async (instant = true) => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
     if (!instant && !getAssessment.answers[currentQuestionId]) {
-      return
+      return toast("Please answer the question before proceeding.", { style: { color: "white", background: "black", }, hideProgressBar: true })
     }
 
     if ([NUMBER, PERCENTAGE, CURRENCY].includes(question[currentIndex].type)) {
@@ -80,8 +81,8 @@ const Index = () => {
     if ([TABLE].includes(question[currentIndex].type)) {
       console.log(getAssessment?.answers?.[currentQuestionId])
       console.log(question[currentIndex]?.questions?.length)
-      if (Object.keys(getAssessment?.answers?.[currentQuestionId] || {}).length !== question[currentIndex]?.questions?.length) {
-        return
+      if (!instant && Object.keys(getAssessment?.answers?.[currentQuestionId] || {}).length !== question[currentIndex]?.questions?.length) {
+        return toast("Please answer all questions before proceeding.", { style: { color: "white", background: "black", }, hideProgressBar: true })
       }
     }
 
@@ -149,7 +150,10 @@ const Index = () => {
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
-            
+            <ToastContainer 
+              closeButtonProps={{ style: { color: "white" } }}
+            />
+
           </div>
         ) : (
           <></>

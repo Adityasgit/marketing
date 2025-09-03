@@ -15,6 +15,9 @@ const Table = ({ data,onNext }) => {
     setSelected(cookies["assessment"]?.answers[data.uuid] || {});
   }, [data.uuid]);
 
+  console.log(questions.length);
+  console.log(Object.keys(selected).length);
+
   return (
     <div className="w-full">
       <h5 className="lora-medium p-0 mb-5">{name}</h5>
@@ -52,13 +55,14 @@ const Table = ({ data,onNext }) => {
                           });
 
                           if (
-                            questions?.length === (Object.keys(selected).length - 1)
+                            questions?.length <= (Object.keys(selected).length+1)
                           ) {
-                            onNext(true);
-                            saveAnswerApi({
+                             saveAnswerApi({
                               questionUuid: data.uuid,
                               answers: { ...selected, [qId]: value },
                             });
+                            onNext(true);
+
                           }
                         }}
                       />
