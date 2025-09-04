@@ -1,18 +1,16 @@
 import { QuestionContext } from "@/utils/QustionContext"
 import { UserContext } from "@/utils/UserContext"
 import React, { useContext, useEffect, useState } from "react"
-import { useCookies } from "react-cookie"
 
 const RadioGroup = ({ range, questionId, onNext }) => {
-  const { saveCurrentAnswer, saveAnswerApi } = useContext(QuestionContext)
+  const { saveCurrentAnswer, saveAnswerApi, getAssessment: { answers = {} } } = useContext(QuestionContext)
   const { getUser } = useContext(UserContext)
-  const [cookies] = useCookies(["assessment"])
   const [selected, setSelected] = useState(
-    cookies["assessment"].answers[questionId]
+    answers[questionId]
   )
 
   useEffect(() => {
-    setSelected(cookies["assessment"].answers[questionId])
+    setSelected(answers[questionId])
   }, [questionId])
   return (
     <div className="flex justify-center align-center">

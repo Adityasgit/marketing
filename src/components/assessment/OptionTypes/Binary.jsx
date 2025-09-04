@@ -2,18 +2,16 @@ import CustomButton from "@/shared/customButton"
 import { QuestionContext } from "@/utils/QustionContext"
 import { UserContext } from "@/utils/UserContext"
 import React, { useContext, useEffect, useState } from "react"
-import { useCookies } from "react-cookie"
 
 const Binary = ({ options, questionId, onNext }) => {
 
-  const [cookies] = useCookies(["assessment"])
+  const { saveCurrentAnswer,getAssessment: { answers = {} },saveAnswerApi } = useContext(QuestionContext)
   const [selected, setSelected] = useState(
-    cookies["assessment"]?.answers[questionId] || null
+    answers[questionId] || null
   )
-    const { saveCurrentAnswer,getAssessment,saveAnswerApi } = useContext(QuestionContext)
 
   useEffect(() => {
-    setSelected(cookies["assessment"]?.answers[questionId] || null)
+    setSelected(answers[questionId] || null)
   }, [questionId])
   return (
     <div className="binary-options-container flex-col">

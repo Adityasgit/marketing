@@ -3,19 +3,14 @@ import Input from "../../shared/inputField"
 import FormInput from "../../shared/FormInput"
 
 import { UserContext } from "@/utils/UserContext"
-import { useCookies } from "react-cookie"
 
 const UserInfoForm = ({ error }) => {
-  const { setUserInfo, getUser } = useContext(UserContext)
-  const [cookies] = useCookies(["user"])
-  const [firstName, setFirstName] = useState(cookies["user"]?.firstName || "")
-  const [lastName, setLastName] = useState(cookies["user"]?.lastName || "")
-  const [mobileNumber, setmobileNumber] = useState(
-    cookies["user"]?.mobileNumber || "91"
-  )
-  const [emailAddress, setEmailAddress] = useState(
-    cookies["user"]?.emailAddress || ""
-  )
+const { setUserInfo, getUser } = useContext(UserContext);
+
+  const [firstName, setFirstName] = useState(getUser?.firstName || "");
+  const [lastName, setLastName] = useState(getUser?.lastName || "");
+  const [mobileNumber, setMobileNumber] = useState(getUser?.mobileNumber || "91");
+  const [emailAddress, setEmailAddress] = useState(getUser?.emailAddress || "");
 
   useEffect(() => {
     setUserInfo({
@@ -23,9 +18,9 @@ const UserInfoForm = ({ error }) => {
       firstName,
       lastName,
       mobileNumber,
-      emailAddress
-    })
-  }, [firstName, lastName, mobileNumber, emailAddress])
+      emailAddress,
+    });
+  }, [firstName, lastName, mobileNumber, emailAddress]);
 
   return (
     <div className="main-form flex-col">
@@ -82,7 +77,7 @@ const UserInfoForm = ({ error }) => {
             value={mobileNumber}
             type="phone-advanced"
             placeholder={""}
-            onChange={(e) => setmobileNumber(e)}
+            onChange={(e) => setMobileNumber(e)}
           />
           <div style={{ color: "red", fontSize: "0.75rem" }}>
             {error.mobileNumber ? error.mobileNumber : ""}

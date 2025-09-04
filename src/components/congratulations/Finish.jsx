@@ -1,63 +1,55 @@
-import Score from "@/components/assessment/Score";
-import Image from "next/image";
-import React, { useContext, useEffect, useState } from "react";
-import logo from "../../../assets/svg/logo-white.svg";
-import CustomButton from "@/shared/customButton";
+import { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { QuestionContext } from "@/utils/QustionContext";
-import IOSSwitch from "@/shared/iosSwitch";
-import { useCookies } from "react-cookie";
 import { UserContext } from "@/utils/UserContext";
 import { RouterContext } from "@/utils/RouterContext";
 import { Spinner } from "react-bootstrap";
+import Score from "@/components/assessment/Score";
+import Image from "next/image";
+import logo from "../../../assets/svg/logo-white.svg";
+import CustomButton from "@/shared/customButton";
 
 const Index = ({ coach }) => {
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState(false);
-  const handleOnChange = () => {
-    setMode((p) => !p);
-  };
-  const back = "<";
-
   const { push } = useRouter();
+
   const { setRouter } = useContext(RouterContext);
   const { fetchReport, removeAssessment } = useContext(QuestionContext);
   const { getUser, deleteUser } = useContext(UserContext);
-  const [cookies] = useCookies("user");
 
   const handleStartOver = async () => {
     setLoading(true);
     const link = await fetchReport(coach);
+
     try {
       if (mode) {
-        // printPDF(link);
+        // printPDF(link); // Optional
       } else {
         downloadPDF(link);
       }
-    } catch (error) {
+    } finally {
+      window.open(link, "_blank");
+      setLoading(false);
     }
-    finally {
-      window.open(link, "_blank")
-    }
-    setLoading(false);
   };
 
   useEffect(() => {
-    if (!getUser.uuid) {
+    if (!getUser?.uuid) {
       setRouter("getstarted");
     }
-  }, []);
+  }, [getUser]);
 
   useEffect(() => {
-    removeAssessment()
-  }, [])
+    removeAssessment();
+  }, []);
 
   function downloadPDF(pdfLink) {
     const link = document.createElement("a");
     link.href = pdfLink;
     link.setAttribute(
       "download",
-      `${cookies["user"].firstName || "CustomReport"}.pdf`
+      `${getUser?.firstName || "CustomReport"}.pdf`
     );
     link.target = "_blank";
     document.body.appendChild(link);
@@ -82,7 +74,6 @@ const Index = ({ coach }) => {
     document.body.appendChild(iframe);
   }
 
-
   return (
     <div className="congratulations-container flex-col align-center">
       <div className="logo-container pointer" onClick={() => push("/")}>
@@ -97,23 +88,7 @@ const Index = ({ coach }) => {
             Please get in touch with your coach to get the detailed report and find out how to optimize your business, available in both digital and print-friendly versions.
           </p>
           <div className="button-container flex-col w-full">
-            {/* <div className="switch-container generalSans-medium flex justify-center gap-4">
-              <div className="switch-label">Download</div>
-              <IOSSwitch checked={mode} onChange={handleOnChange} />
-              <div className="switch-label">Print</div>
-            </div> */}
-            {/* <div className="w-full flex justify-center">
-              <CustomButton
-                onClick={handleStartOver}
-                className={`custom-button flex align-center gap-3 ${
-                  mode ? "bg-yellow-C09 white" : "bg-white blue-001"
-                }`}
-                disabled={loading}
-              >
-                {loading && <Spinner size="sm" />} {!mode ? "DOWNLOAD" : "PRINT"} THE
-                REPORT{loading && "..."}
-              </CustomButton>
-            </div> */}
+            {/* Toggle mode, download/print button here (optional) */}
             <div
               className="pointer cursor-pointer flex gap-2 align-center justify-center"
               onClick={() => {
@@ -131,23 +106,23 @@ const Index = ({ coach }) => {
                 <path
                   d="M19.6168 11H4.5835"
                   stroke="white"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
                 <path
                   d="M11.0002 17.4166L4.5835 10.9999L11.0002 4.58325"
                   stroke="white"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
               Go Back to Home
             </div>
           </div>
         </div>
-        <Score width={`${100}%`} bgColor="#C09B30" />
+        <Score width="100%" bgColor="#C09B30" />
       </div>
     </div>
   );

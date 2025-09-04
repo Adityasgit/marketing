@@ -15,7 +15,7 @@ const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex })
     question.type = TABLE
   }
   return (
-    <div className="assessment-main-container flex-col justify-center align-center w-60">
+    <div className="assessment-main-container flex-col justify-center align-center w-40">
       <h5 className="italic">
         Question {index} of {totalQuestions}
       </h5>

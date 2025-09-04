@@ -1,19 +1,17 @@
 import React, { useContext, useEffect, useState } from "react"
-import { useCookies } from "react-cookie"
 import { QuestionContext } from "@/utils/QustionContext"
 import { UserContext } from "@/utils/UserContext"
 import { CURRENCY, PERCENTAGE } from "../Main"
 import Form from "react-bootstrap/Form"
 import InputGroup from "react-bootstrap/InputGroup"
 const Numberd = ({ questionId, options, type, onSelect }) => {
-  const [cookies] = useCookies(["assessment"])
   const [error, setError] = useState(false)
-  const { saveCurrentAnswer } = useContext(QuestionContext)
+  const { saveCurrentAnswer,getAssessment: { values = {} } } = useContext(QuestionContext)
   const { getUser } = useContext(UserContext)
 
   // Keep only numeric value in state
   const [numericValue, setNumericValue] = useState(
-    cookies["assessment"]?.values?.[questionId] || ""
+    values?.[questionId] || ""
   )
 
   // Validate the numeric value

@@ -1,18 +1,16 @@
 import { QuestionContext } from "@/utils/QustionContext";
 import React, { use, useContext, useEffect, useState } from "react";
-import { useCookies } from "react-cookie";
 
 const Table = ({ data,onNext }) => {
   const name = data?.categoryName;
   const questions = data?.questions || [];
   const [selected, setSelected] = useState({});
 
-  const { saveCurrentAnswer, getAssessment, saveAnswerApi } =
+  const { saveCurrentAnswer, getAssessment: { answers = {} }, saveAnswerApi } =
     useContext(QuestionContext);
-  const [cookies] = useCookies(["assessment"]);
 
   useEffect(() => {
-    setSelected(cookies["assessment"]?.answers[data.uuid] || {});
+    setSelected(answers[data.uuid] || {});
   }, [data.uuid]);
 
   console.log(questions.length);
@@ -61,7 +59,7 @@ const Table = ({ data,onNext }) => {
                               questionUuid: data.uuid,
                               answers: { ...selected, [qId]: value },
                             });
-                            onNext(true);
+                            // onNext(true);
 
                           }
                         }}
