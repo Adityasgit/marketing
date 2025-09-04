@@ -34,8 +34,8 @@ const UserContextProvider = ({ children }) => {
       process.env.NEXT_PUBLIC_API_BASE_URL + "/marketing-user",
       val
     )
-    setquestions(data.questions.list)
-    setTotalQuestions(data?.list?.length || 0);
+    setquestions(data?.questions?.list)
+    setTotalQuestions(data?.questions?.list?.length || 0);
     setUserInfo(data.user)
   }
 
