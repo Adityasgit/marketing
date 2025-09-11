@@ -28,13 +28,13 @@ const QuestionContextProvider = ({ children }) => {
   const [assessment, setAssessmentState] = useState(initialState);
   console.log(assessment);
 
-const setAssessment = (newAssessment) => {
-  setAssessmentState((prevAssessment) => {
-    const updated = { ...prevAssessment, ...newAssessment };
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
-    return updated;
-  });
-};
+  const setAssessment = (newAssessment) => {
+    setAssessmentState((prevAssessment) => {
+      const updated = { ...prevAssessment, ...newAssessment };
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+      return updated;
+    });
+  };
 
 
 
@@ -61,21 +61,22 @@ const setAssessment = (newAssessment) => {
     return data.customReportPdfPath;
   };
 
-  const saveCurrentAnswer = async (
-  { questionUuid, optionUuid },
-  value = false
-) => {
-  const answers = assessment.answers || {};
-  const values = assessment.values || {};
+  const saveCurrentAnswer = ({ questionUuid, optionUuid }, value = false) => {
+    setAssessmentState(prevAssessment => {
+      const updatedAnswers = { ...prevAssessment.answers, [questionUuid]: optionUuid };
+      const updatedValues = value ? { ...prevAssessment.values, [questionUuid]: value } : prevAssessment.values;
 
-  const updatedAnswers = { ...answers, [questionUuid]: optionUuid };
-  const updatedValues = value ? { ...values, [questionUuid]: value } : values;
+      const updated = {
+        ...prevAssessment,
+        answers: updatedAnswers,
+        values: updatedValues
+      };
 
-  setAssessment({
-    answers: updatedAnswers,
-    values: updatedValues,
-  });
-};
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+      return updated;
+    });
+  };
+
 
   const saveAnswerApi = async (
     { answers, questionUuid, optionUuid, userUuid = null },

@@ -61,7 +61,21 @@ const Index = () => {
   //   }
   // }, [getAssessment, getTotalQuestions])
 
-  const handleNextQuestion = async (instant = true) => {
+  const helpSkip = (sequence, optionUuid) => {
+    const sourceQuestion = question.find((q) => q.questionSequence === sequence);
+    if (!sourceQuestion) return false;
+
+    // If optionUuid not given, fetch saved answer
+    if (!optionUuid) {
+      optionUuid = getAssessment.answers?.[sourceQuestion.uuid];
+    }
+
+    // true if the answer is the 2nd option (No)
+    return sourceQuestion?.questionOptions?.[1]?.uuid === optionUuid;
+  };
+
+
+  const handleNextQuestion = async (instant = true, optionUuid = false) => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
     if (!instant && !getAssessment.answers[currentQuestionId]) {
       return toast("Please answer the question before proceeding.", { style: { color: "white", background: "black", }, hideProgressBar: true })
@@ -92,6 +106,11 @@ const Index = () => {
     }
     let nextIndex =
       currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex
+    if (helpSkip(1, optionUuid) || helpSkip(4,optionUuid) || helpSkip(17,optionUuid)) {
+      nextIndex++;
+    }
+
+
 
     let nextQuestion = question[nextIndex]
     let nextQuestionId = nextQuestion.uuid
@@ -99,10 +118,11 @@ const Index = () => {
       onGoing: true,
       progress: nextQuestionId
     })
-    setTimeout(() => {
-      setCurrentQuestionId(nextQuestionId)
-    }, 400)
+    // setTimeout(() => {
+    setCurrentQuestionId(nextQuestionId)
+    // }, 400)
   }
+
 
   const handlePreviousQuestion = () => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
@@ -112,6 +132,16 @@ const Index = () => {
 
     // Ensure the index doesn't go below 0 (prevent out-of-bounds access)
     previousIndex = previousIndex >= 0 ? previousIndex : 0
+
+    if (helpSkip(1) && question[currentIndex]?.questionSequence === 3) {
+      previousIndex = question.findIndex((q) => q.questionSequence === 1);
+    }
+     if (helpSkip(4) && question[currentIndex]?.questionSequence === 6) {
+      previousIndex = question.findIndex((q) => q.questionSequence === 4);
+    }
+    if (helpSkip(17) && question[currentIndex]?.questionSequence === 19) {
+      previousIndex = question.findIndex((q) => q.questionSequence === 17);
+    }
 
     const previousQuestionId = question[previousIndex].uuid
 
@@ -137,7 +167,7 @@ const Index = () => {
       </div>
       <div className="assessment-main-wrapper flex justify-center relative w-full h-full">
         {currentQuestion ? (
-          <div className="d-flex flex-col align-center w-full"> 
+          <div className="d-flex flex-col align-center w-full">
             <Main
               question={currentQuestion}
               index={
@@ -146,11 +176,11 @@ const Index = () => {
               totalQuestions={getTotalQuestions}
               onNext={handleNextQuestion}
               onPrevious={handlePreviousQuestion}
-              lastIndex={question?.length-1}
+              lastIndex={question?.length - 1}
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
-            <ToastContainer 
+            <ToastContainer
               closeButtonProps={{ style: { color: "white" } }}
             />
 
