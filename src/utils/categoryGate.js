@@ -149,6 +149,12 @@ function isTableCategory(item) {
   return !item.type && item.categoryName && Array.isArray(item.questions);
 }
 
+export function isTableQuestion(item) {
+  if (!item) return false;
+  if (item.type === TABLE) return true;
+  return isTableCategory(item);
+}
+
 export function normalizeQuestionList(list) {
   if (!Array.isArray(list)) return [];
   if (list.length === 0) return [];
@@ -167,7 +173,11 @@ export function normalizeQuestionList(list) {
       ? String(questionCategory.uuid ?? questionCategory.id)
       : null;
 
-    if (categoryKey && !seenCategoryKeys.has(categoryKey)) {
+    if (
+      categoryKey &&
+      isTableQuestion(item) &&
+      !seenCategoryKeys.has(categoryKey)
+    ) {
       seenCategoryKeys.add(categoryKey);
       normalized.push(
         createGateItem(
@@ -194,6 +204,7 @@ export function isCategorySkipped(categoryKey, categoryGates = {}) {
 
 export function isItemSkipped(item, categoryGates = {}) {
   if (isCategoryGate(item)) return false;
+  if (!isTableQuestion(item)) return false;
   const key = getCategoryKey(item);
   if (!key) return false;
   return isCategorySkipped(key, categoryGates);
@@ -226,7 +237,7 @@ export function resolveProgressToVisibleId(list, progressId, categoryGates = {})
     return list[next]?.uuid ?? progressId;
   }
 
-  if (!isCategoryGate(item)) {
+  if (!isCategoryGate(item) && isTableQuestion(item)) {
     const key = getCategoryKey(item);
     if (key && categoryGates[key] === undefined) {
       const gateUuid = `gate-${key}`;
@@ -243,6 +254,7 @@ export function isGateYesOption(gateItem, optionUuid) {
 
 export function isCountableQuestion(item, categoryGates = {}) {
   if (isCategoryGate(item)) return false;
+  if (!isTableQuestion(item)) return true;
   const key = getCategoryKey(item);
   if (!key) return true;
   return categoryGates[key] !== false;
