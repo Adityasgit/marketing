@@ -2,18 +2,28 @@ import Image from "next/image"
 import React, { useContext, useEffect, useState } from "react"
 import logo from "../../../assets/svg/logo-white.svg"
 import Main, {
+  CATEGORY_GATE,
   CURRENCY,
   NUMBER,
   PERCENTAGE,
   TABLE
 } from "../../components/assessment/Main"
 import Score from "../../components/assessment/Score"
-import Controls from "../../components/assessment/Controls"
 import { QuestionContext } from "@/utils/QustionContext"
 import { useRouter } from "next/router"
 import { UserContext } from "@/utils/UserContext"
 import { RouterContext } from "@/utils/RouterContext"
 import { toast, ToastContainer } from "react-toastify"
+import {
+  findNextVisibleIndex,
+  getLastCountableIndex,
+  getProgressPercent,
+  getQuestionDisplayIndex,
+  getCountableQuestions,
+  isCategoryGate,
+  isGateYesOption,
+  resolveProgressToVisibleId,
+} from "@/utils/categoryGate"
 
 const Index = () => {
   const { push } = useRouter()
@@ -21,15 +31,12 @@ const Index = () => {
   const {
     getAssessment,
     setAssessment,
-    getTotalQuestions,
     getQuestions: question,
     fetchQuestions,
     saveAnswerApi,
-    saveCurrentAnswer
   } = useContext(QuestionContext)
   const { getUser } = useContext(UserContext)
   const [currentQuestionId, setCurrentQuestionId] = useState(null)
-  const router = useRouter()
 
   useEffect(() => {
     if (!getUser.uuid) {
@@ -38,13 +45,22 @@ const Index = () => {
   }, [])
 
   useEffect(() => {
+    if (!question?.length) return
+
     const ass = getAssessment
-    if (ass && ass.progress) {
-      setCurrentQuestionId(ass.progress)
-    } else {
-      setCurrentQuestionId(question?.[0]?.uuid)
+    const categoryGates = ass?.categoryGates || {}
+    const progressExists = question.some((q) => q.uuid === ass?.progress)
+
+    let targetId =
+      ass?.progress && progressExists ? ass.progress : question[0]?.uuid
+
+    targetId = resolveProgressToVisibleId(question, targetId, categoryGates)
+
+    setCurrentQuestionId(targetId)
+    if (targetId !== ass?.progress) {
+      setAssessment({ progress: targetId, onGoing: true })
     }
-  }, [question, getAssessment])
+  }, [question])
 
   useEffect(() => {
     if (question.length > 1) return
@@ -54,49 +70,73 @@ const Index = () => {
     fetch()
   }, [question])
 
-  // useEffect(() => {
-  //   const answers = getAssessment.answers
-  //   if (Object.keys(answers).length === getTotalQuestions) {
-  //     setRouter("congratulations")
-  //   }
-  // }, [getAssessment, getTotalQuestions])
-
   const helpSkip = (sequence, optionUuid) => {
-    const sourceQuestion = question.find((q) => q.questionSequence === sequence);
-    if (!sourceQuestion) return false;
+    const sourceQuestion = question.find((q) => q.questionSequence === sequence)
+    if (!sourceQuestion) return false
 
-    // If optionUuid not given, fetch saved answer
     if (!optionUuid) {
-      optionUuid = getAssessment.answers?.[sourceQuestion.uuid];
+      optionUuid = getAssessment.answers?.[sourceQuestion.uuid]
     }
 
-    // true if the answer is the 2nd option (No)
-    return sourceQuestion?.questionOptions?.[1]?.uuid === optionUuid;
-  };
+    return sourceQuestion?.questionOptions?.[1]?.uuid === optionUuid
+  }
 
+  const goToIndex = (index) => {
+    if (index >= question.length) {
+      setRouter("congratulations")
+      return
+    }
+
+    if (index < 0) return
+
+    const nextQuestionId = question[index].uuid
+    setAssessment({
+      onGoing: true,
+      progress: nextQuestionId,
+    })
+    setCurrentQuestionId(nextQuestionId)
+  }
 
   const handleNextQuestion = async (instant = true, optionUuid = false) => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
-    if (!instant && !getAssessment.answers[currentQuestionId]) {
-      return toast("Please answer the question before proceeding.", { style: { color: "white", background: "black", }, hideProgressBar: true })
+    if (currentIndex === -1) return
+
+    const current = question[currentIndex]
+    const categoryGates = getAssessment.categoryGates || {}
+
+    if (
+      !instant &&
+      !isCategoryGate(current) &&
+      !getAssessment.answers[currentQuestionId]
+    ) {
+      return toast("Please answer the question before proceeding.", {
+        style: { color: "white", background: "black" },
+        hideProgressBar: true,
+      })
     }
 
-    if ([NUMBER, PERCENTAGE, CURRENCY].includes(question[currentIndex].type)) {
+    if ([NUMBER, PERCENTAGE, CURRENCY].includes(current?.type)) {
       if (Number(getAssessment.values?.[currentQuestionId])) {
         await saveAnswerApi(
           {
             questionUuid: currentQuestionId,
-            optionUuid: getAssessment.answers?.[currentQuestionId]
+            optionUuid: getAssessment.answers?.[currentQuestionId],
           },
           getAssessment.values?.[currentQuestionId]
         )
       }
     }
-    if ([TABLE].includes(question[currentIndex].type)) {
-      console.log(getAssessment?.answers?.[currentQuestionId])
-      console.log(question[currentIndex]?.questions?.length)
-      if (!instant && Object.keys(getAssessment?.answers?.[currentQuestionId] || {}).length !== question[currentIndex]?.questions?.length) {
-        return toast("Please answer all questions before proceeding.", { style: { color: "white", background: "black", }, hideProgressBar: true })
+
+    if (current?.type === TABLE || (!current?.type && current?.questions)) {
+      if (
+        !instant &&
+        Object.keys(getAssessment?.answers?.[currentQuestionId] || {}).length !==
+          current?.questions?.length
+      ) {
+        return toast("Please answer all questions before proceeding.", {
+          style: { color: "white", background: "black" },
+          hideProgressBar: true,
+        })
       }
     }
 
@@ -104,60 +144,83 @@ const Index = () => {
       setRouter("congratulations")
       return
     }
-    let nextIndex =
-      currentIndex + 1 < question.length ? currentIndex + 1 : currentIndex
-    if (helpSkip(1, optionUuid) || helpSkip(4,optionUuid) || helpSkip(17,optionUuid)) {
-      nextIndex++;
+
+    let nextIndex = currentIndex + 1
+    let gatesForNav = categoryGates
+
+    if (isCategoryGate(current)) {
+      gatesForNav = {
+        ...categoryGates,
+        [current.categoryKey]: isGateYesOption(current, optionUuid),
+      }
+
+      if (!isGateYesOption(current, optionUuid)) {
+        nextIndex = findNextVisibleIndex(
+          question,
+          currentIndex + 1,
+          gatesForNav,
+          1
+        )
+      }
+    } else if (
+      helpSkip(1, optionUuid) ||
+      helpSkip(4, optionUuid) ||
+      helpSkip(17, optionUuid)
+    ) {
+      nextIndex++
     }
 
+    nextIndex = findNextVisibleIndex(question, nextIndex, gatesForNav, 1)
 
-
-    let nextQuestion = question[nextIndex]
-    let nextQuestionId = nextQuestion.uuid
-    setAssessment({
-      onGoing: true,
-      progress: nextQuestionId
-    })
-    // setTimeout(() => {
-    setCurrentQuestionId(nextQuestionId)
-    // }, 400)
+    goToIndex(nextIndex)
   }
-
 
   const handlePreviousQuestion = () => {
     const currentIndex = question.findIndex((q) => q.uuid === currentQuestionId)
+    if (currentIndex <= 0) return
 
-    // Start by assuming the previous index is one step back
+    const categoryGates = getAssessment.categoryGates || {}
+
     let previousIndex = currentIndex - 1
 
-    // Ensure the index doesn't go below 0 (prevent out-of-bounds access)
-    previousIndex = previousIndex >= 0 ? previousIndex : 0
-
     if (helpSkip(1) && question[currentIndex]?.questionSequence === 3) {
-      previousIndex = question.findIndex((q) => q.questionSequence === 1);
+      previousIndex = question.findIndex((q) => q.questionSequence === 1)
     }
-     if (helpSkip(4) && question[currentIndex]?.questionSequence === 6) {
-      previousIndex = question.findIndex((q) => q.questionSequence === 4);
+    if (helpSkip(4) && question[currentIndex]?.questionSequence === 6) {
+      previousIndex = question.findIndex((q) => q.questionSequence === 4)
     }
     if (helpSkip(17) && question[currentIndex]?.questionSequence === 19) {
-      previousIndex = question.findIndex((q) => q.questionSequence === 17);
+      previousIndex = question.findIndex((q) => q.questionSequence === 17)
     }
 
-    const previousQuestionId = question[previousIndex].uuid
+    previousIndex = findNextVisibleIndex(
+      question,
+      previousIndex,
+      categoryGates,
+      -1
+    )
 
-    // Update the assessment with the new progress and set the current question to the previous one
-    setAssessment({
-      onGoing: true,
-      progress: previousQuestionId
-    })
+    if (previousIndex < 0) previousIndex = 0
 
-    setCurrentQuestionId(previousQuestionId)
+    goToIndex(previousIndex)
   }
 
-  const progressPercent =
-    ((question.findIndex((q) => q.uuid === currentQuestionId) + 1) /
-      getTotalQuestions) *
-    100
+  const categoryGates = getAssessment.categoryGates || {}
+  const displayTotal = getCountableQuestions(question, categoryGates).length
+  const displayIndex = getQuestionDisplayIndex(
+    question,
+    currentQuestionId,
+    categoryGates
+  )
+  const progressPercent = getProgressPercent(
+    question,
+    currentQuestionId,
+    categoryGates
+  )
+  const currentFullIndex = question.findIndex(
+    (q) => q.uuid === currentQuestionId
+  )
+  const lastCountableFullIndex = getLastCountableIndex(question, categoryGates)
   const currentQuestion = question.find((q) => q.uuid === currentQuestionId)
 
   return (
@@ -170,20 +233,18 @@ const Index = () => {
           <div className="d-flex flex-col align-center w-full">
             <Main
               question={currentQuestion}
-              index={
-                question.findIndex((q) => q.uuid === currentQuestionId) + 1
-              }
-              totalQuestions={getTotalQuestions}
+              index={displayIndex}
+              totalQuestions={displayTotal}
               onNext={handleNextQuestion}
               onPrevious={handlePreviousQuestion}
-              lastIndex={question?.length - 1}
+              navigableIndex={currentFullIndex}
+              lastIndex={lastCountableFullIndex}
             />
             <Score />
             <Score width={`${progressPercent}%`} bgColor="#CCE5FF" />
             <ToastContainer
               closeButtonProps={{ style: { color: "white" } }}
             />
-
           </div>
         ) : (
           <></>

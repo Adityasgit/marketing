@@ -1,5 +1,6 @@
 import axios from "axios";
-import React, { useState, createContext, useContext, useEffect } from "react";
+import React, { useState, createContext } from "react";
+import { normalizeQuestionList } from "./categoryGate";
 
 export const QuestionContext = createContext();
 
@@ -10,11 +11,14 @@ const QuestionContextProvider = ({ children }) => {
   const initialState = (() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-      return stored ? JSON.parse(stored) : {
+      return stored
+        ? { categoryGates: {}, ...JSON.parse(stored) }
+        : {
         onGoing: false,
         progress: null,
         answers: {},
         values: {},
+        categoryGates: {},
       };
     }
     return {
@@ -22,6 +26,7 @@ const QuestionContextProvider = ({ children }) => {
       progress: null,
       answers: {},
       values: {},
+      categoryGates: {},
     };
   })();
 
@@ -45,6 +50,7 @@ const QuestionContextProvider = ({ children }) => {
       progress: null,
       answers: {},
       values: {},
+      categoryGates: {},
     };
     setAssessmentState(resetState);
   };
@@ -107,12 +113,17 @@ const QuestionContextProvider = ({ children }) => {
     );
   };
 
+  const applyQuestionsList = (list) => {
+    const normalized = normalizeQuestionList(list || []);
+    setTotalQuestions(normalized.length);
+    setquestions(normalized);
+  };
+
   const fetchQuestions = async () => {
     const { data } = await axios.get(
       process.env.NEXT_PUBLIC_API_BASE_URL + "/marketing-question"
     );
-    setTotalQuestions(data?.list?.length || 0);
-    setquestions(data.list);
+    applyQuestionsList(data?.list);
   };
 
   return (
@@ -125,6 +136,7 @@ const QuestionContextProvider = ({ children }) => {
         setTotalQuestions,
         getQuestions,
         fetchQuestions,
+        applyQuestionsList,
         setquestions,
         saveCurrentAnswer,
         fetchReport,

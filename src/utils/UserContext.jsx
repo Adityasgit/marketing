@@ -5,7 +5,7 @@ import { QuestionContext } from "./QustionContext"; // fix the spelling if it's 
 export const UserContext = createContext();
 
 const UserContextProvider = ({ children }) => {
-  const { setquestions, setTotalQuestions } = useContext(QuestionContext);
+  const { applyQuestionsList } = useContext(QuestionContext);
 
   const LOCAL_STORAGE_KEY = "user";
 
@@ -53,8 +53,7 @@ const UserContextProvider = ({ children }) => {
     );
 
     if (data?.questions?.list) {
-      setquestions(data.questions.list);
-      setTotalQuestions(data.questions.list.length || 0);
+      applyQuestionsList(data.questions.list);
     }
 
     if (data?.user) {

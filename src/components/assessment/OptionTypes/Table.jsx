@@ -1,5 +1,5 @@
 import { QuestionContext } from "@/utils/QustionContext";
-import React, { use, useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 const Table = ({ data,onNext }) => {
   const name = data?.categoryName;

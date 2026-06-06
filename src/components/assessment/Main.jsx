@@ -2,25 +2,41 @@ import Range from "./OptionTypes/Range"
 import Number from "./OptionTypes/Number"
 import Binary from "./OptionTypes/Binary"
 import Table from "./OptionTypes/Table"
+import CategoryGate from "./OptionTypes/CategoryGate"
 import Controls from "./Controls"
+import { CATEGORY_GATE } from "@/utils/categoryGate"
+
 export const BINARY = "BINARY"
 export const NUMBER = "NUMBER"
 export const RANGE = "RANGE"
 export const PERCENTAGE = "PERCENTAGE"
 export const CURRENCY = "CURRENCY"
 export const TABLE = "TABLE"
+export { CATEGORY_GATE }
 
-const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex }) => {
-  if(!question.type) {
-    question.type = TABLE
-  }
+const Main = ({ question, totalQuestions, index, onNext, onPrevious, lastIndex, navigableIndex }) => {
+  const questionType = question.type || TABLE
+
   return (
     <div className="assessment-main-container flex-col justify-center align-center w-40">
-      <h5 className="italic">
-        Question {index} of {totalQuestions}
-      </h5>
-      <h4>{question.question}</h4>
-      {question.type === BINARY && (
+      {questionType !== CATEGORY_GATE && (
+        <h5 className="italic">
+          Question {index} of {totalQuestions}
+        </h5>
+      )}
+      {questionType !== TABLE && (
+        <h4>{question.question}</h4>
+      )}
+      {questionType === CATEGORY_GATE && (
+        <div>
+          <CategoryGate
+            categoryKey={question.categoryKey}
+            options={question.questionOptions}
+            onNext={onNext}
+          />
+        </div>
+      )}
+      {questionType === BINARY && (
         <div>
           <Binary
             questionId={question.uuid}
@@ -29,7 +45,7 @@ const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex })
           />
         </div>
       )}
-      {question.type === NUMBER && (
+      {questionType === NUMBER && (
         <div>
           <Number
             options={question.questionOptions}
@@ -37,7 +53,7 @@ const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex })
           />
         </div>
       )}
-      {question.type === RANGE && (
+      {questionType === RANGE && (
         <div className="range-container">
           <Range
             questionId={question.uuid}
@@ -46,7 +62,7 @@ const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex })
           />
         </div>
       )}
-      {question.type === PERCENTAGE && (
+      {questionType === PERCENTAGE && (
         <div className="range-container">
           <Number
             type={PERCENTAGE}
@@ -55,7 +71,7 @@ const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex })
           />
         </div>
       )}
-      {question.type === CURRENCY && (
+      {questionType === CURRENCY && (
         <div className="range-container">
           <Number
             type={CURRENCY}
@@ -64,7 +80,7 @@ const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex })
           />
         </div>
       )}
-      {question.type === TABLE && (
+      {questionType === TABLE && (
         <div className="range-container w-full">
           <Table
             data={question}
@@ -75,7 +91,7 @@ const Main = ({ question, totalQuestions, index, onNext, onPrevious,lastIndex })
       <Controls
               onNext={() => onNext(false)}
               onPrevious={onPrevious}
-              index={index-1}
+              index={navigableIndex}
               lastIndex={lastIndex}
             />
     </div>
