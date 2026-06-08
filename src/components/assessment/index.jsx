@@ -163,9 +163,9 @@ const Index = () => {
         )
       }
     } else if (
-      helpSkip(1, optionUuid) ||
-      helpSkip(4, optionUuid) ||
-      helpSkip(17, optionUuid)
+      (helpSkip(1, optionUuid) && current?.questionSequence === 1) ||
+      (helpSkip(4, optionUuid) && current?.questionSequence === 4) ||
+      (helpSkip(17, optionUuid) && current?.questionSequence === 17)
     ) {
       nextIndex++
     }
